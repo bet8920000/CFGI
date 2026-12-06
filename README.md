@@ -95,3 +95,14 @@ La guía [`docs/VERIFICATION.md`](docs/VERIFICATION.md) incluye las pruebas del 
 ## Licencia y uso
 
 Apache-2.0. La licencia no sustituye una evaluación legal, de seguridad o de privacidad. Ver `docs/RESPONSIBLE_USE.md`.
+
+## Documentación profesional
+
+- [Arquitectura y modelo ER](docs/ARCHITECTURE.md)
+- [Diccionario de datos](docs/DATA_DICTIONARY.md)
+- [Laboratorio de escenarios sintéticos](docs/SCENARIOS.md)
+- [Estrategia de pruebas](docs/TESTING.md)
+- [Matriz de privacidad y GRC](docs/PRIVACY.md)
+- [Auditoría inicial](docs/REPOSITORY_AUDIT.md)
+- [Evaluación de portafolio](docs/PORTFOLIO_EVALUATION.md)
+- [Historial de cambios](CHANGELOG.md)
