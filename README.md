@@ -20,6 +20,13 @@ Ingestion API -> Validation Gate -> PostgreSQL
                               -> Audit Log -> Controlled Automation
 ```
 
+## Stack técnico
+
+- Python 3 para APIs, procesamiento, validaciones y automatización.
+- PostgreSQL para persistencia, reglas SQL y auditoría.
+- SQL versionado para features y detección explicable.
+- GitHub Actions para seguridad y CI.
+
 ## Componentes
 
 - `sql/`: esquema, constraints, RLS, funciones y reglas.

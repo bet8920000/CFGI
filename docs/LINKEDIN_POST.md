@@ -6,6 +6,7 @@ El objetivo no es crear una caja negra ni emitir acusaciones automáticas. CFGI 
 
 ### Enfoque técnico
 
+- Python 3 para APIs, procesamiento, validaciones y automatización.
 - PostgreSQL para eventos, señales, casos y auditoría.
 - Reglas SQL versionadas con umbrales y evidencia.
 - Cálculo de Precision, Recall, FPR y FNR.
