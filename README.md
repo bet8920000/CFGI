@@ -41,6 +41,40 @@ Copiar `.env.example` a `.env` y cambiar valores en un gestor de secretos. Nunca
 cp .env.example .env
 ```
 
+## Ejecución reproducible
+
+Instalar el stack de demostración:
+
+```bash
+python3 -m pip install -e '.[runtime,test]'
+```
+
+Generar 10.000 eventos ficticios, validar, detectar y producir métricas JSON:
+
+```bash
+PYTHONPATH=src python3 scripts/run_demo.py
+```
+
+El pipeline escribe `data/synthetic/cfgi_events.csv` y `reports/metrics.json`. Los registros incluyen escenarios `VELOCITY`, `AMOUNT_SPIKE`, `REPEATED`, `DEVICE_CHANGE`, `BEHAVIOR_SHIFT` y `LEGITIMATE_NORMAL`; todos son simulados.
+
+Para abrir el dashboard:
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Para ejecutar pruebas:
+
+```bash
+PYTHONPATH=src pytest -W error
+```
+
+## Estado de implementación
+
+Implementado: generación reproducible de 10.000 eventos, ingesta CSV, validación de columnas/tipos/nulos/duplicados, normalización de timestamps, reglas determinísticas con evidencia, evaluación por regla y motor completo, salida JSON, dashboard Streamlit/Plotly, pruebas unitarias y validación estructural SQL.
+
+Requiere entorno externo de prueba: verificación de catálogo PostgreSQL real mediante `psql` y una base efímera. El repositorio incluye migración, rollback y `sql/verify_security_baseline.sql`, pero no declara esa integración como pasada cuando no existe un servidor PostgreSQL disponible.
+
 ## Reglas de desarrollo
 
 1. Cada cambio debe incluir tests, migración reversible y explicación de impacto.

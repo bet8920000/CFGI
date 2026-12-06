@@ -42,6 +42,22 @@ BEGIN
     END IF;
 
     IF NOT EXISTS (
+        SELECT 1 FROM pg_policies
+        WHERE tablename = 'risk_signals'
+          AND policyname = 'risk_signals_app_policy'
+    ) THEN
+        RAISE EXCEPTION 'Missing risk_signals RLS policy';
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_policies
+        WHERE tablename = 'fraud_cases'
+          AND policyname = 'fraud_cases_app_policy'
+    ) THEN
+        RAISE EXCEPTION 'Missing fraud_cases RLS policy';
+    END IF;
+
+    IF NOT EXISTS (
         SELECT 1 FROM pg_trigger
         WHERE tgname = 'audit_events_append_only'
     ) THEN

@@ -1,9 +1,9 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 from cfgi_detection.rules import Event, score_events
 
-BASE = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc)
+BASE = datetime(2026, 12, 6, 12, 0, tzinfo=UTC)
 
 
 def event(i: int, account: str = "acct_a", minutes: int = 0, amount: str = "100.00", device: str = "dev_1") -> Event:

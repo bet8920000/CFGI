@@ -22,10 +22,19 @@ jobs:
           python-version: '3.11'
 
       - name: Install test dependencies
-        run: python -m pip install -e '.[test]'
+        run: python -m pip install -e '.[runtime,test]'
 
       - name: Run detection and SQL security tests
-        run: pytest
+        run: PYTHONPATH=src pytest -W error
+
+      - name: Run reproducible demo pipeline
+        run: PYTHONPATH=src python scripts/run_demo.py
+
+      - name: Ruff lint
+        run: ruff check src tests scripts dashboard
+
+      - name: Bandit security scan
+        run: bandit -r src scripts dashboard -q
 
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v2

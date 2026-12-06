@@ -1,7 +1,7 @@
 from pathlib import Path
 
-
 SQL = (Path(__file__).parents[1] / "sql" / "001_security_baseline.sql").read_text()
+DETECTION_SQL = (Path(__file__).parents[1] / "sql" / "002_detection_schema.sql").read_text()
 
 
 def test_dataset_gate_has_classification_and_status_constraints():
@@ -32,3 +32,11 @@ def test_rls_and_least_privilege_are_enabled():
 def test_dangerous_sql_is_not_present():
     forbidden = ("COPY ", "pg_read_file", "dblink", "DROP DATABASE")
     assert not any(token.lower() in SQL.lower() for token in forbidden)
+
+
+def test_detection_schema_has_required_entities_and_integrity():
+    for table in ("detection_rules", "risk_signals", "fraud_cases", "evidence"):
+        assert f"CREATE TABLE IF NOT EXISTS {table}" in DETECTION_SQL
+    assert "REFERENCES detection_rules(rule_id)" in DETECTION_SQL
+    assert "REFERENCES fraud_cases(case_id)" in DETECTION_SQL
+    assert "CREATE OR REPLACE VIEW audit_logs" in DETECTION_SQL

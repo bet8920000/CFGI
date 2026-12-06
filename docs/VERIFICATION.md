@@ -27,10 +27,11 @@ Aplicar la migración en una base de prueba y ejecutar:
 
 ```bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/001_security_baseline.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/002_detection_schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/verify_security_baseline.sql
 ```
 
-La verificación consulta `pg_constraint`, `pg_policies`, `pg_trigger`, `pg_tables` y `has_table_privilege`. Por tanto, no depende solo de leer el archivo SQL: comprueba el catálogo real de PostgreSQL.
+La verificación consulta `pg_constraint`, `pg_policies`, `pg_trigger`, `pg_tables` y `has_table_privilege`. Por tanto, no depende solo de leer el archivo SQL: comprueba el catálogo real de PostgreSQL. La segunda migración añade `detection_rules`, `risk_signals`, `fraud_cases`, `evidence` y la vista compatible `audit_logs`.
 
 ## 4. Pruebas automatizadas
 

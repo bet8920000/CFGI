@@ -1,0 +1,74 @@
+{
+  "AMOUNT_SPIKE_001": {
+    "detection_rate": 0.2,
+    "f1_score": 0.33333333333333337,
+    "false_negative": 360,
+    "false_negative_rate": 0.8,
+    "false_positive": 0,
+    "false_positive_rate": 0.0,
+    "precision": 1.0,
+    "recall": 0.2,
+    "true_negative": 9550,
+    "true_positive": 90
+  },
+  "BEHAVIOR_SHIFT_004": {
+    "detection_rate": 0.13333333333333333,
+    "f1_score": 0.23121387283236994,
+    "false_negative": 390,
+    "false_negative_rate": 0.8666666666666667,
+    "false_positive": 9,
+    "false_positive_rate": 0.0009424083769633508,
+    "precision": 0.8695652173913043,
+    "recall": 0.13333333333333333,
+    "true_negative": 9541,
+    "true_positive": 60
+  },
+  "DEVICE_CHANGE_002": {
+    "detection_rate": 0.5333333333333333,
+    "f1_score": 0.5647058823529412,
+    "false_negative": 210,
+    "false_negative_rate": 0.4666666666666667,
+    "false_positive": 160,
+    "false_positive_rate": 0.016753926701570682,
+    "precision": 0.6,
+    "recall": 0.5333333333333333,
+    "true_negative": 9390,
+    "true_positive": 240
+  },
+  "REPEATED_003": {
+    "detection_rate": 0.13333333333333333,
+    "f1_score": 0.23529411764705882,
+    "false_negative": 390,
+    "false_negative_rate": 0.8666666666666667,
+    "false_positive": 0,
+    "false_positive_rate": 0.0,
+    "precision": 1.0,
+    "recall": 0.13333333333333333,
+    "true_negative": 9550,
+    "true_positive": 60
+  },
+  "VELOCITY_005": {
+    "detection_rate": 0.13333333333333333,
+    "f1_score": 0.23529411764705882,
+    "false_negative": 390,
+    "false_negative_rate": 0.8666666666666667,
+    "false_positive": 0,
+    "false_positive_rate": 0.0,
+    "precision": 1.0,
+    "recall": 0.13333333333333333,
+    "true_negative": 9550,
+    "true_positive": 60
+  },
+  "engine": {
+    "detection_rate": 0.8666666666666667,
+    "f1_score": 0.7730426164519327,
+    "false_negative": 60,
+    "false_negative_rate": 0.13333333333333333,
+    "false_positive": 169,
+    "false_positive_rate": 0.01769633507853403,
+    "precision": 0.6976744186046512,
+    "recall": 0.8666666666666667,
+    "true_negative": 9381,
+    "true_positive": 390
+  }
+}

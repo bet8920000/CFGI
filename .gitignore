@@ -18,3 +18,11 @@ coverage/
 .DS_Store
 
 *.egg-info/
+
+# Public synthetic demo data is explicitly allowed; all other CSV remains ignored.
+!data/
+!data/synthetic/
+!data/synthetic/cfgi_events.csv
+reports/*
+!reports/
+!reports/metrics.json

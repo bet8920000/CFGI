@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
-from typing import Iterable
 
 
 @dataclass(frozen=True)
@@ -51,7 +51,7 @@ def detect_velocity(events: Iterable[Event], minimum_events: int = 5, window_min
     return _dedupe(signals)
 
 
-def detect_amount_spike(events: Iterable[Event], minimum_amount: Decimal = Decimal("10000")) -> list[Signal]:
+def detect_amount_spike(events: Iterable[Event], minimum_amount: Decimal = Decimal(10000)) -> list[Signal]:
     """Flag a single unusually large synthetic transaction above a configured threshold."""
     return [
         Signal("AMOUNT_SPIKE_001", e.account_token, 35, {
