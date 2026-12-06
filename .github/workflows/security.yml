@@ -1,0 +1,39 @@
+name: security
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Dependency review
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
+
+      - name: CodeQL initialization
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript, python
+
+      - name: CodeQL analysis
+        uses: github/codeql-action/analyze@v3
+
+      - name: SQL policy check
+        run: |
+          ! grep -RniE '(DROP DATABASE|TRUNCATE|COPY .*PROGRAM|dblink|pg_read_file)' sql/ || \
+            (echo 'Potentially dangerous SQL detected; review required' && exit 1)
