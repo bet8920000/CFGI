@@ -5,6 +5,7 @@ CFGI produce indicadores, no veredictos. Toda señal requiere revisión humana y
 ## No permitido
 
 - acceder sin autorización a datos privados;
+- incluir nombres de personas, cédulas, pasaportes, teléfonos, correos, direcciones, cuentas, tarjetas, IBAN, identificadores fiscales o cualquier dato que permita identificar a una persona;
 - usar credenciales robadas o bases filtradas;
 - identificar personas detrás de datos anonimizados;
 - bloquear, sancionar, despedir o denunciar automáticamente;
@@ -25,3 +26,7 @@ CFGI produce indicadores, no veredictos. Toda señal requiere revisión humana y
 - evaluación profesional de Ley 8968 y demás obligaciones aplicables.
 
 Si un caso de uso no puede implementarse legalmente con los datos disponibles, debe deshabilitarse.
+
+## Identificadores de demostración
+
+Las demos deben usar tokens como `usuario_anonimo_0001`, `dispositivo_anonimo_0001_01` y `comercio_sintetico_0001`. No deben usar nombres ficticios que parezcan personas reales ni valores con formato de cédula, teléfono, correo, cuenta bancaria o identificador fiscal. La etiqueta `is_simulated=true` es obligatoria.

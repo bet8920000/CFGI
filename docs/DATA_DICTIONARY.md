@@ -1,6 +1,6 @@
 # Data Dictionary
 
-All public demo values are synthetic and must remain marked `is_simulated=true`.
+All public demo values are synthetic and must remain marked `is_simulated=true`. The generator uses tokens such as `usuario_anonimo_0001`, `dispositivo_anonimo_0001_01` and `comercio_sintetico_0001`. These are not names, identity numbers or real account references.
 
 ## Synthetic event fields
 
@@ -10,11 +10,11 @@ All public demo values are synthetic and must remain marked `is_simulated=true`.
 | `transaction_id` | string | Synthetic transaction reference. |
 | `timestamp` | UTC timestamp | Event time; invalid timestamps are rejected. |
 | `amount` | decimal | Non-negative transaction amount. |
-| `user_id` | token | Synthetic subject token; not a real identity. |
-| `device_id` | token | Synthetic device token. |
+| `user_id` | token | Anonymous synthetic token; never a name, identity number, email, phone or account number. |
+| `device_id` | token | Anonymous synthetic device token; never a serial number tied to a real device. |
 | `transaction_status` | enum-like text | Approved or rejected input state. |
 | `risk_label` | integer | Synthetic ground truth: `0` normal, `1` simulated anomaly. |
-| `merchant_id` | token | Synthetic merchant reference. |
+| `merchant_id` | token | Synthetic merchant reference; never a real company, tax ID or bank reference. |
 | `scenario` | enum-like text | Scenario used by the generator. |
 | `is_simulated` | boolean | Must be `true` for the public demo. |
 

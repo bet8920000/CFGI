@@ -9,6 +9,7 @@ CFGI es un sistema técnico de análisis de indicadores de fraude sobre datos au
 - Sin credenciales, filtraciones, bypass de autenticación o reidentificación.
 - Datasets clasificados y aprobados antes de ingresar al pipeline.
 - Demos y pruebas con registros `SIMULATED`.
+- Identificadores anónimos sintéticos; nunca nombres, cédulas, teléfonos, correos, cuentas o datos fiscales.
 - Auditoría inmutable, control de acceso y exportaciones restringidas.
 
 ## Arquitectura

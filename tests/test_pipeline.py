@@ -36,3 +36,13 @@ def test_metrics_are_calculated_from_pipeline_output():
     assert 0 <= result["engine"]["precision"] <= 1
     assert 0 <= result["engine"]["recall"] <= 1
     assert result["engine"]["true_positive"] + result["engine"]["false_negative"] == int(frame.risk_label.sum())
+
+
+def test_public_fixture_uses_anonymous_tokens_only():
+    frame = generate_synthetic_events(10_000)
+    values = " ".join(frame["user_id"].astype(str)) + " " + " ".join(frame["device_id"].astype(str))
+    forbidden_markers = ("@", ".com", "cedula", "cédula", "pasaporte", "telefono", "teléfono", "iban")
+    assert all(marker not in values.lower() for marker in forbidden_markers)
+    assert frame["user_id"].str.startswith("usuario_anonimo_").all()
+    assert frame["device_id"].str.startswith("dispositivo_anonimo_").all()
+    assert frame["is_simulated"].eq(True).all()
