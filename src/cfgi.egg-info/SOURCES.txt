@@ -1,0 +1,11 @@
+LICENSE
+README.md
+pyproject.toml
+src/cfgi.egg-info/PKG-INFO
+src/cfgi.egg-info/SOURCES.txt
+src/cfgi.egg-info/dependency_links.txt
+src/cfgi.egg-info/requires.txt
+src/cfgi.egg-info/top_level.txt
+src/cfgi_detection/rules.py
+tests/test_detection.py
+tests/test_sql_security.py

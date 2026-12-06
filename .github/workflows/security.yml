@@ -9,12 +9,23 @@ permissions:
   security-events: write
 
 jobs:
-  security:
+  tests-and-security:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install test dependencies
+        run: python -m pip install -e '.[test]'
+
+      - name: Run detection and SQL security tests
+        run: pytest
 
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v2
@@ -28,7 +39,7 @@ jobs:
       - name: CodeQL initialization
         uses: github/codeql-action/init@v3
         with:
-          languages: javascript, python
+          languages: python
 
       - name: CodeQL analysis
         uses: github/codeql-action/analyze@v3

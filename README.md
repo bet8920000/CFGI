@@ -49,6 +49,15 @@ cp .env.example .env
 4. Toda automatización debe ser reversible y mantener `human_review_required=true`.
 5. Revisar `SECURITY.md` antes de reportar o corregir vulnerabilidades.
 
+## Verificación reproducible
+
+```bash
+python3 -m pip install -e '.[test]'
+pytest
+```
+
+La guía [`docs/VERIFICATION.md`](docs/VERIFICATION.md) incluye las pruebas del motor, la validación de falsos positivos y las consultas que verifican en el catálogo real de PostgreSQL las restricciones, RLS, triggers, funciones y permisos.
+
 ## Licencia y uso
 
 Apache-2.0. La licencia no sustituye una evaluación legal, de seguridad o de privacidad. Ver `docs/RESPONSIBLE_USE.md`.

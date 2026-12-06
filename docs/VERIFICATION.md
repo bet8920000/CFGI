@@ -1,0 +1,39 @@
+# Verification Evidence
+
+Estas comprobaciones convierten las garantías del proyecto en evidencia reproducible.
+
+## 1. Motor de detección
+
+El motor está en `src/cfgi_detection/rules.py`. Las reglas visibles son `VELOCITY_005`, `AMOUNT_SPIKE_001` y `NEW_DEVICE_002`. Cada señal devuelve `rule_id`, `score` y evidencia estructurada. No devuelve una conclusión de culpabilidad.
+
+Ejecutar:
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[test]'
+pytest
+```
+
+`tests/test_detection.py` comprueba patrones positivos y negativos, límites de ventana, eventos rechazados y fixtures marcados como sintéticos.
+
+## 2. Evidencia inmutable
+
+`sql/001_security_baseline.sql` crea `audit_events`, un trigger `BEFORE UPDATE OR DELETE` y la función `prevent_audit_mutation()`. Una modificación o eliminación debe fallar con `audit_events is append-only`.
+
+## 3. PostgreSQL real
+
+Aplicar la migración en una base de prueba y ejecutar:
+
+```bash
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/001_security_baseline.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/verify_security_baseline.sql
+```
+
+La verificación consulta `pg_constraint`, `pg_policies`, `pg_trigger`, `pg_tables` y `has_table_privilege`. Por tanto, no depende solo de leer el archivo SQL: comprueba el catálogo real de PostgreSQL.
+
+## 4. Pruebas automatizadas
+
+La suite contiene tests de detección positiva, tests de falso positivo esperado, tests de seguridad estructural y validación de configuración. Para una prueba PostgreSQL de integración, usar una base efímera de test y ejecutar las dos consultas anteriores con un usuario administrador de test.
+
+No usar datos reales. Todos los fixtures del repositorio son sintéticos y tienen `is_simulated=true`.
