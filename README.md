@@ -47,17 +47,19 @@
 * **Trazabilidad:** Auditoría inmutable, control de acceso basado en roles y exportaciones restringidas.
 
 ---
-
-## 🏗️ Arquitectura del Pipeline
-
 ```mermaid
 flowchart TD
-    A[📂 Datasets Aprobados<br/>DATA_MODE=SYNTHETIC] --> B{🛡️ Validación y<br/>Anonimización}
-    B -->|No conforme| C[🚫 Descarte y Log<br/>de Rechazo]
-    B -->|Válido| D[⚙️ Motor de Indicadores<br/>Python]
-    D --> E[(🗄️ PostgreSQL<br/>Auditoría Inmutable)]
-    D --> F[📋 Generación de Caso<br/>Explicable]
-    F --> G[👩‍💻 Revisión Humana]
+    A[Datasets Aprobados - DATA_MODE=SYNTHETIC] --> B{Validacion y Anonimizacion}
+    B -->|No conforme| C[Descarte y Log de Rechazo]
+    B -->|Valido| D[Motor de Indicadores - Python]
+    D --> E[(PostgreSQL - Auditoria Inmutable)]
+    D --> F[Generacion de Caso Explicable]
+    F --> G[Revision Humana]
+```
+
+**CFGI** es un sistema técnico de análisis de indicadores de fraude sobre datos autorizados. Genera señales explicables y casos estructurados para revisión humana; **no determina culpabilidad** ni ejecuta bloqueos automáticos sin supervisión.
+
+
 
 CFGI es un sistema técnico de análisis de indicadores de fraude sobre datos autorizados. Genera señales explicables y casos para revisión humana; no determina culpabilidad.
 
