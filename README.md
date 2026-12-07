@@ -1,4 +1,4 @@
-# CFGI
+
 <div align="center">
 
 # 🛡️ CFGI
