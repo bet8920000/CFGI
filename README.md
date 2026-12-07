@@ -1,4 +1,63 @@
 # CFGI
+<div align="center">
+
+# 🛡️ CFGI
+### **Sistema Técnico de Análisis de Indicadores de Fraude y Auditoría**
+
+*Detección explicable sobre datos autorizados • Trazabilidad inmutable • Privacidad por diseño*
+
+<br>
+
+![License](https://img.shields.io/github/license/bet8920000/CFGI)
+![Pull Requests](https://img.shields.io/github/issues-pr/bet8920000/CFGI)
+![Issues](https://img.shields.io/github/issues/bet8920000/CFGI)
+![Stars](https://img.shields.io/github/stars/bet8920000/CFGI?style=social)
+![Watchers](https://img.shields.io/github/watchers/bet8920000/CFGI?style=social)
+![Forks](https://img.shields.io/github/forks/bet8920000/CFGI?style=social)
+
+<br>
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![Data Mode](https://img.shields.io/badge/DATA__MODE-SYNTHETIC-00C853?style=for-the-badge)
+![Security](https://img.shields.io/badge/Audit-Immutable-1E293B?style=for-the-badge)
+
+</div>
+
+---
+
+**CFGI** es un sistema técnico de análisis de indicadores de fraude sobre datos autorizados. Genera señales explicables y casos estructurados para revisión humana; **no determina culpabilidad** ni ejecuta bloqueos automáticos sin supervisión.
+
+> [!IMPORTANT]
+> **Gobernanza y Ética en Datos:** CFGI está diseñado bajo el principio de *Human-in-the-Loop* (supervisión humana obligatoria). Las señales emitidas son indicadores estadísticos y de reglas, nunca veredictos automatizados.
+
+> [!CAUTION]
+> **Restricción de Uso:** No ejecutar este repositorio con datos personales reales (PII) ni conectarlo a bases de datos productivas sin previa validación de cumplimiento normativo.
+
+---
+
+## 🔒 Principios de Seguridad y Gobernanza
+
+* **`DATA_MODE=SYNTHETIC` por defecto:** Ejecución aislada sobre entornos controlados.
+* **Sin integraciones en vivo:** Cero conexiones bancarias, tributarias o gubernamentales.
+* **Cero exposición de secretos:** Sin credenciales, filtraciones, bypass de autenticación o reidentificación.
+* **Control previo de ingesta:** Datasets clasificados y aprobados antes de ingresar al pipeline.
+* **Entorno de pruebas seguro:** Demos y validaciones ejecutadas únicamente con registros `SIMULATED`.
+* **Anonimización estricta:** Identificadores anónimos sintéticos; nunca nombres, cédulas, teléfonos, correos, cuentas o datos fiscales.
+* **Trazabilidad:** Auditoría inmutable, control de acceso basado en roles y exportaciones restringidas.
+
+---
+
+## 🏗️ Arquitectura del Pipeline
+
+```mermaid
+flowchart TD
+    A[📂 Datasets Aprobados<br/>DATA_MODE=SYNTHETIC] --> B{🛡️ Validación y<br/>Anonimización}
+    B -->|No conforme| C[🚫 Descarte y Log<br/>de Rechazo]
+    B -->|Válido| D[⚙️ Motor de Indicadores<br/>Python]
+    D --> E[(🗄️ PostgreSQL<br/>Auditoría Inmutable)]
+    D --> F[📋 Generación de Caso<br/>Explicable]
+    F --> G[👩‍💻 Revisión Humana]
 
 CFGI es un sistema técnico de análisis de indicadores de fraude sobre datos autorizados. Genera señales explicables y casos para revisión humana; no determina culpabilidad.
 
