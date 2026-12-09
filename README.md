@@ -57,6 +57,14 @@ flowchart TD
     F --> G[Revision Humana]
 ```
 
+### Arquitectura visual
+
+![Arquitectura visual de CFGI](docs/assets/cfgi-architecture.png)
+
+### Controles PostgreSQL
+
+![Controles PostgreSQL de CFGI](docs/assets/postgresql-controls.png)
+
 **CFGI** es un sistema técnico de análisis de indicadores de fraude sobre datos autorizados. Genera señales explicables y casos estructurados para revisión humana; **no determina culpabilidad** ni ejecuta bloqueos automáticos sin supervisión.
 
 
