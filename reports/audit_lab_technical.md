@@ -2,7 +2,7 @@
 
 ## Evidencia y ejecución
 
-La ejecución fue reproducible con `seed=2027`. Python generó los fixtures y calculó los indicadores. SQL representa los controles PostgreSQL del repositorio. Nmap, Nessus, Wireshark, Sentinel, Splunk, Power BI y ServiceNow GRC aparecen como integraciones simuladas y no como comandos ejecutados contra infraestructura real.
+El escenario de prueba usa fechas de enero de 2027 y se reproduce con `seed=2027`. La semilla no indica el año de medición ni una predicción. Python generó los fixtures y calculó los indicadores. SQL representa los controles PostgreSQL del repositorio. Nmap, Nessus, Wireshark, Sentinel, Splunk, Power BI y ServiceNow GRC aparecen como integraciones simuladas y no como comandos ejecutados contra infraestructura real.
 
 ## Hallazgos por dominio
 

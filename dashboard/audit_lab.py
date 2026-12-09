@@ -31,7 +31,7 @@ lab = load_lab(int(seed))
 
 st.title("CFGI Enterprise Audit Lab")
 st.markdown('<span class="lab-badge">SYNTHETIC • EDUCATIONAL • NO LIVE ACCESS</span>', unsafe_allow_html=True)
-st.caption("Cybersecurity • Fraud Analysis • IT Risk & GRC | Escenario: multinacional ficticia | Fecha de escenario: 2027-01-31")
+st.caption("Cybersecurity • Fraud Analysis • IT Risk & GRC | Escenario de prueba | Fecha del escenario: 2027-01-31")
 
 st.warning("Todos los registros, hallazgos, evidencias y resultados son sintéticos. Las herramientas externas aparecen como integraciones simuladas; no se ejecutaron escaneos contra redes, identidades, SIEM, ERP o producción.")
 
@@ -130,7 +130,7 @@ with tabs[5]:
         st.subheader("Control matrix")
         st.dataframe(lab["grc"], hide_index=True, use_container_width=True)
     st.metric("Shadow AI cases", int(lab["ai_governance"].shadow_ai.sum()))
-    st.info("La revisión incluye Shadow AI, agentes autónomos, clasificación de datos, supervisión humana y logging. Los use cases son ficticios.")
+    st.info("La revisión incluye Shadow AI, agentes autónomos, clasificación de datos, supervisión humana y logging. Los casos de uso se generan para el ejercicio.")
 
 with tabs[6]:
     frame = lab["vendors"]
