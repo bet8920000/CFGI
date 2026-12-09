@@ -1,46 +1,46 @@
 # CFGI — Repository Audit
 
-Fecha: 2026-12-06
+Date: 2026-12-06
 
-## Estado inicial
+## Initial state
 
-El repositorio ya contenía una base de seguridad pública: licencia Apache-2.0, `SECURITY.md`, threat model, política de uso responsable, migración PostgreSQL con RLS y auditoría append-only, reglas Python básicas y CI con pytest, CodeQL, Gitleaks, Dependency Review y validación SQL.
+The repository already contained a public security baseline: Apache-2.0 license, `SECURITY.md`, threat model, responsible use policy, PostgreSQL migration with RLS and append-only auditing, basic Python rules, and CI with pytest, CodeQL, Gitleaks, Dependency Review, and SQL validation.
 
-## Componentes existentes verificados
+## Existing components verified
 
-| Área | Estado inicial | Evidencia |
+| Area | Initial status | Evidence |
 |---|---|---|
-| Reglas explicables | Parcial | `src/cfgi_detection/rules.py` |
-| Pruebas positivas/negativas | Parcial | `tests/test_detection.py` |
-| Esquema PostgreSQL | Parcial | `sql/001_security_baseline.sql` |
-| RLS y permisos | Definido; verificación de catálogo preparada | `sql/verify_security_baseline.sql` |
-| Auditoría append-only | Implementada en migración | trigger `audit_events_append_only` |
-| Dataset sintético 10.000+ | Faltante | Implementado en esta ampliación |
-| Ingesta y validación CSV | Faltante | Implementado en esta ampliación |
-| Métricas reproducibles | Faltante | Implementado en esta ampliación |
-| Dashboard | Faltante | Implementado en esta ampliación |
-| Integración PostgreSQL ejecutable | Parcial | SQL disponible; requiere instancia de test |
+| Explainable rules | Partial | `src/cfgi_detection/rules.py` |
+| Positive/negative tests | Partial | `tests/test_detection.py` |
+| PostgreSQL schema | Partial | `sql/001_security_baseline.sql` |
+| RLS and permissions | Defined; catalog verification prepared | `sql/verify_security_baseline.sql` |
+| Append-only auditing | Implemented in migration | trigger `audit_events_append_only` |
+| Synthetic dataset 10,000+ | Missing | Implemented in this extension |
+| CSV ingestion and validation | Missing | Implemented in this extension |
+| Reproducible metrics | Missing | Implemented in this extension |
+| Dashboard | Missing | Implemented in this extension |
+| Runnable PostgreSQL integration | Partial | SQL available; requires a test instance |
 
-## Deuda y riesgos iniciales
+## Initial debt and risks
 
-1. Las reglas operaban sobre objetos Python pequeños y no sobre un pipeline de DataFrame reproducible.
-2. No existía una fuente sintética grande para medir detección y calidad.
-3. No había una salida machine-readable de métricas.
-4. La suite no cubría todavía CSV, duplicados, nulos y timestamps.
-5. La verificación PostgreSQL dependía de ejecutar `psql` en una base de prueba.
-6. No había dashboard para inspeccionar resultados reales del pipeline.
-7. El motor no debía confundirse con un clasificador de personas; esa limitación se conserva.
+1. The rules operated on small Python objects rather than a reproducible DataFrame pipeline.
+2. There was no large synthetic source for measuring detection and quality.
+3. There was no machine-readable metrics output.
+4. The test suite did not yet cover CSV, duplicates, nulls, and timestamps.
+5. PostgreSQL verification depended on running `psql` against a test database.
+6. There was no dashboard for inspecting actual pipeline results.
+7. The engine must not be confused with a people classifier; that limitation is retained.
 
-## Prioridades implementadas
+## Implemented priorities
 
-- P0: datos sintéticos reproducibles y sin información real.
-- P0: ingestión, validación, normalización y rechazo de entradas inválidas.
-- P0: reglas determinísticas con evidencia y versión.
-- P0: evaluación desde `risk_label` generado, sin resultados inventados.
-- P1: dashboard Streamlit/Plotly.
-- P1: CI ampliado con lint, Bandit y ejecución de demo/tests.
-- P1: documentación de reproducción externa.
+- P0: reproducible synthetic data with no real information.
+- P0: ingestion, validation, normalization, and rejection of invalid inputs.
+- P0: deterministic rules with evidence and version.
+- P0: evaluation from generated `risk_label`, with no fabricated results.
+- P1: Streamlit/Plotly dashboard.
+- P1: expanded CI with lint, Bandit, and sample pipeline and test execution.
+- P1: external reproduction documentation.
 
-## Pendiente explícito
+## Explicitly pending
 
-La ejecución contra PostgreSQL requiere una instancia efímera o de CI con PostgreSQL disponible. El repositorio incluye migración, rollback y verificador de catálogo; no se declara una prueba de integración PostgreSQL como pasada hasta ejecutarla en ese entorno.
+Execution against PostgreSQL requires an ephemeral or CI instance with PostgreSQL available. The repository includes a migration, rollback, and catalog verifier; a PostgreSQL integration test is not declared passed until it has been run in that environment.

@@ -1,36 +1,36 @@
 # Security Policy
 
-## Alcance
+## Scope
 
-Este repositorio está diseñado para desarrollo, pruebas y demostraciones con datos sintéticos o autorizados. No está autorizado para acceder a sistemas privados, bases bancarias, tributarias o gubernamentales sin un marco legal y contractual documentado.
+This repository is intended for development, testing, and demonstrations using synthetic or authorized data. Access to private systems, banking, tax, or government databases is not authorized without a documented legal and contractual framework.
 
-## Reporte responsable
+## Responsible Disclosure
 
-No publiques vulnerabilidades, credenciales, dumps ni datos personales en issues o pull requests. Reporta de forma privada al propietario del repositorio con:
+Do not publish vulnerabilities, credentials, dumps, or personal data in issues or pull requests. Report them privately to the repository owner with:
 
-- versión o commit afectado;
-- pasos mínimos de reproducción sin datos reales;
-- impacto técnico;
-- evidencia sanitizada;
-- mitigación sugerida.
+- affected version or commit;
+- minimal reproduction steps using no real data;
+- technical impact;
+- sanitized evidence;
+- suggested mitigation.
 
-## Controles mínimos antes de despliegue
+## Minimum Controls Before Deployment
 
-- revisión de threat model;
-- SAST, dependency scan y secret scan en CI;
-- rotación de credenciales;
-- MFA y branch protection en el proveedor Git;
-- backups cifrados y prueba de restauración;
-- RLS y mínimo privilegio en PostgreSQL;
-- logs centralizados e inmutables;
-- pruebas de abuso y validación de exportaciones;
-- revisión legal y de privacidad para cualquier dato real.
+- threat model review;
+- SAST, dependency scan, and secret scan in CI;
+- credential rotation;
+- MFA and branch protection with the Git provider;
+- encrypted backups and a restoration test;
+- RLS and least privilege in PostgreSQL;
+- centralized, immutable logs;
+- abuse testing and export validation;
+- legal and privacy review for any real data.
 
-## Respuesta a incidentes
+## Incident Response
 
-1. Revocar o rotar secretos comprometidos.
-2. Preservar logs y `correlation_id`.
-3. Contener el componente afectado.
-4. Evaluar exposición y retención.
-5. Corregir, probar y documentar.
-6. Notificar a las partes correspondientes según el marco aplicable.
+1. Revoke or rotate compromised secrets.
+2. Preserve logs and `correlation_id`.
+3. Contain the affected component.
+4. Assess exposure and retention.
+5. Remediate, test, and document.
+6. Notify the relevant parties according to the applicable framework.

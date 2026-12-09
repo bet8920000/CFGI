@@ -1,11 +1,11 @@
 flowchart TB
-    subgraph Roles[Roles y permisos]
+    subgraph Roles[Roles and permissions]
         APP[cfgi_app<br/>NOINHERIT]
-        AUD[cfgi_auditor<br/>NOINHERIT / solo lectura]
-        MIG[rol migrador<br/>separado del runtime]
+        AUD[cfgi_auditor<br/>NOINHERIT / read-only]
+        MIG[Migration role<br/>separate from runtime]
     end
 
-    subgraph Gate[Controles de datos]
+    subgraph Gate[Data controls]
         D[ datasets ]
         F[ fraud_events ]
         R[ detection_rules ]
@@ -14,30 +14,30 @@ flowchart TB
         E[ evidence ]
     end
 
-    subgraph Audit[Auditoría]
+    subgraph Audit[Audit]
         A[ audit_events ]
-        T[ trigger append-only ]
+        T[ append-only trigger ]
         L[ audit_logs view ]
     end
 
-    APP -->|RLS por app.role| D
-    APP -->|ingesta aprobada| F
+    APP -->|RLS by app.role| D
+    APP -->|approved ingestion| F
     APP -->|analysis / service| R
     APP -->|analysis / service| S
     APP -->|analysis / service| C
     APP -->|analysis / service| E
-    AUD -->|SELECT + policy RLS| D
-    AUD -->|SELECT + policy RLS| F
-    AUD -->|SELECT + policy RLS| R
-    AUD -->|SELECT + policy RLS| S
-    AUD -->|SELECT + policy RLS| C
-    AUD -->|SELECT + policy RLS| E
+    AUD -->|SELECT + RLS policy| D
+    AUD -->|SELECT + RLS policy| F
+    AUD -->|SELECT + RLS policy| R
+    AUD -->|SELECT + RLS policy| S
+    AUD -->|SELECT + RLS policy| C
+    AUD -->|SELECT + RLS policy| E
     AUD -->|SELECT| L
-    APP -->|INSERT, nunca UPDATE/DELETE| A
+    APP -->|INSERT, never UPDATE/DELETE| A
     A --> T
     A --> L
-    MIG -->|migraciones revisadas| Gate
-    MIG -->|migraciones revisadas| Audit
+    MIG -->|reviewed migrations| Gate
+    MIG -->|reviewed migrations| Audit
 
     classDef role fill:#eef2ff,stroke:#4f46e5,color:#1e1b4b
     classDef data fill:#ecfdf5,stroke:#059669,color:#064e3b

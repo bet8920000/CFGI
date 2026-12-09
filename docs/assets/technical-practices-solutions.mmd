@@ -1,0 +1,31 @@
+flowchart TD
+    A0[DATA HANDLING] --> A1[Authorized input]
+    A1 --> A2[Schema validation<br/>Implemented]
+    A2 --> A3[Synthetic-only enforcement<br/>Not fully enforced]
+    A3 --> A4[Explainable rules and evidence<br/>Implemented]
+
+    A4 --> B0[DATABASE CONTROLS]
+    B0 --> B1[Least-privilege roles<br/>Defined in SQL]
+    B1 --> B2[Row-level security<br/>Defined in SQL]
+    B2 --> B3[Append-only audit events<br/>Defined in SQL]
+    B3 --> B4[PostgreSQL integration tests<br/>Pending]
+
+    C0[CHANGE CONTROLS] --> C1[Pull request review]
+    C1 --> C2[pytest, Ruff, Bandit]
+    C2 --> C3[CodeQL, Gitleaks, dependency review]
+    C3 --> C4[Versioned SQL migrations<br/>and verification scripts]
+    C4 -. verification gate .-> B4
+
+    C4 -. deployment planning .-> D0[OPERATIONAL RESILIENCE]
+    D0 --> D1[Tenant isolation<br/>Pending]
+    D1 --> D2[Encrypted backups and restore tests<br/>Pending]
+    D2 --> D3[Monitoring and incident runbooks<br/>Pending]
+
+    classDef implemented fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef sql fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef pending fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef process fill:#eef2ff,stroke:#4f46e5,color:#1e1b4b
+    class A2,A4 implemented
+    class B1,B2,B3 sql
+    class A3,B4,D1,D2,D3 pending
+    class A0,A1,B0,C0,C1,C2,C3,C4,D0 process

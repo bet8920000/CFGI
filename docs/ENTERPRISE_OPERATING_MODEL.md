@@ -1,34 +1,34 @@
-# Modelo operativo empresarial de CFGI
+# CFGI Enterprise Operating Model
 
-Las empresas grandes no dependen de una sola regla o de una sola herramienta. Separan gobierno, desarrollo, seguridad, operación y recuperación. Este modelo muestra cómo encajan esas prácticas con los componentes que ya existen en CFGI.
+Large organizations do not rely on a single rule or tool. They separate governance, development, security, operations, and recovery. This model shows how those practices fit with the components already in CFGI.
 
-![Modelo operativo empresarial de CFGI](assets/enterprise-operating-model.png)
+![CFGI enterprise operating model](assets/enterprise-operating-model.png)
 
-## Cómo leer el diagrama
+## How to read the diagram
 
-Verde significa implementado en el repositorio o en sus migraciones. Amarillo significa preparado en documentación o SQL, pero requiere una operación de despliegue. Rojo significa una capacidad que todavía debe construirse y probarse. Azul representa un componente del flujo actual.
+Green means implemented in the repository or its migrations. Yellow means prepared in documentation or SQL, but requires a deployment operation. Red means a capability that still needs to be built and tested. Blue represents a component in the current workflow.
 
-## Prácticas que ya encajan con CFGI
+## Practices that already fit CFGI
 
-El cambio debe pasar por un issue y una revisión de pull request. El workflow actual ejecuta pytest, Ruff, Bandit, CodeQL, Gitleaks y Dependency Review. Las migraciones SQL tienen scripts de aplicación, rollback y verificadores de catálogo. El motor produce señales explicables y mantiene la revisión humana.
+Changes must go through an issue and a pull request review. The current workflow runs pytest, Ruff, Bandit, CodeQL, Gitleaks, and Dependency Review. SQL migrations have apply and rollback scripts, as well as catalog verifiers. The engine produces explainable signals and retains human review.
 
-La base de datos separa el rol de aplicación del auditor y del migrador. RLS, `FORCE ROW LEVEL SECURITY`, permisos mínimos y auditoría append-only están definidos en las migraciones. Los datasets tienen clasificación, propósito, autorización, retención, versión de esquema y checksum como parte del contrato de gobierno.
+The database separates the application role from the auditor and migrator roles. RLS, `FORCE ROW LEVEL SECURITY`, least-privilege permissions, and append-only auditing are defined in the migrations. Datasets include classification, purpose, authorization, retention, schema version, and checksum as part of the governance contract.
 
-## Prácticas que una empresa debe operar además del código
+## Practices a company must operate beyond the code
 
-Un equipo de plataforma debe ejecutar backups cifrados, verificar su integridad y practicar restores en una base aislada. Un equipo de seguridad debe revisar accesos periódicamente, rotar secretos y mantener runbooks de incidentes. Un equipo de operaciones debe definir métricas, alertas, SLOs y responsables de respuesta.
+A platform team must run encrypted backups, verify their integrity, and practice restores in an isolated database. A security team must review access regularly, rotate secrets, and maintain incident runbooks. An operations team must define metrics, alerts, SLOs, and response owners.
 
-La revisión de tenants no se considera resuelta por `app.role`. CFGI aún necesita `tenant_id`, claims de identidad y políticas RLS por tenant antes de afirmar aislamiento multi-tenant. La promoción por ambientes, la observabilidad, los backups y la respuesta a incidentes también requieren integración de infraestructura.
+Tenant review is not considered resolved by `app.role`. CFGI still needs `tenant_id`, identity claims, and tenant-level RLS policies before it can claim multi-tenant isolation. Environment promotion, observability, backups, and incident response also require infrastructure integration.
 
-## Flujo recomendado para un cambio
+## Recommended change workflow
 
-1. Registrar el cambio y su impacto en privacidad, reglas y SQL.
-2. Abrir pull request con fixtures positivos y negativos.
-3. Ejecutar CI y revisar resultados de seguridad y dependencias.
-4. Aplicar migraciones en una base efímera y ejecutar ambos verificadores.
-5. Promover a un ambiente de prueba con datos sintéticos.
-6. Validar métricas, permisos RLS, auditoría y rollback.
-7. Obtener aprobación humana antes de cualquier acción operacional.
-8. Registrar la versión desplegada y mantener un plan de reversión.
+1. Record the change and its impact on privacy, rules, and SQL.
+2. Open a pull request with positive and negative fixtures.
+3. Run CI and review security and dependency results.
+4. Apply migrations to an ephemeral database and run both verifiers.
+5. Promote to a test environment with synthetic data.
+6. Validate metrics, RLS permissions, auditing, and rollback.
+7. Obtain human approval before any operational action.
+8. Record the deployed version and maintain a rollback plan.
 
-Este flujo amplía la arquitectura existente sin inventar integraciones bancarias, datos personales reales ni decisiones automáticas de culpabilidad.
+This workflow extends the existing architecture without inventing banking integrations, real personal data, or automated decisions about culpability.

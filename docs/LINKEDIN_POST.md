@@ -1,33 +1,33 @@
-## Publicación para LinkedIn
+## LinkedIn Post
 
-Estoy desarrollando **CFGI**, una plataforma técnica para el análisis de indicadores de fraude con privacidad por diseño.
+I’m developing **CFGI**, a technical platform for analyzing fraud indicators with privacy by design.
 
-El objetivo no es crear una caja negra ni emitir acusaciones automáticas. CFGI trabaja con señales explicables, evidencia reproducible y revisión humana.
+The goal is not to create a black box or make automated accusations. CFGI works with explainable signals, reproducible evidence, and human review.
 
-### Enfoque técnico
+### Technical approach
 
-- Python 3 para APIs, procesamiento, validaciones y automatización.
-- PostgreSQL para eventos, señales, casos y auditoría.
-- Reglas SQL versionadas con umbrales y evidencia.
-- Cálculo de Precision, Recall, FPR y FNR.
-- Monitoreo de drift y cambios de tendencia.
-- Pipeline de ingesta con clasificación y autorización obligatorias.
-- Audit log inmutable y trazabilidad por `correlation_id`.
-- Idempotencia para evitar reprocesamiento de eventos.
-- RBAC, RLS, cifrado, minimización y exportaciones restringidas.
-- CI con secret scanning, dependency review, CodeQL y validaciones SQL.
-- Modo sintético por defecto; integraciones externas deshabilitadas.
+- Python 3 for APIs, processing, validation, and automation.
+- PostgreSQL for events, signals, cases, and auditing.
+- Versioned SQL rules with thresholds and evidence.
+- Precision, Recall, FPR, and FNR calculation.
+- Drift and trend-change monitoring.
+- Ingestion pipeline with mandatory classification and authorization.
+- Immutable audit log and traceability through `correlation_id`.
+- Idempotency to prevent event reprocessing.
+- RBAC, RLS, encryption, minimization, and restricted exports.
+- CI with secret scanning, dependency review, CodeQL, and SQL validation.
+- Synthetic mode by default; external integrations disabled.
 
-### Principios
+### Principles
 
-- No acceso no autorizado a bases privadas.
-- No uso de credenciales filtradas.
-- No reidentificación de personas.
-- No decisiones irreversibles automatizadas.
-- No datos personales, financieros o fiscales en el repositorio.
+- No unauthorized access to private databases.
+- No use of leaked credentials.
+- No reidentification of people.
+- No automated irreversible decisions.
+- No personal, financial, or tax data in the repository.
 
-El proyecto se publica con licencia **Apache-2.0** y una política de uso responsable. Cualquier despliegue con datos reales requiere autorización documentada, evaluación de seguridad, revisión de privacidad y validación legal aplicable.
+The project is released under the **Apache-2.0** license and a responsible use policy. Any deployment with real data requires documented authorization, a security assessment, a privacy review, and applicable legal validation.
 
-La meta es construir una base técnica verificable: menos promesas, más controles, evidencia, pruebas y trazabilidad.
+The goal is to build a verifiable technical foundation: fewer promises, more controls, evidence, tests, and traceability.
 
 #DataEngineering #SQL #PostgreSQL #FraudDetection #CyberSecurity #PrivacyByDesign #DataGovernance #OpenSource
