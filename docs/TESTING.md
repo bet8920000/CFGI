@@ -19,4 +19,4 @@ PostgreSQL integration tests are prepared through `sql/001_security_baseline.sql
 
 ## Regression policy
 
-A rule change requires a new `rule_version`, updated positive and negative fixtures, regenerated metrics, and review of false-positive and false-negative changes. Synthetic demo metrics must never be presented as production performance.
+A rule change requires a new `rule_version`, updated positive and negative fixtures, regenerated metrics, and review of false-positive and false-negative changes. Synthetic test metrics must never be presented as production performance.

@@ -1,12 +1,12 @@
 # Verification Evidence
 
-Estas comprobaciones convierten las garantías del proyecto en evidencia reproducible.
+These checks turn the project's guarantees into reproducible evidence.
 
-## 1. Motor de detección
+## 1. Detection Engine
 
-El motor canónico está en `src/cfgi/detection.py` y lo utilizan tanto `scripts/run_demo.py` como `dashboard/app.py`. `src/cfgi_detection/rules.py` conserva la API tipada `Event`/`Signal` como fachada de compatibilidad y delega en el motor canónico; no contiene reglas independientes. Las reglas visibles son `VELOCITY_005`, `AMOUNT_SPIKE_001`, `REPEATED_003`, `DEVICE_CHANGE_002` y `BEHAVIOR_SHIFT_004`. Cada señal devuelve `rule_id`, `score` y evidencia estructurada. No devuelve una conclusión de culpabilidad.
+The canonical engine is in `src/cfgi/detection.py` and is used by both `scripts/run_demo.py` and `dashboard/app.py`. `src/cfgi_detection/rules.py` retains the typed `Event`/`Signal` API as a compatibility facade and delegates to the canonical engine; it contains no independent rules. The visible rules are `VELOCITY_005`, `AMOUNT_SPIKE_001`, `REPEATED_003`, `DEVICE_CHANGE_002` and `BEHAVIOR_SHIFT_004`. Each signal returns `rule_id`, `score` and structured evidence. It does not return a finding of guilt.
 
-Ejecutar:
+Run:
 
 ```bash
 python3 -m venv .venv
@@ -15,15 +15,15 @@ python -m pip install -e '.[test]'
 pytest
 ```
 
-`tests/test_detection.py` comprueba patrones positivos y negativos, límites de ventana, eventos rechazados y fixtures marcados como sintéticos.
+`tests/test_detection.py` checks positive and negative patterns, window boundaries, rejected events and fixtures marked as synthetic.
 
-## 2. Evidencia inmutable
+## 2. Immutable Evidence
 
-`sql/001_security_baseline.sql` crea `audit_events`, un trigger `BEFORE UPDATE OR DELETE` y la función `prevent_audit_mutation()`. Una modificación o eliminación debe fallar con `audit_events is append-only`.
+`sql/001_security_baseline.sql` creates `audit_events`, a `BEFORE UPDATE OR DELETE` trigger and the `prevent_audit_mutation()` function. An update or deletion must fail with `audit_events is append-only`.
 
-## 3. PostgreSQL real
+## 3. Real PostgreSQL
 
-Aplicar la migración en una base de prueba y ejecutar:
+Apply the migrations to a test database and run:
 
 ```bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/001_security_baseline.sql
@@ -33,10 +33,10 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/verify_security_baseline.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/verify_postgresql_hardening.sql
 ```
 
-La verificación consulta `pg_constraint`, `pg_policies`, `pg_trigger`, `pg_tables`, `has_schema_privilege` y `has_table_privilege`. Por tanto, no depende solo de leer el archivo SQL: comprueba el catálogo real de PostgreSQL. La segunda migración añade `detection_rules`, `risk_signals`, `fraud_cases`, `evidence` y la vista compatible `audit_logs`. La tercera añade `FORCE ROW LEVEL SECURITY`, políticas explícitas de auditoría, límites de integridad y permisos de esquema.
+Verification queries `pg_constraint`, `pg_policies`, `pg_trigger`, `pg_tables`, `has_schema_privilege` and `has_table_privilege`. Therefore, it does not rely solely on reading the SQL file: it checks the actual PostgreSQL catalog. The second migration adds `detection_rules`, `risk_signals`, `fraud_cases`, `evidence` and the compatible view `audit_logs`. The third adds `FORCE ROW LEVEL SECURITY`, explicit audit policies, integrity constraints and schema permissions.
 
-## 4. Pruebas automatizadas
+## 4. Automated Tests
 
-La suite contiene tests de detección positiva, tests de falso positivo esperado, tests de seguridad estructural y validación de configuración. Para una prueba PostgreSQL de integración, usar una base efímera de test y ejecutar las dos consultas anteriores con un usuario administrador de test.
+The suite includes positive detection tests, expected false-positive tests, structural security tests and configuration validation. For a PostgreSQL integration test, use an ephemeral test database and run the two queries above with a test administrator user.
 
-No usar datos reales. Todos los fixtures del repositorio son sintéticos y tienen `is_simulated=true`.
+Do not use real data. All repository fixtures are synthetic and have `is_simulated=true`.

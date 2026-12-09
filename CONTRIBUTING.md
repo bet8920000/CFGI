@@ -1,18 +1,18 @@
 # Contributing
 
-## Antes de abrir un PR
+## Before opening a PR
 
-- No incluir secretos ni datos reales.
-- Añadir tests positivos y negativos.
-- Documentar migraciones y rollback.
-- Versionar reglas, umbrales y evidencia.
-- Ejecutar los checks locales.
-- Actualizar documentación y threat model si cambia el flujo de datos.
+- Do not include secrets or real data.
+- Add positive and negative tests.
+- Document migrations and rollback.
+- Version rules, thresholds, and evidence.
+- Run the local checks.
+- Update the documentation and threat model if the data flow changes.
 
-## Criterios de aprobación
+## Approval criteria
 
-- CI verde.
-- Revisión de seguridad para cambios de ingestión, SQL, autenticación o exportación.
-- Sin acceso externo habilitado por defecto.
-- Human review obligatorio para casos.
-- No se presentan indicadores como hechos probados.
+- CI is green.
+- Security review for changes to ingestion, SQL, authentication, or export.
+- External access is not enabled by default.
+- Human review is mandatory for cases.
+- Indicators are not presented as proven facts.

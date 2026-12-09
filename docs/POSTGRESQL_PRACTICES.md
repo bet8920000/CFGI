@@ -1,8 +1,8 @@
-# Prácticas PostgreSQL de CFGI
+# CFGI PostgreSQL Practices
 
-La capa PostgreSQL de CFGI separa el dataset de entrada, los eventos normalizados, las reglas versionadas, las señales, los casos, la evidencia y la auditoría. Las migraciones no convierten el prototipo en un servicio de producción; establecen controles verificables para una base de prueba o un despliegue revisado.
+CFGI's PostgreSQL layer separates the input dataset, normalized events, versioned rules, signals, cases, evidence, and audit records. The migrations do not turn the prototype into a production service; they establish verifiable controls for a test database or a reviewed deployment.
 
-## Orden de aplicación
+## Application Order
 
 ```bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/001_security_baseline.sql
@@ -12,49 +12,49 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/verify_security_baseline.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/verify_postgresql_hardening.sql
 ```
 
-La migración `003` no borra tablas ni datos. Refuerza permisos del esquema, habilita `FORCE ROW LEVEL SECURITY`, crea las políticas explícitas de lectura para `cfgi_auditor`, fija un `search_path` seguro para el trigger de auditoría y añade límites de integridad para importes, checksums y metadatos.
+Migration `003` does not delete tables or data. It strengthens schema permissions, enables `FORCE ROW LEVEL SECURITY`, creates explicit read policies for `cfgi_auditor`, sets a secure `search_path` for the audit trigger, and adds integrity constraints for amounts, checksums, and metadata.
 
-## Controles implementados
+## Implemented Controls
 
-`cfgi_app` no puede crear objetos en `public`, ni actualizar o eliminar `audit_events`. La auditoría conserva el trigger append-only de `001_security_baseline.sql`. Las tablas principales quedan bajo `FORCE ROW LEVEL SECURITY`, por lo que el propietario de la tabla también pasa por RLS. Los superusuarios y administradores de infraestructura siguen siendo una frontera separada.
+`cfgi_app` cannot create objects in `public` or update or delete `audit_events`. The audit trail retains the append-only trigger from `001_security_baseline.sql`. The main tables are subject to `FORCE ROW LEVEL SECURITY`, so the table owner is also subject to RLS. Superusers and infrastructure administrators remain a separate boundary.
 
-El rol `cfgi_auditor` recibe permisos de lectura y políticas `FOR SELECT` en todas las tablas analíticas. Esto evita confundir un `GRANT SELECT` con una autorización efectiva cuando RLS está activa.
+The `cfgi_auditor` role receives read permissions and `FOR SELECT` policies on all analytical tables. This avoids mistaking a `GRANT SELECT` for effective authorization when RLS is enabled.
 
-La aplicación sigue usando `app.role` para distinguir `ingestion`, `analysis` y `service`. Ese contexto debe establecerse con `SET LOCAL` desde una capa de conexión confiable. La migración no presenta un GUC de sesión como aislamiento multi-tenant. Para tenants reales hace falta añadir `tenant_id`, claims de identidad y políticas por tenant en una migración posterior.
+The application continues to use `app.role` to distinguish `ingestion`, `analysis`, and `service`. This context must be set with `SET LOCAL` from a trusted connection layer. The migration does not present a session GUC as multi-tenant isolation. Real tenants require adding `tenant_id`, identity claims, and per-tenant policies in a later migration.
 
-## Roles empresariales y RLS
+## Enterprise Roles and RLS
 
-La migración `003` crea roles de grupo `NOLOGIN`. Las cuentas humanas, de servicio o de CI se provisionan aparte y reciben solo el rol que necesitan.
+Migration `003` creates `NOLOGIN` group roles. Human, service, or CI accounts are provisioned separately and receive only the role they need.
 
-| Rol | Permisos RLS principales |
+| Role | Main RLS permissions |
 |---|---|
-| `cfgi_ingestion` | Inserta datasets en `PENDING_REVIEW` y eventos sintéticos. No modifica señales, casos ni auditoría. |
-| `cfgi_analysis` | Lee datasets aprobados y eventos. Crea o actualiza señales, casos y evidencia con sus constraints. |
-| `cfgi_reviewer` | Lee el expediente completo y solo actualiza estados de señales y casos dentro de las transiciones permitidas. |
-| `cfgi_auditor` | Solo lectura explícita sobre datasets, eventos, reglas, señales, casos, evidencia y `audit_logs`. |
-| `cfgi_migrator` | Rol operativo separado para migraciones aprobadas. Sus privilegios de tabla se usan fuera del runtime. |
+| `cfgi_ingestion` | Inserts datasets in `PENDING_REVIEW` and synthetic events. Does not modify signals, cases, or audit records. |
+| `cfgi_analysis` | Reads approved datasets and events. Creates or updates signals, cases, and evidence subject to their constraints. |
+| `cfgi_reviewer` | Reads the complete case file and only updates signal and case statuses within the permitted transitions. |
+| `cfgi_auditor` | Explicitly read-only access to datasets, events, rules, signals, cases, evidence, and `audit_logs`. |
+| `cfgi_migrator` | Separate operational role for approved migrations. Its table privileges are used outside the runtime. |
 
-El rol heredado `cfgi_app` se conserva para compatibilidad con el prototipo y sus políticas basadas en `app.role`. Los roles nuevos son el camino recomendado para una integración empresarial porque la autorización principal se expresa en el rol PostgreSQL y en la política RLS.
+The legacy `cfgi_app` role is retained for compatibility with the prototype and its `app.role`-based policies. The new roles are the recommended path for enterprise integration because primary authorization is expressed through the PostgreSQL role and the RLS policy.
 
-## Buenas prácticas operativas
+## Operational Best Practices
 
-- Aplicar las migraciones con un rol migrador separado del rol de runtime.
-- Usar `-v ON_ERROR_STOP=1` y una base efímera para cada validación.
-- No entregar credenciales en scripts ni conceder `CREATE` al rol de la aplicación.
-- Mantener `audit_events` como historial de correcciones: una corrección se registra como un evento nuevo.
-- Tratar `FORCE ROW LEVEL SECURITY` y el trigger append-only como controles de base de datos, no como sustitutos de la segregación de administradores, cifrado en tránsito, backups verificados y monitoreo.
-- Ejecutar primero `sql/verify_security_baseline.sql` y después `sql/verify_postgresql_hardening.sql`.
+- Apply migrations with a migrator role separate from the runtime role.
+- Use `-v ON_ERROR_STOP=1` and an ephemeral database for each validation.
+- Do not provide credentials in scripts or grant `CREATE` to the application role.
+- Keep `audit_events` as a history of corrections: record each correction as a new event.
+- Treat `FORCE ROW LEVEL SECURITY` and the append-only trigger as database controls, not substitutes for administrator segregation, encryption in transit, verified backups, and monitoring.
+- Run `sql/verify_security_baseline.sql` first, then `sql/verify_postgresql_hardening.sql`.
 
 ## Rollback
 
-`sql/rollback_003_postgresql_hardening.sql` retira las políticas nuevas, las constraints de `003`, el modo `FORCE` y el bloqueo de `CREATE` en `public`. No elimina datos ni revoca las políticas y permisos originales de `001` y `002`; restaurar exactamente un estado anterior requiere volver a aplicar un script de privilegios revisado.
+`sql/rollback_003_postgresql_hardening.sql` removes the new policies, the constraints from `003`, `FORCE` mode, and the `CREATE` restriction in `public`. It does not delete data or revoke the original policies and permissions from `001` and `002`; restoring an exact prior state requires reapplying a reviewed privileges script.
 
-## Diagramas
+## Diagrams
 
-![Arquitectura de CFGI](assets/cfgi-architecture.png)
+![CFGI architecture](assets/cfgi-architecture.png)
 
-![Controles PostgreSQL de CFGI](assets/postgresql-controls.png)
+![CFGI PostgreSQL controls](assets/postgresql-controls.png)
 
-Los diagramas se generan desde [`docs/assets/cfgi-architecture.mmd`](assets/cfgi-architecture.mmd) y [`docs/assets/postgresql-controls.mmd`](assets/postgresql-controls.mmd).
+The diagrams are generated from [`docs/assets/cfgi-architecture.mmd`](assets/cfgi-architecture.mmd) and [`docs/assets/postgresql-controls.mmd`](assets/postgresql-controls.mmd).
 
-El modelo de trabajo empresarial está en [`docs/ENTERPRISE_OPERATING_MODEL.md`](ENTERPRISE_OPERATING_MODEL.md) y su diagrama fuente en [`docs/assets/enterprise-operating-model.mmd`](assets/enterprise-operating-model.mmd). Distingue controles implementados, controles preparados y capacidades que todavía requieren infraestructura u operación.
+The enterprise operating model is in [`docs/ENTERPRISE_OPERATING_MODEL.md`](ENTERPRISE_OPERATING_MODEL.md), with its source diagram in [`docs/assets/enterprise-operating-model.mmd`](assets/enterprise-operating-model.mmd). It distinguishes implemented controls, prepared controls, and capabilities that still require infrastructure or operations.

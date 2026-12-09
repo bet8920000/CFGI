@@ -1,6 +1,6 @@
 # Privacy and GRC Matrix
 
-Consulta de fuentes: 2026-12-06. This matrix is a technical portfolio artifact, not legal advice or a compliance certification. Applicability depends on the organization, data, purpose, location, contracts and sector.
+Source review date: 2026-12-06. This matrix is a technical portfolio artifact, not legal advice or a compliance certification. Applicability depends on the organization, data, purpose, location, contracts and sector.
 
 | Area | Costa Rica / PRODHAB | EU GDPR | OWASP / NIST / ISO | CFGI control |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@ Consulta de fuentes: 2026-12-06. This matrix is a technical portfolio artifact, 
 | Traceability | PRODHAB is the competent Costa Rican authority described in its official materials. [2] | GDPR accountability and supervisory authority mechanisms depend on scope. [3] | NIST CSF and ISO 27001 support governance and risk evidence. [5] [6] | Append-only audit events, correlation IDs, checksums and versioned rules. |
 | Human oversight | Automated decision obligations depend on the applicable legal framework and use case. [3] | GDPR addresses automated decision-making and profiling rights in relevant cases. [3] | OWASP/NIST/ISO provide risk controls, not a universal legal rule for CFGI. [4] [5] [6] | Scores are indicators only; cases require human review; no irreversible action. |
 | Security incidents | Duties depend on the applicable Costa Rican rule, contract and scenario; a 2024 proposal was not treated as current law. [1] [2] | GDPR has breach-notification obligations in applicable cases. [3] | OWASP, NIST and ISO provide technical/governance practices, not universal law. [4] [5] [6] | Incident response policy, logs, Gitleaks, CodeQL, Bandit and documented residual risk. |
-| Transfers / external services | Must be assessed for the specific Costa Rican use case and contract. [1] [2] | GDPR has transfer mechanisms and conditions in relevant cases. [3] | NIST/ISO are not transfer authorizations. [5] [6] | External connectors disabled by default; no real data in public demos. |
+| Transfers / external services | Must be assessed for the specific Costa Rican use case and contract. [1] [2] | GDPR has transfer mechanisms and conditions in relevant cases. [3] | NIST/ISO are not transfer authorizations. [5] [6] | External connectors disabled by default; no real data in public sample datasets. |
 
 ## Classification rules
 
@@ -20,8 +20,8 @@ Consulta de fuentes: 2026-12-06. This matrix is a technical portfolio artifact, 
 ## Sources
 
 [1]: https://www.sutel.go.cr/sites/default/files/normativas/ley_proteccion_de_la_persona_frente_al_tratamiento_de_sus_ley_8968.pdf "Costa Rica Ley 8968"
-[2]: https://www.prodhab.go.cr/acercade/normativa/ "PRODHAB normativa oficial"
-[3]: https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng "Reglamento General de Protección de Datos"
+[2]: https://www.prodhab.go.cr/acercade/normativa/ "Official PRODHAB regulations"
+[3]: https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng "General Data Protection Regulation"
 [4]: https://owasp.org/projects/top-ten "OWASP Top 10"
 [5]: https://www.nist.gov/privacy-framework/privacy-framework "NIST Privacy Framework"
 [6]: https://www.iso.org/standard/27001 "ISO/IEC 27001 official standard page"

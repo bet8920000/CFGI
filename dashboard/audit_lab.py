@@ -26,29 +26,29 @@ st.markdown(
 def load_lab(seed: int):
     return build_lab(seed)
 
-seed = st.sidebar.number_input("Semilla reproducible", min_value=1, value=2027, step=1)
+seed = st.sidebar.number_input("Reproducible seed", min_value=1, value=2027, step=1)
 lab = load_lab(int(seed))
 
 st.title("CFGI Enterprise Audit Lab")
 st.markdown('<span class="lab-badge">SYNTHETIC • EDUCATIONAL • NO LIVE ACCESS</span>', unsafe_allow_html=True)
-st.caption("Cybersecurity • Fraud Analysis • IT Risk & GRC | Escenario de prueba | Fecha del escenario: 2027-01-31")
+st.caption("Cybersecurity • Fraud Analysis • IT Risk & GRC | Test scenario | Scenario date: 2027-01-31")
 
-st.warning("Todos los registros, hallazgos, evidencias y resultados son sintéticos. Las herramientas externas aparecen como integraciones simuladas; no se ejecutaron escaneos contra redes, identidades, SIEM, ERP o producción.")
+st.warning("All records, findings, evidence, and results are synthetic. External tools are shown as simulated integrations; no scans were run against networks, identities, SIEM, ERP, or production.")
 
 kpis = lab["kpis"]
 risks = lab["risks"]
 
-st.sidebar.markdown("### Ejecución")
+st.sidebar.markdown("### Execution")
 st.sidebar.code("seed=2027\nmode=SYNTHETIC\naccess=AUTHORIZED_LAB_ONLY")
-st.sidebar.markdown("### Estado de herramientas")
+st.sidebar.markdown("### Tool status")
 st.sidebar.dataframe(lab["tools"][["tool", "execution_status"]], hide_index=True, use_container_width=True)
 
 summary_cols = st.columns(5)
-summary_cols[0].metric("Riesgos", len(risks))
+summary_cols[0].metric("Risks", len(risks))
 summary_cols[1].metric("High / Critical", int(risks["risk_rating"].isin(["HIGH", "CRITICAL"]).sum()))
-summary_cols[2].metric("Controles PASS", f"{int((lab['grc']['status'] == 'PASS').sum())}/{len(lab['grc'])}")
-summary_cols[3].metric("Casos fraude", int((lab["fraud"]["suspicion_reason"] != "None").sum()))
-summary_cols[4].metric("Incidentes correlacionados", lab["incidents"]["incident_id"].nunique())
+summary_cols[2].metric("Controls PASS", f"{int((lab['grc']['status'] == 'PASS').sum())}/{len(lab['grc'])}")
+summary_cols[3].metric("Fraud cases", int((lab["fraud"]["suspicion_reason"] != "None").sum()))
+summary_cols[4].metric("Correlated incidents", lab["incidents"]["incident_id"].nunique())
 
 
 def chart_risk_heatmap():
@@ -88,7 +88,7 @@ with tabs[1]:
     d.metric("Overdue reviews", int((frame.access_review_status == "OVERDUE").sum()))
     st.plotly_chart(px.histogram(frame, x="department", color="finding", title="Identity findings by department"), use_container_width=True)
     st.dataframe(frame[frame.finding != "None"], hide_index=True, use_container_width=True)
-    st.caption("Simula export de Active Directory, MFA, VPN y revisión de privilegios. No representa un tenant real.")
+    st.caption("Simulated export of Active Directory, MFA, VPN, and privileged access reviews. Does not represent a real tenant.")
 
 with tabs[2]:
     frame = lab["fraud"]
@@ -109,7 +109,7 @@ with tabs[3]:
     st.plotly_chart(px.sunburst(frame, path=["zone", "vulnerability_severity"], title="Synthetic network exposure by zone"), use_container_width=True)
     st.dataframe(frame[(frame.vulnerability_severity.isin(["CRITICAL", "HIGH"])) | (~frame.segmentation_ok)], hide_index=True, use_container_width=True)
     st.code("nmap -sV --top-ports 1000 --script vuln <AUTHORIZED_ASSET_RANGE>\nnessus --policy 'enterprise-baseline' <AUTHORIZED_ASSET_RANGE>", language="bash")
-    st.caption("Comandos ilustrativos. No se ejecutaron Nmap ni Nessus contra una red real.")
+    st.caption("Illustrative commands. Nmap and Nessus were not run against a real network.")
 
 with tabs[4]:
     frame = lab["infrastructure"]
@@ -130,7 +130,7 @@ with tabs[5]:
         st.subheader("Control matrix")
         st.dataframe(lab["grc"], hide_index=True, use_container_width=True)
     st.metric("Shadow AI cases", int(lab["ai_governance"].shadow_ai.sum()))
-    st.info("La revisión incluye Shadow AI, agentes autónomos, clasificación de datos, supervisión humana y logging. Los casos de uso se generan para el ejercicio.")
+    st.info("The review covers Shadow AI, autonomous agents, data classification, human oversight, and logging. Use cases are generated for the exercise.")
 
 with tabs[6]:
     frame = lab["vendors"]
@@ -147,7 +147,7 @@ with tabs[7]:
     st.plotly_chart(px.scatter(frame, x="event_time", y="incident_id", color="severity", symbol="source", hover_data=["event", "entity_id", "log_source", "correlation_confidence"], title="Synthetic SIEM / application event correlation"), use_container_width=True)
     st.dataframe(frame, hide_index=True, use_container_width=True)
     st.code("// Microsoft Sentinel KQL example\nSecurityEvent\n| where TimeGenerated between (datetime(2027-01-13) .. datetime(2027-01-14))\n| summarize events=count(), entities=dcount(Account) by bin(TimeGenerated, 5m), Computer\n\n# Splunk SPL example\nindex=synthetic sourcetype=auth OR sourcetype=network\n| transaction correlation_id maxspan=30m", language="text")
-    st.caption("KQL y SPL son ejemplos reproducibles sobre fixtures sintéticos; no se consultó Sentinel ni Splunk.")
+    st.caption("KQL and SPL are reproducible examples using synthetic fixtures; Sentinel and Splunk were not queried.")
 
 with tabs[8]:
     st.subheader("Evidence register")
@@ -160,13 +160,13 @@ with tabs[8]:
         for path in sorted((report_dir / "assets").glob("*.png")):
             st.image(str(path), caption=f"Synthetic technical artifact: {path.name}", use_container_width=True)
     else:
-        st.info("Ejecuta `python scripts/generate_audit_lab.py` para materializar reportes e imágenes.")
+        st.info("Run `python scripts/generate_audit_lab.py` to materialize reports and images.")
 
 with tabs[9]:
     st.subheader("Reproducible audit terminal")
-    st.caption("Terminal simulada del laboratorio. Cada comando se puede ejecutar localmente con datos sintéticos.")
+    st.caption("Simulated lab terminal. Each command can be run locally with synthetic data.")
     st.code("$ python scripts/generate_audit_lab.py\naudit_lab_seed=2027 artifacts=15\nstatus=EXECUTED data_classification=SYNTHETIC\n\n$ python -m pytest -W error -q\n20 passed\n\n$ psql $DATABASE_URL -f sql/verify_security_baseline.sql\nverification=REQUIRES_AUTHORIZED_POSTGRES_INSTANCE\n\n$ nmap / nessus / wireshark / sentinel / splunk\nstatus=SIMULATED_NO_LIVE_ACCESS", language="text")
-    st.markdown("**Boundary:** el laboratorio no inicia conexiones de red, no escanea activos y no usa credenciales externas.")
+    st.markdown("**Boundary:** The lab does not initiate network connections, scan assets, or use external credentials.")
 
 st.divider()
 st.caption("CFGI Enterprise Audit Lab • Synthetic educational environment • Findings are indicators for human review, not automated guilt determinations.")

@@ -2,7 +2,7 @@
 
 ## 0.2.0 — 2026-12-06
 
-Added a reproducible Python 3 pipeline with synthetic data generation, CSV ingestion, normalization, validation, deterministic detection, evaluation metrics, a Streamlit/Plotly dashboard and a 10,000-row public synthetic dataset. Added PostgreSQL detection entities, RLS policies, rollback migrations, a repository audit and verification documentation. Expanded CI with Ruff, Bandit and demo execution.
+Added a reproducible Python 3 pipeline with synthetic data generation, CSV ingestion, normalization, validation, deterministic detection, evaluation metrics, a Streamlit/Plotly dashboard and a 10,000-row public synthetic dataset. Added PostgreSQL detection entities, RLS policies, rollback migrations, a repository audit and verification documentation. Expanded CI with Ruff, Bandit and sample pipeline execution.
 
 ## 0.1.0 — 2026-12-06
 

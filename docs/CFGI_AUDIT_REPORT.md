@@ -1,254 +1,254 @@
-# Auditoría técnica completa de CFGI
+# Complete CFGI technical audit
 
-**Repositorio auditado:** `https://github.com/bet8920000/CFGI`  
-**Commit auditado:** `54451c2a430a4cc46f6570ba1c4184f4fdeb6b6d` (`security: enforce anonymous synthetic identifiers`)  
-**Fecha de revisión:** 2026-12-06  
-**Alcance:** inspección del árbol completo versionado, lectura de código y documentación, revisión estática de SQL y GitHub Actions, comprobación de dependencias, ejecución de pruebas Python y sondas focalizadas. No se modificó intencionalmente ningún archivo versionado del repositorio.
+**Audited repository:** `https://github.com/bet8920000/CFGI`
+**Audited commit:** `54451c2a430a4cc46f6570ba1c4184f4fdeb6b6d` (`security: enforce anonymous synthetic identifiers`)
+**Review date:** 2026-12-06
+**Scope:** inspection of the complete version-controlled tree, code and documentation review, static review of SQL and GitHub Actions, dependency checks, execution of Python tests, and targeted probes. No version-controlled repository files were intentionally modified.
 
-## Conclusión técnica
+## Technical conclusion
 
-CFGI es un prototipo/portfolio útil y legible, con datos sintéticos reproducibles, una suite Python pequeña que pasa sus pruebas, controles SQL declarativos y documentación de uso responsable. No es todavía una implementación coherente de extremo a extremo: existen dos motores de reglas divergentes, el validador no impone el modo sintético ni los metadatos de gobierno que la documentación declara obligatorios, varias reglas del pipeline no respetan sus ventanas temporales, y no existe verificación PostgreSQL ejecutada en CI.
+CFGI is a useful, readable prototype/portfolio project with reproducible synthetic data, a small Python test suite that passes, declarative SQL controls, and responsible-use documentation. It is not yet a coherent end-to-end implementation: two rule engines diverge, the validator does not enforce synthetic mode or the governance metadata that the documentation calls mandatory, several pipeline rules do not respect their time windows, and CI does not run PostgreSQL verification.
 
-La calificación de esta auditoría es **58/100**. La cifra refleja que la base está bien encaminada para alcanzar 80, pero no que sea apta para datos reales o producción. El principal riesgo no es una vulnerabilidad de ejecución remota observada, sino la combinación de controles de privacidad declarados pero no aplicados, decisiones analíticas potencialmente incorrectas y una capa SQL/RLS no integrada ni validada en una instancia real.
+This audit rates the project **58/100**. The score reflects that the foundation is on track to reach 80, but is not suitable for real data or production. The main risk is not an observed remote code execution vulnerability, but the combination of stated privacy controls that are not enforced, potentially incorrect analytical decisions, and a SQL/RLS layer that is neither integrated nor validated on a real instance.
 
-## Alcance y evidencia de ejecución
+## Scope and execution evidence
 
-Se inspeccionaron **40 archivos versionados** en `main`, incluyendo aproximadamente 11.827 líneas añadidas en el commit auditado; el CSV sintético contiene 10.000 registros y 11 columnas.
+The audit inspected **40 version-controlled files** on `main`, including approximately 11,827 lines added in the audited commit; the synthetic CSV contains 10,000 records and 11 columns.
 
-Comprobaciones ejecutadas en un entorno virtual temporal fuera del repositorio:
+Checks run in a temporary virtual environment outside the repository:
 
 - `python -m pytest -W error`: **18 passed**.
 - `ruff check src tests scripts dashboard`: **All checks passed**.
-- `bandit -r src scripts dashboard -q`: sin hallazgos reportados.
-- `python -m compileall`: correcto.
-- Sondas focalizadas sobre ingesta y reglas: confirmaron los defectos descritos abajo.
-- `psql`: no disponible; no se ejecutó PostgreSQL real, migración ni `sql/verify_security_baseline.sql`.
+- `bandit -r src scripts dashboard -q`: no findings reported.
+- `python -m compileall`: passed.
+- Targeted probes of ingestion and rules: confirmed the defects described below.
+- `psql`: unavailable; no real PostgreSQL, migration, or `sql/verify_security_baseline.sql` execution was performed.
 
-Por tanto, las pruebas Python y los análisis estáticos sí fueron ejecutados en esta auditoría. No se afirma que PostgreSQL, el dashboard en navegador ni GitHub Actions hayan sido ejecutados.
+Therefore, this audit did run the Python tests and static analyses. It does not claim that PostgreSQL, the browser dashboard, or GitHub Actions were run.
 
-# A. Inventario del repositorio
+# A. Repository inventory
 
-## Estructura
+## Structure
 
-- `.github/workflows/security.yml`: workflow único de CI, seguridad, CodeQL, secret scan y comprobación textual de SQL.
-- `src/cfgi/`: pipeline principal basado en pandas: generación/ingesta, detección y evaluación.
-- `src/cfgi_detection/`: segundo motor basado en objetos `Event`, con tres reglas.
-- `tests/`: 18 tests repartidos entre motor legado, pipeline y comprobaciones estructurales de SQL.
-- `sql/`: dos migraciones, dos rollbacks y un verificador de catálogo.
-- `dashboard/app.py`: dashboard Streamlit/Plotly.
-- `data/synthetic/cfgi_events.csv`: fixture público sintético de 10.000 registros.
-- `reports/metrics.json`: métricas registradas del pipeline.
-- `docs/`: arquitectura, diccionario, escenarios, testing, privacidad, threat model, verificación y auditoría previa.
+- `.github/workflows/security.yml`: the sole CI workflow for security, CodeQL, secret scanning, and textual SQL checks.
+- `src/cfgi/`: main pandas-based pipeline for generation/ingestion, detection, and evaluation.
+- `src/cfgi_detection/`: second engine based on `Event` objects, with three rules.
+- `tests/`: 18 tests across the legacy engine, pipeline, and structural SQL checks.
+- `sql/`: two migrations, two rollbacks, and a catalog verifier.
+- `dashboard/app.py`: Streamlit/Plotly dashboard.
+- `data/synthetic/cfgi_events.csv`: public synthetic fixture with 10,000 records.
+- `reports/metrics.json`: recorded pipeline metrics.
+- `docs/`: architecture, dictionary, scenarios, testing, privacy, threat model, verification, and prior audit.
 - `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `.env.example`, `.gitignore`, `LICENSE`, `requirements.txt`, `pyproject.toml`.
 
-## Componentes y clasificación
+## Components and classification
 
-| Componente | Clasificación | Evidencia y observación |
+| Component | Classification | Evidence and observation |
 |---|---|---|
-| Generador sintético | **Funcional y probado** | `src/cfgi/synthetic.py`, `tests/test_pipeline.py`; reproducibilidad y 10.000 registros comprobados. No garantiza por sí solo que entradas externas sean sintéticas. |
-| Ingesta/normalización CSV | **Parcial** | `src/cfgi/ingestion.py`; valida columnas/tipos/nulos/duplicados básicos, pero no exige `merchant_id`, `scenario`, `is_simulated`, autorización, clasificación ni formato de token. |
-| Motor pandas principal | **Defectuoso** | `src/cfgi/detection.py`; genera señales, pero reglas de repetición y dispositivos ignoran ventanas y no filtra estados rechazados. |
-| Motor `cfgi_detection` | **Funcional y probado** como unidad aislada | `src/cfgi_detection/rules.py`, `tests/test_detection.py`; solo tiene velocidad, importe y multi-dispositivo y no es el motor usado por `scripts/run_demo.py`. |
-| Evaluación y métricas | **Funcional y probado** para el fixture | `src/cfgi/evaluation.py`, `reports/metrics.json`; mide sobre etiquetas sintéticas, no rendimiento de producción ni calibración. |
-| Dashboard | **Parcial** | `dashboard/app.py`; visualiza el CSV feliz, pero no aborta si la validación es inválida y depende del pipeline pandas defectuoso. |
-| Esquema PostgreSQL | **Parcial** | `sql/001_security_baseline.sql`, `sql/002_detection_schema.sql`; define entidades, RLS y trigger, pero no tiene integración ejecutable ni políticas auditoras completas. |
-| Rollbacks | **Parcial** | `sql/rollback_*.sql`; son conservadores, pero el rollback 001 no restaura RLS/permisos y el 002 elimina tablas con dependencias potenciales. |
-| CI/CD | **Funcional sin pruebas de PostgreSQL** | `.github/workflows/security.yml`; ejecuta controles Python y escaneos, pero no levanta PostgreSQL, no fija acciones por SHA y no genera SBOM/auditoría de dependencias completa. |
-| Tests | **Funcional y probado**, con cobertura insuficiente | 18 tests pasan, pero gran parte de la seguridad SQL es búsqueda textual y faltan pruebas de integración, autorización, privacidad completa y regresión temporal. |
-| Documentación | **Parcial** | Hay cobertura amplia, pero `docs/TESTING.md` afirma 17 tests, mientras la suite contiene 18; `docs/VERIFICATION.md` describe el motor legado de tres reglas, no el pipeline de cinco. |
+| Synthetic generator | **Functional and tested** | `src/cfgi/synthetic.py`, `tests/test_pipeline.py`; reproducibility and 10,000 records verified. This alone does not ensure that external inputs are synthetic. |
+| CSV ingestion/normalization | **Partial** | `src/cfgi/ingestion.py`; validates basic columns/types/nulls/duplicates, but does not require `merchant_id`, `scenario`, `is_simulated`, authorization, classification, or token format. |
+| Main pandas engine | **Defective** | `src/cfgi/detection.py`; generates signals, but repetition and device rules ignore time windows and do not filter rejected statuses. |
+| `cfgi_detection` engine | **Functional and tested** as an isolated unit | `src/cfgi_detection/rules.py`, `tests/test_detection.py`; includes only velocity, amount, and multi-device rules and is not the engine used by `scripts/run_demo.py`. |
+| Evaluation and metrics | **Functional and tested** for the fixture | `src/cfgi/evaluation.py`, `reports/metrics.json`; measures synthetic labels, not production performance or calibration. |
+| Dashboard | **Partial** | `dashboard/app.py`; visualizes the happy-path CSV, but does not abort when validation is invalid and depends on the defective pandas pipeline. |
+| PostgreSQL schema | **Partial** | `sql/001_security_baseline.sql`, `sql/002_detection_schema.sql`; defines entities, RLS, and a trigger, but has no executable integration or complete auditor policies. |
+| Rollbacks | **Partial** | `sql/rollback_*.sql`; they are conservative, but rollback 001 does not restore RLS/permissions, and 002 drops tables with potential dependencies. |
+| CI/CD | **Functional without PostgreSQL tests** | `.github/workflows/security.yml`; runs Python checks and scans, but does not start PostgreSQL, pin actions by SHA, or generate an SBOM/full dependency audit. |
+| Tests | **Functional and tested**, with insufficient coverage | All 18 tests pass, but much of SQL security is checked by text search, and integration, authorization, comprehensive privacy, and temporal regression tests are missing. |
+| Documentation | **Partial** | Coverage is broad, but `docs/TESTING.md` says there are 17 tests while the suite has 18; `docs/VERIFICATION.md` describes the three-rule legacy engine, not the five-rule pipeline. |
 
-# B. Auditoría de código Python
+# B. Python code audit
 
-## Hallazgos positivos
+## Positive findings
 
-`src/cfgi/synthetic.py` fija semilla, marca `is_simulated=True`, usa identificadores sintéticos y crea escenarios reproducibles. `src/cfgi/evaluation.py` calcula precision, recall, FPR, FNR y F1 sin presentar el score como probabilidad. `tests/test_detection.py` cubre positivos, actividad normal, límites de ventana y eventos rechazados para el motor legado.
+`src/cfgi/synthetic.py` sets a seed, marks `is_simulated=True`, uses synthetic identifiers, and creates reproducible scenarios. `src/cfgi/evaluation.py` calculates precision, recall, FPR, FNR, and F1 without presenting the score as a probability. `tests/test_detection.py` covers positives, normal activity, window boundaries, and rejected events for the legacy engine.
 
-La ejecución realizada produjo 18 tests pasados, Ruff limpio y Bandit sin hallazgos. Esto valida la consistencia del happy path cubierto, no las garantías de privacidad o de PostgreSQL que no están representadas en esos tests.
+The run produced 18 passing tests, clean Ruff results, and no Bandit findings. This validates the consistency of the covered happy path, not the privacy or PostgreSQL guarantees that those tests do not represent.
 
-## Defectos de ingesta y validación
+## Ingestion and validation defects
 
-1. `src/cfgi/synthetic.py:8-11` define `REQUIRED_COLUMNS` solo con ocho columnas. El dataset generado incluye también `merchant_id`, `scenario` e `is_simulated`, pero `src/cfgi/ingestion.py:26-43` no las exige ni las valida.
-2. `src/cfgi/ingestion.py:37-42` permite una fila con `user_id="Real Name"`, `device_id="real-device"` y sin `is_simulated`, siempre que las ocho columnas básicas existan. La sonda ejecutada devolvió `accepted=1`, `valid=True`.
-3. La prueba anti-PII en `tests/test_pipeline.py:37-48` solo inspecciona `user_id` y `device_id`; no inspecciona todos los valores del CSV, incluido `merchant_id`, ni exige formato sintético a todas las entidades.
-4. No hay validación de `transaction_status` contra una lista permitida, ni de `is_simulated == True`, ni de `scenario` permitido, ni de identificadores vacíos/blancos, ni de consistencia entre `risk_label` y escenario.
-5. La documentación declara metadatos de gobierno obligatorios (`docs/DATA_DICTIONARY.md:27`), pero no existe una capa Python que reciba o compruebe `classification`, `authorization_ref`, `purpose`, `legal_basis_review_ref`, `retention_until`, `schema_version` y `checksum`.
+1. `src/cfgi/synthetic.py:8-11` defines `REQUIRED_COLUMNS` with only eight columns. The generated dataset also includes `merchant_id`, `scenario`, and `is_simulated`, but `src/cfgi/ingestion.py:26-43` neither requires nor validates them.
+2. `src/cfgi/ingestion.py:37-42` accepts a row with `user_id="Real Name"`, `device_id="real-device"`, and no `is_simulated`, as long as the eight basic columns are present. The executed probe returned `accepted=1`, `valid=True`.
+3. The anti-PII test in `tests/test_pipeline.py:37-48` checks only `user_id` and `device_id`; it does not inspect all CSV values, including `merchant_id`, or require synthetic formatting for every entity.
+4. There is no validation of `transaction_status` against an allowlist, `is_simulated == True`, permitted `scenario`, empty/blank identifiers, or consistency between `risk_label` and scenario.
+5. The documentation says governance metadata is mandatory (`docs/DATA_DICTIONARY.md:27`), but no Python layer receives or checks `classification`, `authorization_ref`, `purpose`, `legal_basis_review_ref`, `retention_until`, `schema_version`, or `checksum`.
 
-## Defectos del motor pandas
+## Pandas engine defects
 
-1. `src/cfgi/detection.py:46-48` cuenta repeticiones por clave sobre todo el DataFrame. La definición declara una ventana de `10m`, pero dos eventos separados por un día producen `REPEATED_003`; la sonda ejecutada lo confirmó.
-2. `src/cfgi/detection.py:50-52` cuenta dispositivos distintos de un usuario sobre todo el dataset. La definición declara `24h`, pero cuatro eventos separados por varios días producen `DEVICE_CHANGE_002`; la sonda lo confirmó.
-3. `src/cfgi/detection.py:36-40` no filtra `transaction_status == "APPROVED"`. Un evento `DECLINED` de importe 20.000 produjo una señal en la sonda ejecutada.
-4. La regla `BEHAVIOR_SHIFT_004` calcula la mediana con todo el conjunto, incluyendo potencialmente el propio evento y datos posteriores (`src/cfgi/detection.py:55-57`). Eso introduce fuga temporal y hace que el resultado no represente un baseline histórico disponible en el momento de la decisión.
-5. La evidencia de `REPEATED_003` y `DEVICE_CHANGE_002` declara una ventana que el cálculo no aplicó. Esto reduce la reproducibilidad semántica: el JSON explica una condición diferente de la que realmente se evaluó.
-6. `src/cfgi/detection.py:62-64` marca `human_review_required` según la existencia de señales, pero no impone `is_simulated`, autorización o revisión de dataset antes de procesar.
+1. `src/cfgi/detection.py:46-48` counts repetitions by key across the entire DataFrame. The definition specifies a `10m` window, but two events a day apart produce `REPEATED_003`; the executed probe confirmed this.
+2. `src/cfgi/detection.py:50-52` counts distinct devices for a user across the entire dataset. The definition specifies `24h`, but four events separated by several days produce `DEVICE_CHANGE_002`; the probe confirmed this.
+3. `src/cfgi/detection.py:36-40` does not filter `transaction_status == "APPROVED"`. A `DECLINED` event for 20,000 produced a signal in the executed probe.
+4. Rule `BEHAVIOR_SHIFT_004` calculates the median using the entire dataset, potentially including the event itself and later data (`src/cfgi/detection.py:55-57`). This causes temporal leakage and means the result does not represent a historical baseline available at decision time.
+5. The evidence for `REPEATED_003` and `DEVICE_CHANGE_002` states a window that the calculation did not apply. This reduces semantic reproducibility: the JSON explains a different condition from the one actually evaluated.
+6. `src/cfgi/detection.py:62-64` sets `human_review_required` based on whether signals exist, but does not enforce `is_simulated`, authorization, or dataset review before processing.
 
-## Duplicación arquitectónica
+## Architectural duplication
 
-Hay dos implementaciones incompatibles:
+There are two incompatible implementations:
 
-- `src/cfgi/detection.py`: cinco reglas, pandas, IDs `DEVICE_CHANGE_002`, `REPEATED_003` y `BEHAVIOR_SHIFT_004`.
-- `src/cfgi_detection/rules.py`: tres reglas, objetos `Event`, ID `NEW_DEVICE_002`, sin repetición ni desviación conductual.
+- `src/cfgi/detection.py`: five rules, pandas, IDs `DEVICE_CHANGE_002`, `REPEATED_003`, and `BEHAVIOR_SHIFT_004`.
+- `src/cfgi_detection/rules.py`: three rules, `Event` objects, ID `NEW_DEVICE_002`, no repetition or behavioral deviation.
 
-`src/cfgi_detection/rules.py` no es llamado por `scripts/run_demo.py` ni por `dashboard/app.py`. `docs/VERIFICATION.md:7` lo presenta como el motor principal, mientras `README.md:75` y `docs/SCENARIOS.md` describen el motor pandas de cinco reglas. La sonda mostró que el motor legado devuelve `NEW_DEVICE_002`, distinto de `DEVICE_CHANGE_002`.
+`src/cfgi_detection/rules.py` is not called by `scripts/run_demo.py` or `dashboard/app.py`. `docs/VERIFICATION.md:7` presents it as the main engine, while `README.md:75` and `docs/SCENARIOS.md` describe the five-rule pandas engine. The probe showed that the legacy engine returns `NEW_DEVICE_002`, different from `DEVICE_CHANGE_002`.
 
-También existe una inconsistencia de versión: `pyproject.toml:7` declara `0.1.0`, `src/cfgi/__init__.py:1` declara `0.2.0` y `CHANGELOG.md` contiene ambas versiones. Esto puede producir releases y trazabilidad de reglas ambiguas.
+There is also a version inconsistency: `pyproject.toml:7` declares `0.1.0`, `src/cfgi/__init__.py:1` declares `0.2.0`, and `CHANGELOG.md` contains both versions. This can lead to ambiguous releases and rule traceability.
 
-# C. Auditoría SQL/PostgreSQL
+# C. SQL/PostgreSQL audit
 
-## Diseño positivo
+## Positive design elements
 
-`sql/001_security_baseline.sql` contiene claves, FK, checks de clasificación/estado, RLS y un trigger append-only para `audit_events`. `sql/002_detection_schema.sql` define reglas, señales, casos, evidencia e índices. Los nombres de regla y versión están presentes en el diseño lógico y existe `sql/verify_security_baseline.sql` para consultar el catálogo.
+`sql/001_security_baseline.sql` contains keys, FKs, classification/status checks, RLS, and an append-only trigger for `audit_events`. `sql/002_detection_schema.sql` defines rules, signals, cases, evidence, and indexes. Rule names and versions are present in the logical design, and `sql/verify_security_baseline.sql` can query the catalog.
 
-## Riesgos y defectos
+## Risks and defects
 
-1. **RLS del auditor incompleta.** `sql/001_security_baseline.sql` habilita RLS en `datasets`, `fraud_events` y `audit_events`, pero solo crea una política de lectura para `audit_events` destinada a `cfgi_auditor`? No: la política existente `audit_events_auditor_policy` sí está definida en 001 solo como `FOR SELECT TO cfgi_auditor USING (true)`; en cambio, en `sql/002_detection_schema.sql`, `detection_rules`, `risk_signals`, `fraud_cases` y `evidence` tienen RLS habilitada pero no tienen políticas `FOR SELECT TO cfgi_auditor`. El grant SQL no sustituye a una política RLS. El acceso auditor a esas tablas puede devolver cero filas.
-2. `sql/002_detection_schema.sql:67-78` permite al rol de aplicación leer/escribir según `current_setting('app.role')`, pero no hay aislamiento por tenant. El modelo de autorización es un GUC global de sesión, no una política basada en `tenant_id` o equivalente.
-3. La arquitectura reconoce que se requiere tenant isolation en `docs/ARCHITECTURE.md:80-85`, pero el esquema no contiene `tenant_id` en las entidades analíticas principales.
-4. No se usa `FORCE ROW LEVEL SECURITY`. El propietario de la tabla o un rol con privilegios elevados puede eludir RLS, algo que se menciona como riesgo residual pero no se compensa con una configuración de despliegue.
-5. El esquema permite `is_simulated=false` en `fraud_events` y no impone que los datasets públicos/sintéticos solo contengan datos sintéticos. El valor por defecto no es una restricción.
-6. `datasets.authorization_ref`, `legal_basis_review_ref` y `retention_until` son opcionales, a pesar de que `docs/DATA_DICTIONARY.md:27` los declara obligatorios. `owner_name` es obligatorio pero no hay control que evite que contenga datos personales.
-7. `sql/001_security_baseline.sql` otorga `INSERT` a `cfgi_app` en `datasets` sin una política de transición que limite quién puede pasar un dataset a `APPROVED` o `INGESTED`.
-8. `audit_events` es append-only frente a UPDATE/DELETE, pero no hay trigger que garantice la identidad real del actor, un checksum del evento o que el `metadata` sea minimizado. Un rol de aplicación autorizado para insertar puede escribir valores arbitrarios.
-9. `sql/rollback_001_security_baseline.sql` elimina políticas y trigger, pero no revoca los grants ni deshabilita RLS. No es un rollback simétrico del estado creado.
-10. `sql/rollback_002_detection_schema.sql` elimina tablas en orden razonable para algunas FK, pero no está protegido por un modo de test ni verifica dependencias externas antes de borrar estructuras.
-11. `CREATE TABLE IF NOT EXISTS` evita fallar ante una tabla preexistente, pero tampoco detecta drift de columnas, tipos, constraints o políticas. No existe herramienta de migración/versionado de esquema más allá de scripts manuales.
+1. **Auditor RLS is incomplete.** `sql/001_security_baseline.sql` enables RLS on `datasets`, `fraud_events`, and `audit_events`, but creates only a read policy for `audit_events` intended for `cfgi_auditor`? No: the existing `audit_events_auditor_policy` is indeed defined in 001 as `FOR SELECT TO cfgi_auditor USING (true)` only; by contrast, in `sql/002_detection_schema.sql`, RLS is enabled on `detection_rules`, `risk_signals`, `fraud_cases`, and `evidence`, but there are no `FOR SELECT TO cfgi_auditor` policies. A SQL grant does not replace an RLS policy. Auditor access to those tables may return zero rows.
+2. `sql/002_detection_schema.sql:67-78` allows the application role to read/write based on `current_setting('app.role')`, but there is no tenant isolation. The authorization model is a session-global GUC, not a policy based on `tenant_id` or an equivalent.
+3. The architecture acknowledges that tenant isolation is required in `docs/ARCHITECTURE.md:80-85`, but the schema does not include `tenant_id` in the main analytical entities.
+4. `FORCE ROW LEVEL SECURITY` is not used. The table owner or a role with elevated privileges can bypass RLS, a residual risk mentioned in the documentation but not addressed through deployment configuration.
+5. The schema allows `is_simulated=false` in `fraud_events` and does not require public/synthetic datasets to contain only synthetic data. A default value is not a constraint.
+6. `datasets.authorization_ref`, `legal_basis_review_ref`, and `retention_until` are optional, despite being declared mandatory in `docs/DATA_DICTIONARY.md:27`. `owner_name` is mandatory, but there is no control to prevent it from containing personal data.
+7. `sql/001_security_baseline.sql` grants `INSERT` on `datasets` to `cfgi_app` without a transition policy that limits who can move a dataset to `APPROVED` or `INGESTED`.
+8. `audit_events` is append-only against UPDATE/DELETE, but no trigger guarantees the actor's actual identity, an event checksum, or minimized `metadata`. An application role authorized to insert can write arbitrary values.
+9. `sql/rollback_001_security_baseline.sql` drops policies and the trigger, but does not revoke grants or disable RLS. It is not a symmetric rollback of the created state.
+10. `sql/rollback_002_detection_schema.sql` drops tables in a reasonable order for some FKs, but is not protected by a test mode and does not check for external dependencies before dropping structures.
+11. `CREATE TABLE IF NOT EXISTS` avoids failing when a table already exists, but also does not detect drift in columns, types, constraints, or policies. There is no schema migration/versioning tool beyond manual scripts.
 
-No se ejecutó PostgreSQL real porque `psql` no estaba instalado. Por ello, los efectos exactos de permisos, RLS y vista `audit_logs` deben confirmarse en una instancia efímera antes de considerarlos verificados.
+Real PostgreSQL was not run because `psql` was not installed. Therefore, the exact effects of permissions, RLS, and the `audit_logs` view must be confirmed on an ephemeral instance before they can be considered verified.
 
-# D. Auditoría de seguridad
+# D. Security audit
 
-## Controles presentes
+## Controls in place
 
-`SECURITY.md` contiene reporte responsable, MFA/branch protection, rotación, mínimo privilegio y respuesta a incidentes. `.github/workflows/security.yml` ejecuta pytest, Ruff, Bandit, Gitleaks, Dependency Review, CodeQL y un deny-list de SQL. `.gitignore` y `.env.example` reflejan una intención correcta de no versionar secretos.
+`SECURITY.md` covers responsible disclosure, MFA/branch protection, rotation, least privilege, and incident response. `.github/workflows/security.yml` runs pytest, Ruff, Bandit, Gitleaks, Dependency Review, CodeQL, and a SQL deny-list. `.gitignore` and `.env.example` reflect the correct intent not to version secrets.
 
-## Riesgos
+## Risks
 
-1. **Acciones de GitHub no fijadas por commit SHA.** `.github/workflows/security.yml:15,20,40,46,49,54` usa tags mayores (`@v4`, `@v5`, `@v2`, `@v3`). Esto deja una superficie de supply-chain superior a la recomendada para un repositorio que se presenta como security-focused.
-2. **Dependencias sin lockfile ni hashes.** `pyproject.toml` y `requirements.txt` usan rangos amplios. No hay `poetry.lock`, `uv.lock`, `requirements.txt` con hashes, SBOM ni `pip-audit`/equivalente en CI.
-3. **Secret scan parcial como garantía de privacidad.** Gitleaks detecta secretos conocidos, pero no demuestra ausencia de PII. La prueba anti-PII es incompleta y no se ejecuta sobre todos los campos del fixture.
-4. **El workflow no ejecuta PostgreSQL.** El paso de “SQL policy check” solo hace grep (`.github/workflows/security.yml:56-59`); no aplica migraciones, prueba privilegios, RLS, trigger ni rollback.
-5. **No hay branch protection, firma de commits o revisión obligatoria declarada en el repositorio.** `SECURITY.md` lo recomienda, pero no es evidencia de que esté configurado en GitHub.
-6. **El workflow ejecuta `scripts/run_demo.py`, que escribe el CSV y `reports/metrics.json`.** No hay paso que falle si esos archivos versionados cambian después de la ejecución. Por tanto, un reporte preexistente podría quedar desincronizado sin que CI lo detecte.
+1. **GitHub Actions are not pinned to commit SHAs.** `.github/workflows/security.yml:15,20,40,46,49,54` uses major tags (`@v4`, `@v5`, `@v2`, `@v3`). This leaves a larger supply-chain attack surface than recommended for a repository presented as security-focused.
+2. **Dependencies have no lockfile or hashes.** `pyproject.toml` and `requirements.txt` use broad ranges. There is no `poetry.lock`, `uv.lock`, `requirements.txt` with hashes, SBOM, or `pip-audit`/equivalent in CI.
+3. **Secret scanning is only a partial privacy guarantee.** Gitleaks detects known secrets, but does not prove the absence of PII. The anti-PII test is incomplete and does not run across every fixture field.
+4. **The workflow does not run PostgreSQL.** The “SQL policy check” step only uses grep (`.github/workflows/security.yml:56-59`); it does not apply migrations or test privileges, RLS, triggers, or rollback.
+5. **The repository does not declare branch protection, commit signing, or mandatory review.** `SECURITY.md` recommends these, but that is not evidence they are configured in GitHub.
+6. **The workflow runs `scripts/run_demo.py`, which writes the CSV and `reports/metrics.json`.** There is no step that fails if those version-controlled files change after execution. A pre-existing report could therefore become out of sync without CI detecting it.
 
-Bandit no encontró hallazgos en el código analizado, pero ese resultado no cubre la configuración SQL, permisos PostgreSQL, dependencia de terceros ni lógica de fraude.
+Bandit found no issues in the analyzed code, but that result does not cover SQL configuration, PostgreSQL permissions, third-party dependencies, or fraud logic.
 
-# E. Auditoría de privacidad
+# E. Privacy audit
 
-## Aspectos correctos
+## Correct aspects
 
-El CSV inspeccionado contiene 10.000 filas, `is_simulated=True` en todas, y los identificadores visibles usan prefijos sintéticos. No se observaron correos, teléfonos, cédulas o nombres en los campos principales inspeccionados. `docs/PRIVACY.md`, `docs/RESPONSIBLE_USE.md` y `docs/THREAT_MODEL.md` expresan límites claros: no reidentificación, no decisiones irreversibles y revisión humana.
+The inspected CSV contains 10,000 rows, with `is_simulated=True` in all rows, and the visible identifiers use synthetic prefixes. No emails, phone numbers, national ID numbers, or names were observed in the inspected primary fields. `docs/PRIVACY.md`, `docs/RESPONSIBLE_USE.md`, and `docs/THREAT_MODEL.md` set clear limits: no re-identification, no irreversible decisions, and human review.
 
-## Brechas
+## Gaps
 
-1. La política de no identificación está documentada, pero no está impuesta por `validate_and_normalize()`. La sonda con `Real Name` fue aceptada.
-2. La prueba de privacidad solo comprueba `user_id` y `device_id`, no todas las columnas ni todos los fixtures. Los marcadores prohibidos son una deny-list pequeña y fácilmente evadible.
-3. El dashboard muestra `user_id`, `device_id` implícitamente mediante columnas seleccionadas y permite inspección de hasta 500 filas; no hay control de autorización, export restriction real, enmascaramiento por rol o auditoría de acceso (`dashboard/app.py:36-40`). Es aceptable como demo local sintética, no como superficie de producción.
-4. El esquema SQL conserva `account_token`, `owner_name`, `actor_id` y metadatos sin política técnica de minimización, retención efectiva, borrado verificable o clasificación de cada campo.
-5. `retention_until` es opcional y no existe un job, trigger o procedimiento de eliminación/retirement que haga cumplir la retención.
-6. `checksum` aparece en datasets/evidence, pero no se calcula ni verifica en Python o SQL. Documentar un checksum no equivale a integridad criptográfica comprobada.
+1. The non-identification policy is documented, but not enforced by `validate_and_normalize()`. The probe using `Real Name` was accepted.
+2. The privacy test checks only `user_id` and `device_id`, not every column or every fixture. The prohibited markers are a small, easily evaded deny-list.
+3. The dashboard displays `user_id` and implicitly `device_id` through selected columns and allows inspection of up to 500 rows; there is no authorization control, actual export restriction, role-based masking, or access audit (`dashboard/app.py:36-40`). It is acceptable as a local synthetic analysis tool, not a production service.
+4. The SQL schema retains `account_token`, `owner_name`, `actor_id`, and metadata without a technical policy for minimization, effective retention, verifiable deletion, or classification of each field.
+5. `retention_until` is optional, and there is no job, trigger, or deletion/retirement procedure to enforce retention.
+6. `checksum` appears in datasets/evidence, but is not calculated or verified in Python or SQL. Documenting a checksum is not the same as verified cryptographic integrity.
 
-Clasificación de privacidad: **Parcial**. La intención y los fixtures públicos son adecuados; el perímetro de aceptación no impide que entren datos reales o identificables.
+Privacy classification: **Partial**. The intent and public fixtures are appropriate; the acceptance boundary does not prevent real or identifiable data from entering.
 
-# F. Auditoría de pruebas y QA
+# F. Testing and QA audit
 
-## Resultado ejecutado
+## Executed results
 
-La suite efectiva contiene 18 tests y todos pasaron. Ruff y Bandit también pasaron en el entorno temporal. El recuento “17 tests” de `docs/TESTING.md:12` está desactualizado.
+The effective suite contains 18 tests, and all passed. Ruff and Bandit also passed in the temporary environment. The “17 tests” count in `docs/TESTING.md:12` is out of date.
 
-## Cobertura existente
+## Existing coverage
 
-- `tests/test_detection.py`: positivos y negativos del motor legado.
-- `tests/test_pipeline.py`: reproducibilidad, columnas básicas, duplicados parciales, métricas y tokens de usuario/dispositivo.
-- `tests/test_sql_security.py`: búsqueda textual de constraints, RLS, grants, trigger y entidades.
+- `tests/test_detection.py`: positives and negatives for the legacy engine.
+- `tests/test_pipeline.py`: reproducibility, basic columns, partial duplicates, metrics, and user/device tokens.
+- `tests/test_sql_security.py`: text search for constraints, RLS, grants, trigger, and entities.
 
-## Cobertura faltante
+## Missing coverage
 
-- No hay tests que ejecuten PostgreSQL, `psql`, migraciones, políticas RLS, roles o rollback.
-- `tests/test_sql_security.py` no puede descubrir que una política auditoria falte en las tablas de detección porque principalmente verifica que existan fragmentos de texto.
-- No hay tests de `transaction_status=DECLINED` en el pipeline pandas.
-- No hay tests que demuestren que `REPEATED_003` respeta 10 minutos o `DEVICE_CHANGE_002` respeta 24 horas.
-- No hay tests de baseline sin fuga temporal para `BEHAVIOR_SHIFT_004`.
-- No hay tests de valores vacíos, espacios, columnas de gobierno, `is_simulated=False`, PII en `merchant_id`, estados inválidos o tokens externos.
-- No hay pruebas de carga, propiedad/property-based testing, mutación, contrato entre el motor Python y las reglas SQL, ni pruebas del dashboard.
-- Los tests no comprueban que `reports/metrics.json` sea reproducible bit a bit desde el pipeline actual.
+- No tests run PostgreSQL, `psql`, migrations, RLS policies, roles, or rollback.
+- `tests/test_sql_security.py` cannot detect a missing auditor policy on detection tables because it mainly checks for text fragments.
+- No tests cover `transaction_status=DECLINED` in the pandas pipeline.
+- No tests show that `REPEATED_003` respects 10 minutes or `DEVICE_CHANGE_002` respects 24 hours.
+- No tests check for temporal leakage in the baseline for `BEHAVIOR_SHIFT_004`.
+- No tests cover empty values, whitespace, governance columns, `is_simulated=False`, PII in `merchant_id`, invalid statuses, or external tokens.
+- There are no load tests, property/property-based testing, mutation testing, contract tests between Python and SQL rules, or dashboard tests.
+- The tests do not check that `reports/metrics.json` is bit-for-bit reproducible from the current pipeline.
 
-# G. Lista priorizada de errores y riesgos
+# G. Prioritized list of defects and risks
 
-## P0 — corregir antes de datos reales
+## P0 — fix before using real data
 
-1. **Aceptación de datos no sintéticos y falta de gate de autorización.** `src/cfgi/ingestion.py:26-43`, `src/cfgi/synthetic.py:8-11`. Impacto: contradice la política de privacidad y puede introducir PII o datos no autorizados.
-2. **Reglas temporales incorrectas.** `src/cfgi/detection.py:46-52`. Impacto: falsos positivos y decisiones no reproducibles respecto a la especificación.
-3. **Eventos rechazados analizados por el pipeline principal.** `src/cfgi/detection.py:36-40`. Impacto: señales sobre transacciones no aprobadas.
-4. **Dos motores de reglas incompatibles.** `src/cfgi/detection.py` frente a `src/cfgi_detection/rules.py`. Impacto: resultados, IDs y documentación dependen del punto de entrada.
-5. **Ausencia de integración PostgreSQL y políticas auditoras incompletas en el esquema de detección.** `sql/002_detection_schema.sql:60-78`. Impacto: control de acceso no probado y posible invisibilidad para auditores.
+1. **Acceptance of non-synthetic data and lack of an authorization gate.** `src/cfgi/ingestion.py:26-43`, `src/cfgi/synthetic.py:8-11`. Impact: contradicts the privacy policy and may introduce PII or unauthorized data.
+2. **Incorrect time-based rules.** `src/cfgi/detection.py:46-52`. Impact: false positives and results that are not reproducible against the specification.
+3. **Rejected events analyzed by the main pipeline.** `src/cfgi/detection.py:36-40`. Impact: signals on unapproved transactions.
+4. **Two incompatible rule engines.** `src/cfgi/detection.py` versus `src/cfgi_detection/rules.py`. Impact: results, IDs, and documentation depend on the entry point.
+5. **No PostgreSQL integration and incomplete auditor policies in the detection schema.** `sql/002_detection_schema.sql:60-78`. Impact: untested access control and possible invisibility to auditors.
 
-## P1 — corregir para un 80/100 sólido
+## P1 — fix for a solid 80/100
 
-6. Añadir tenant isolation real y revisar el uso de `current_setting('app.role')`.
-7. Hacer obligatorios y verificables los metadatos de dataset; imponer `is_simulated=true` en modo público.
-8. Añadir pruebas de integración PostgreSQL en CI con servicio efímero, roles no privilegiados, RLS, trigger append-only y rollback.
-9. Fijar actions por SHA, añadir lockfile/hashes, SBOM y auditoría de vulnerabilidades de dependencias.
-10. Corregir el baseline conductual para usar solo historia anterior y definir tratamiento de datos escasos.
-11. Hacer que el dashboard rechace datasets inválidos y no se presente como superficie autorizada.
+6. Add real tenant isolation and review the use of `current_setting('app.role')`.
+7. Make dataset metadata mandatory and verifiable; enforce `is_simulated=true` in public mode.
+8. Add PostgreSQL integration tests in CI using an ephemeral service, non-privileged roles, RLS, the append-only trigger, and rollback.
+9. Pin actions by SHA; add a lockfile/hashes, SBOM, and dependency vulnerability auditing.
+10. Fix the behavioral baseline to use only prior history and define how sparse data is handled.
+11. Make the dashboard reject invalid datasets and avoid presenting it as an authorized surface.
 
-## P2 — calidad y mantenibilidad
+## P2 — quality and maintainability
 
-12. Unificar versión de paquete, changelog y versión de reglas.
-13. Actualizar `docs/TESTING.md` de 17 a 18 tests y corregir `docs/VERIFICATION.md` para describir el motor real.
-14. Añadir checks de drift entre `reports/metrics.json`, generador y reglas.
-15. Añadir escenarios BEC, cambio de beneficiario, reconciliación y contexto solo cuando exista una especificación de datos y evaluación de falsos positivos.
+12. Unify the package version, changelog, and rule version.
+13. Update `docs/TESTING.md` from 17 to 18 tests and correct `docs/VERIFICATION.md` to describe the actual engine.
+14. Add drift checks across `reports/metrics.json`, the generator, and rules.
+15. Add BEC, beneficiary-change, reconciliation, and context scenarios only when a data specification and false-positive evaluation exist.
 
-# H. Calificación técnica sobre 100
+# H. Technical score out of 100
 
-| Área | Peso | Puntuación | Motivo |
+| Area | Weight | Score | Reason |
 |---|---:|---:|---|
-| Arquitectura y coherencia | 15 | 8 | Modularidad y documentación buenas; dos motores incompatibles y flujo SQL no integrado. |
-| Python y calidad de código | 15 | 10 | Legible, tipado parcial y lint limpio; validación y ventanas defectuosas. |
-| Detección/fraude | 15 | 8 | Cinco reglas reproducibles en demo; métricas sintéticas y semántica temporal incorrecta. |
-| PostgreSQL/SQL | 15 | 7 | Buen esqueleto declarativo; RLS incompleta para auditoría, sin ejecución real ni tenant isolation. |
-| Seguridad de aplicación/CI | 15 | 9 | SAST, secret scan y CodeQL presentes; acciones no fijadas, sin dependency gate completo, sin DB CI. |
-| Privacidad/GRC | 10 | 6 | Políticas y datos públicos sintéticos correctos; enforcement de entrada y retención insuficientes. |
-| QA y pruebas | 10 | 6 | 18/18 tests Python pasan; faltan integración, regresión temporal y pruebas de seguridad reales. |
-| Documentación/reproducibilidad | 5 | 4 | Amplia y honesta sobre PostgreSQL, pero con recuentos, motor y versión inconsistentes. |
-| **Total** | **100** | **58** | **Prototipo sólido de demostración, no listo para producción.** |
+| Architecture and consistency | 15 | 8 | Good modularity and documentation; two incompatible engines and no integrated SQL flow. |
+| Python and code quality | 15 | 10 | Readable, partially typed, and clean lint; defective validation and windows. |
+| Detection/fraud | 15 | 8 | Five reproducible rules in the test dataset; synthetic metrics and incorrect temporal semantics. |
+| PostgreSQL/SQL | 15 | 7 | Good declarative skeleton; incomplete auditor RLS, no real execution, and no tenant isolation. |
+| Application security/CI | 15 | 9 | SAST, secret scanning, and CodeQL are present; actions are not pinned, there is no complete dependency gate, and no DB CI. |
+| Privacy/GRC | 10 | 6 | Policies and public synthetic data are appropriate; input enforcement and retention are insufficient. |
+| QA and testing | 10 | 6 | 18/18 Python tests pass; integration, temporal regression, and real security tests are missing. |
+| Documentation/reproducibility | 5 | 4 | Extensive and candid about PostgreSQL, but test counts, engine, and version are inconsistent. |
+| **Total** | **100** | **58** | **Useful technical prototype, not production-ready.** |
 
-# I. Plan de corrección para alcanzar al menos 80/100
+# I. Remediation plan to reach at least 80/100
 
-## Fase 1 — integridad del pipeline y privacidad
+## Phase 1 — pipeline integrity and privacy
 
-1. Definir un único contrato de evento y eliminar o convertir `src/cfgi_detection/rules.py` en una fachada del motor canónico.
-2. Extender `REQUIRED_COLUMNS` o separar explícitamente `INPUT_COLUMNS` y `GOVERNANCE_COLUMNS`. Rechazar por defecto cualquier dataset sin `is_simulated`, clasificación, autorización, propósito, versión de esquema y checksum.
-3. En modo público, exigir `is_simulated is True`, tokens sintéticos para usuario/dispositivo/comercio y ausencia de columnas no permitidas. La validación debe revisar todos los valores, no una pequeña deny-list.
-4. Filtrar estados no aprobados antes de toda regla o definir formalmente qué reglas pueden analizar rechazos.
-5. Implementar ventanas deslizantes reales para repetición y dispositivos. Añadir tests con eventos fuera de ventana.
-6. Calcular desviación conductual con un baseline estrictamente anterior al evento y documentar el mínimo de historial.
+1. Define a single event contract and remove `src/cfgi_detection/rules.py` or convert it into a facade for the canonical engine.
+2. Extend `REQUIRED_COLUMNS` or explicitly separate `INPUT_COLUMNS` and `GOVERNANCE_COLUMNS`. By default, reject any dataset without `is_simulated`, classification, authorization, purpose, schema version, and checksum.
+3. In public mode, require `is_simulated is True`, synthetic user/device/merchant tokens, and no disallowed columns. Validation must check all values, not a small deny-list.
+4. Filter unapproved statuses before every rule, or formally define which rules may analyze rejections.
+5. Implement real sliding windows for repetition and devices. Add tests with events outside the window.
+6. Calculate behavioral deviation using a baseline strictly earlier than the event and document the minimum history.
 
-## Fase 2 — SQL y autorización
+## Phase 2 — SQL and authorization
 
-7. Añadir `tenant_id` y políticas RLS por tenant a todas las entidades. Separar roles de ingestión, análisis, revisión y migración.
-8. Añadir políticas `FOR SELECT` explícitas para `cfgi_auditor` en `detection_rules`, `risk_signals`, `fraud_cases` y `evidence`; verificar también `audit_logs` en PostgreSQL real.
-9. Revisar el uso de `app.role`: controlar quién puede establecer el GUC, usar una identidad de conexión/claims verificables y evitar que un rol de aplicación pueda autoelevar su contexto.
-10. Hacer cumplir checks de clasificación, retención, checksum y simulación. Añadir triggers/procedimientos para transiciones de estado autorizadas.
-11. Completar rollback con revocación/restauración explícita y documentar qué objetos no se eliminan por diseño.
+7. Add `tenant_id` and tenant-based RLS policies to all entities. Separate ingestion, analysis, review, and migration roles.
+8. Add explicit `FOR SELECT` policies for `cfgi_auditor` on `detection_rules`, `risk_signals`, `fraud_cases`, and `evidence`; also verify `audit_logs` on real PostgreSQL.
+9. Review the use of `app.role`: control who can set the GUC, use verifiable connection identity/claims, and prevent an application role from elevating its own context.
+10. Enforce checks for classification, retention, checksum, and simulation. Add triggers/procedures for authorized status transitions.
+11. Complete rollback with explicit revocation/restoration and document which objects are intentionally not dropped.
 
-## Fase 3 — pruebas e infraestructura
+## Phase 3 — testing and infrastructure
 
-12. Añadir un job CI con PostgreSQL 15/16, aplicar `001`, `002`, ejecutar `verify_security_baseline.sql`, crear roles de prueba y comprobar SELECT/INSERT/UPDATE/DELETE con RLS.
-13. Añadir pruebas del trigger append-only, auditoría, tenant isolation, permisos de auditor y rollback.
-14. Añadir tests de PII en todas las columnas del CSV y tests de rechazo de valores no sintéticos.
-15. Fijar todas las GitHub Actions por SHA completo. Añadir lockfile/hash de dependencias, `pip-audit` y generación de SBOM.
-16. Hacer que CI ejecute el demo en un directorio temporal o compare el árbol de trabajo después de ejecutarlo para impedir que reporte y fixture queden desincronizados.
+12. Add a CI job with PostgreSQL 15/16, apply `001` and `002`, run `verify_security_baseline.sql`, create test roles, and check SELECT/INSERT/UPDATE/DELETE with RLS.
+13. Add tests for the append-only trigger, auditing, tenant isolation, auditor permissions, and rollback.
+14. Add PII tests across every CSV column and tests that reject non-synthetic values.
+15. Pin all GitHub Actions to full SHAs. Add a dependency lockfile/hash, `pip-audit`, and SBOM generation.
+16. Make CI run the sample pipeline in a temporary directory or compare the working tree after it runs to prevent the report and fixture from becoming out of sync.
 
-## Fase 4 — documentación y producto
+## Phase 4 — documentation and product
 
-17. Alinear `pyproject.toml`, `src/cfgi/__init__.py`, `CHANGELOG.md`, IDs de reglas y documentación.
-18. Corregir el recuento de tests y describir qué se ejecutó realmente en cada documento.
-19. Etiquetar claramente las métricas como sintéticas y añadir intervalos/segmentación cuando se incorporen nuevos escenarios; no usar el 86,7% de recall del fixture como evidencia de rendimiento real.
-20. Mantener el dashboard como demo local sintética o añadir autenticación, autorización, auditoría de acceso y controles de exportación antes de presentarlo como servicio.
+17. Align `pyproject.toml`, `src/cfgi/__init__.py`, `CHANGELOG.md`, rule IDs, and documentation.
+18. Correct the test count and describe what actually ran in each document.
+19. Clearly label metrics as synthetic and add intervals/segmentation when new scenarios are added; do not use the fixture's 86.7% recall as evidence of real performance.
+20. Keep the dashboard as a local synthetic analysis tool or add authentication, authorization, access auditing, and export controls before presenting it as a service.
 
-Con estas fases, la puntuación esperada superaría 80 si las pruebas de PostgreSQL pasan y se corrigen los cinco defectos P0; no debe asignarse esa puntuación por documentación o por métricas sintéticas anticipadas.
+These phases would raise the score above 80 if PostgreSQL tests pass and the five P0 defects are fixed; that score should not be assigned based on documentation or anticipated synthetic metrics.
 
-## Fuentes internas de evidencia
+## Internal evidence sources
 
 - `README.md`
 - `SECURITY.md`

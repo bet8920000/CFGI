@@ -1,31 +1,31 @@
 # Threat Model
 
-## Activos
+## Assets
 
-- datasets y metadatos de autorización;
-- tokens pseudonimizados;
-- reglas, umbrales y versiones;
-- señales, casos y decisiones;
+- datasets and authorization metadata;
+- pseudonymous tokens;
+- rules, thresholds, and versions;
+- signals, cases, and decisions;
 - audit log;
-- credenciales de infraestructura.
+- infrastructure credentials.
 
-## Amenazas y controles
+## Threats and controls
 
-| Amenaza | Control |
+| Threat | Control |
 |---|---|
-| Dataset no autorizado | ingestion gate + clasificación obligatoria |
-| Exfiltración | RLS, mínimo privilegio, cifrado, export restrictions |
-| Secreto en Git | gitleaks, `.gitignore`, secret manager |
-| Manipulación de evidencia | audit log append-only, hash/checksum |
-| Repetición de evento | idempotency key y unique constraint |
-| Falso positivo masivo | métricas, drift monitoring y revisión humana |
-| Abuso del score | lenguaje no concluyente, no acciones irreversibles |
-| Dependencia comprometida | dependency review, lockfiles, SBOM |
-| SQL inseguro | consultas parametrizadas, lint y deny-list CI |
+| Unauthorized dataset | Ingestion gate and required classification |
+| Data exfiltration | Row-level security, least privilege, encryption, and export restrictions |
+| Secrets committed to Git | Gitleaks, `.gitignore`, and a secrets manager |
+| Evidence tampering | Append-only audit log and hash/checksum |
+| Event replay | Idempotency key and unique constraint |
+| False-positive spike | Metrics, drift monitoring, and human review |
+| Score misuse | Non-conclusive language and no irreversible actions |
+| Compromised dependency | Dependency review, lockfiles, and SBOM |
+| Unsafe SQL | Parameterized queries, linting, and CI deny-list |
 
-## No objetivos
+## Out of scope
 
-- investigar personas;
-- acceder a fuentes restringidas;
-- reemplazar a un investigador, abogado o autoridad;
-- emitir una decisión automática irreversible.
+- investigating individuals;
+- accessing restricted sources;
+- replacing an investigator, lawyer, or authority;
+- issuing irreversible automated decisions.

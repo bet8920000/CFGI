@@ -1,47 +1,47 @@
 flowchart LR
-    subgraph GOV[Gobierno y riesgo]
-        G1[Clasificación del dataset<br/>SYNTHETIC / autorizado<br/>IMPLEMENTADO]
-        G2[Propósito, autorización,<br/>retención y checksum<br/>PREPARADO EN SQL]
-        G3[Revisión humana<br/>antes de acciones<br/>IMPLEMENTADO]
-        G4[Revisión legal y privacidad<br/>PENDIENTE POR DESPLIEGUE]
+    subgraph GOV[Governance and risk]
+        G1[Dataset classification<br/>SYNTHETIC / authorized<br/>IMPLEMENTED]
+        G2[Purpose, authorization,<br/>retention, and checksum<br/>PREPARED IN SQL]
+        G3[Human review<br/>before actions<br/>IMPLEMENTED]
+        G4[Legal and privacy review<br/>PENDING DEPLOYMENT]
     end
 
-    subgraph DEV[Entrega controlada]
-        D1[Issue / cambio trazable]
-        D2[Pull request + revisión]
-        D3[pytest + Ruff + Bandit<br/>IMPLEMENTADO]
-        D4[CodeQL + secret scan<br/>IMPLEMENTADO]
-        D5[Dependency review<br/>IMPLEMENTADO]
-        D6[Revisión de migración SQL<br/>IMPLEMENTADO]
-        D7[Promoción por ambientes<br/>PENDIENTE]
+    subgraph DEV[Controlled delivery]
+        D1[Traceable issue / change]
+        D2[Pull request + review]
+        D3[pytest + Ruff + Bandit<br/>IMPLEMENTED]
+        D4[CodeQL + secret scan<br/>IMPLEMENTED]
+        D5[Dependency review<br/>IMPLEMENTED]
+        D6[SQL migration review<br/>IMPLEMENTED]
+        D7[Promotion across environments<br/>PENDING]
     end
 
-    subgraph DATA[Plataforma de datos]
-        P1[Ingesta y validación]
+    subgraph DATA[Data platform]
+        P1[Ingestion and validation]
         P2[(PostgreSQL)]
-        P3[RLS + FORCE RLS<br/>IMPLEMENTADO EN SQL]
-        P4[Roles separados<br/>ingestion / analysis / reviewer<br/>auditor / migrator]
-        P5[Audit append-only]
-        P6[Tenant isolation real<br/>PENDIENTE]
+        P3[RLS + FORCE RLS<br/>IMPLEMENTED IN SQL]
+        P4[Separate roles<br/>ingestion / analysis / reviewer<br/>auditor / migrator]
+        P5[Append-only audit]
+        P6[True tenant isolation<br/>PENDING]
     end
 
-    subgraph OPS[Operación y resiliencia]
-        O1[Métricas y logs]
-        O2[Alertas y runbooks<br/>PENDIENTE]
-        O3[Backup cifrado + retención<br/>PENDIENTE DE OPERAR]
-        O4[Prueba de restore<br/>PENDIENTE]
-        O5[Gestión de incidentes<br/>PENDIENTE DE OPERAR]
-        O6[Revisión de accesos<br/>PENDIENTE DE OPERAR]
+    subgraph OPS[Operations and resilience]
+        O1[Metrics and logs]
+        O2[Alerts and runbooks<br/>PENDING]
+        O3[Encrypted backup + retention<br/>PENDING OPERATIONALIZATION]
+        O4[Restore test<br/>PENDING]
+        O5[Incident management<br/>PENDING OPERATIONALIZATION]
+        O6[Access review<br/>PENDING OPERATIONALIZATION]
     end
 
     G1 --> G2 --> P1
     G3 --> P1
-    G4 -.control externo.-> G2
+    G4 -.external control.-> G2
     D1 --> D2 --> D3 --> D4 --> D5 --> D6 --> D7
     D6 --> P2
     P1 --> P2
     P2 --> P3 --> P4 --> P5
-    P3 -.aislamiento futuro.-> P6
+    P3 -.future isolation.-> P6
     P2 --> O1 --> O2 --> O5
     P2 --> O3 --> O4
     P4 --> O6

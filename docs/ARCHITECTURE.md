@@ -10,7 +10,7 @@ CFGI is an experimental, synthetic-data-first platform for explainable fraud ind
 CSV/API input
     -> ingestion.py
     -> validate_and_normalize()
-    -> detection.py (motor canónico)
+    -> detection.py (canonical engine)
     -> rule signals + evidence JSON
     -> evaluation.py
     -> reports/metrics.json
