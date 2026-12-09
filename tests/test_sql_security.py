@@ -2,6 +2,7 @@ from pathlib import Path
 
 SQL = (Path(__file__).parents[1] / "sql" / "001_security_baseline.sql").read_text()
 DETECTION_SQL = (Path(__file__).parents[1] / "sql" / "002_detection_schema.sql").read_text()
+HARDENING_SQL = (Path(__file__).parents[1] / "sql" / "003_postgresql_hardening.sql").read_text()
 
 
 def test_dataset_gate_has_classification_and_status_constraints():
@@ -40,3 +41,19 @@ def test_detection_schema_has_required_entities_and_integrity():
     assert "REFERENCES detection_rules(rule_id)" in DETECTION_SQL
     assert "REFERENCES fraud_cases(case_id)" in DETECTION_SQL
     assert "CREATE OR REPLACE VIEW audit_logs" in DETECTION_SQL
+
+
+def test_postgresql_hardening_has_explicit_auditor_rls_and_safe_defaults():
+    assert "REVOKE CREATE ON SCHEMA public FROM PUBLIC" in HARDENING_SQL
+    assert "FORCE ROW LEVEL SECURITY" in HARDENING_SQL
+    for policy in (
+        "datasets_auditor_policy",
+        "fraud_events_auditor_policy",
+        "detection_rules_auditor_policy",
+        "risk_signals_auditor_policy",
+        "fraud_cases_auditor_policy",
+        "evidence_auditor_policy",
+    ):
+        assert policy in HARDENING_SQL
+    assert "search_path = pg_catalog, public" in HARDENING_SQL
+    assert "fraud_events_amount_nonnegative_ck" in HARDENING_SQL

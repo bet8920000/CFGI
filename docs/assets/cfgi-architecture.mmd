@@ -1,0 +1,21 @@
+flowchart LR
+    A[CSV / API<br/>datos sintéticos autorizados] --> B[Ingesta y validación<br/>validate_and_normalize]
+    B -->|válido| C[Motor canónico<br/>cfgi.detection]
+    B -->|rechazado| R[Registro de rechazo]
+    C --> D[Señales + evidencia JSON]
+    D --> E[Evaluación y métricas]
+    C --> P[(PostgreSQL 15+)]
+    P --> DS[(datasets<br/>fraud_events)]
+    P --> RS[(detection_rules<br/>risk_signals)]
+    P --> FC[(fraud_cases<br/>evidence)]
+    P --> AU[(audit_events<br/>append-only)]
+    FC --> H[Revisión humana]
+    AU --> V[Auditoría de acceso]
+    C -. fachada Event/Signal .-> F[src/cfgi_detection/rules.py]
+
+    classDef boundary fill:#eff6ff,stroke:#2563eb,color:#172554
+    classDef store fill:#ecfdf5,stroke:#059669,color:#064e3b
+    classDef control fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+    class A,B,R boundary
+    class DS,RS,FC,AU store
+    class E,H,V control

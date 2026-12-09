@@ -95,6 +95,8 @@ Ingestion API -> Validation Gate -> PostgreSQL
 - `docs/`: threat model, controles y guía operativa.
 - `.github/workflows/`: CI con lint, secretos y dependencias.
 
+La guía [`docs/POSTGRESQL_PRACTICES.md`](docs/POSTGRESQL_PRACTICES.md) describe las migraciones `001`, `002` y `003`, sus verificadores y el rollback. Incluye diagramas de la arquitectura y de los controles RLS.
+
 ## Configuración segura
 
 Copiar `.env.example` a `.env` y cambiar valores en un gestor de secretos. Nunca subir `.env`.

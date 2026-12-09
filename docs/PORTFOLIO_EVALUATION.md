@@ -6,13 +6,13 @@ This is a provisional evidence-based evaluation, not an external certification o
 |---|---:|---|---|---:|
 | Architecture | 10 | `docs/ARCHITECTURE.md`, modular `src/cfgi/` | implemented and verified locally | 9 |
 | Python | 15 | ingestion, validation, detection, evaluation, tests | implemented and verified locally | 13 |
-| PostgreSQL | 10 | migrations, RLS, roles, constraints, rollback, catalog verifier | implemented; live DB verification pending | 7 |
+| PostgreSQL | 10 | migrations, RLS, FORCE RLS, roles, constraints, rollback, catalog verifiers | implemented; live DB verification pending | 8 |
 | Fraud detection | 15 | five deterministic rules and scenario lab | implemented; three scenario families planned | 11 |
 | Security | 15 | RLS, least privilege, append-only trigger, CI scans, threat model | implemented; infrastructure admin residual risk | 13 |
 | Privacy and GRC | 10 | privacy matrix with official sources and scope limits | documented; legal review still required | 8 |
-| QA | 15 | 17 tests, Ruff, Bandit, reproducible metrics | verified locally; PostgreSQL integration pending | 12 |
-| Documentation and reproducibility | 10 | README, audit, architecture, dictionary, testing, changelog | implemented and verified locally | 9 |
-| **Total** | **100** |  |  | **82** |
+| QA | 15 | 19 tests, Ruff, Bandit, reproducible metrics | verified locally; PostgreSQL integration pending | 12 |
+| Documentation and reproducibility | 10 | README, audit, architecture, PostgreSQL practices, diagrams, dictionary, testing, changelog | implemented and verified locally | 9 |
+| **Total** | **100** |  |  | **83** |
 
 ## Scoring limits
 

@@ -21,6 +21,10 @@ The PostgreSQL path preserves the same separation: dataset gate, normalized even
 
 `src/cfgi_detection/rules.py` is a compatibility facade for typed `Event`/`Signal` callers. It adapts those objects to the canonical pandas contract and delegates to `cfgi.detection`; it does not implement a second rule engine or use alternate rule identifiers.
 
+![CFGI architecture](assets/cfgi-architecture.png)
+
+PostgreSQL hardening practices, application order and rollback are documented in [`docs/POSTGRESQL_PRACTICES.md`](POSTGRESQL_PRACTICES.md). The database controls are shown in [`docs/assets/postgresql-controls.png`](assets/postgresql-controls.png).
+
 ## Entity relationship diagram
 
 ```mermaid

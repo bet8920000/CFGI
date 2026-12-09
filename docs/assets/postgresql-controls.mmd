@@ -1,0 +1,47 @@
+flowchart TB
+    subgraph Roles[Roles y permisos]
+        APP[cfgi_app<br/>NOINHERIT]
+        AUD[cfgi_auditor<br/>NOINHERIT / solo lectura]
+        MIG[rol migrador<br/>separado del runtime]
+    end
+
+    subgraph Gate[Controles de datos]
+        D[ datasets ]
+        F[ fraud_events ]
+        R[ detection_rules ]
+        S[ risk_signals ]
+        C[ fraud_cases ]
+        E[ evidence ]
+    end
+
+    subgraph Audit[Auditoría]
+        A[ audit_events ]
+        T[ trigger append-only ]
+        L[ audit_logs view ]
+    end
+
+    APP -->|RLS por app.role| D
+    APP -->|ingesta aprobada| F
+    APP -->|analysis / service| R
+    APP -->|analysis / service| S
+    APP -->|analysis / service| C
+    APP -->|analysis / service| E
+    AUD -->|SELECT + policy RLS| D
+    AUD -->|SELECT + policy RLS| F
+    AUD -->|SELECT + policy RLS| R
+    AUD -->|SELECT + policy RLS| S
+    AUD -->|SELECT + policy RLS| C
+    AUD -->|SELECT + policy RLS| E
+    AUD -->|SELECT| L
+    APP -->|INSERT, nunca UPDATE/DELETE| A
+    A --> T
+    A --> L
+    MIG -->|migraciones revisadas| Gate
+    MIG -->|migraciones revisadas| Audit
+
+    classDef role fill:#eef2ff,stroke:#4f46e5,color:#1e1b4b
+    classDef data fill:#ecfdf5,stroke:#059669,color:#064e3b
+    classDef audit fill:#fff7ed,stroke:#ea580c,color:#7c2d12
+    class APP,AUD,MIG role
+    class D,F,R,S,C,E data
+    class A,T,L audit
