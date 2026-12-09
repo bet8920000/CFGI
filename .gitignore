@@ -26,3 +26,13 @@ coverage/
 reports/*
 !reports/
 !reports/metrics.json
+!reports/audit_lab_summary.json
+!reports/audit_lab_executive.md
+!reports/audit_lab_technical.md
+!reports/audit_lab/
+!reports/audit_lab/assets/
+!reports/audit_lab/assets/*.png
+
+# The audit laboratory contains only public, reproducible synthetic fixtures.
+!data/audit_lab/
+!data/audit_lab/*.csv

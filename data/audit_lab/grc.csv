@@ -1,0 +1,9 @@
+control_id,control_reference,control_name,framework,status,evidence,owner
+GRC-001,A.5.15,Access control,ISO 27001,PASS,IAM export + RLS SQL,Security
+GRC-002,PR.AA,Identity management,NIST CSF 2.0,PARTIAL,MFA coverage report,IAM
+GRC-003,ITGC-01,Change management,ITGC,PASS,PR template + CI run,Engineering
+GRC-004,A.8.14,Backup and recovery,ISO 27001,FAIL,No restore evidence,Infrastructure
+GRC-005,DE.CM,Continuous monitoring,NIST CSF 2.0,PARTIAL,Synthetic SIEM events,SOC
+GRC-006,ITGC-04,Segregation of duties,ITGC,PARTIAL,Role matrix,GRC
+GRC-007,A.5.19,Supplier security,ISO 27001,FAIL,Vendor access review,Procurement
+GRC-008,GV.AI,AI governance,NIST AI RMF,PARTIAL,AI inventory fixture,Responsible AI

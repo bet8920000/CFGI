@@ -1,0 +1,7 @@
+incident_id,event_time,severity,source,event,entity_id,status,correlation_confidence,log_source
+INC-SYN-001,2027-01-13 02:14,HIGH,Identity,VPN login from impossible travel,usr_syn_002,OPEN,0.94,SENTINEL_SYNTHETIC
+INC-SYN-001,2027-01-13 02:19,HIGH,Network,RDP scan from corporate segment,asset_syn_008,OPEN,0.94,SPLUNK_SYNTHETIC
+INC-SYN-001,2027-01-13 02:27,HIGH,Endpoint,EDR heartbeat stopped,asset_syn_008,OPEN,0.94,APPLICATION_SYNTHETIC
+INC-SYN-002,2027-01-22 14:02,MEDIUM,Fraud,Duplicate invoice approved,txn_syn_00001,UNDER_REVIEW,0.94,ERP_SYNTHETIC
+INC-SYN-002,2027-01-22 14:08,MEDIUM,ERP,Second payment instruction changed,txn_syn_00002,UNDER_REVIEW,0.94,APPLICATION_SYNTHETIC
+INC-SYN-003,2027-01-28 09:44,LOW,AI,Unregistered AI extension detected,AI-SYN-004,CONTAINED,0.81,APPLICATION_SYNTHETIC

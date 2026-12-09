@@ -1,0 +1,10 @@
+risk_id,domain,finding,risk_rating,likelihood,impact,owner,remediation,inherent_score,status,evidence_status,servicenow_ticket
+R-001,Identity & Access,MFA disabled for active users,HIGH,4,5,IAM,Enable MFA and block legacy authentication,20,OPEN,SYNTHETIC_EVIDENCE,CHG-SYN-0001
+R-002,Identity & Access,Privileged access review overdue,HIGH,3,5,IAM,Perform quarterly privileged access recertification,15,OPEN,SYNTHETIC_EVIDENCE,CHG-SYN-0002
+R-003,Fraud Investigation,Duplicate invoice candidate,HIGH,3,5,Finance,Place payment hold and perform 3-way match,15,IN_REMEDIATION,SYNTHETIC_EVIDENCE,CHG-SYN-0003
+R-004,Network Security,Critical asset not segmented,CRITICAL,4,5,Network,Isolate production and restrict RDP,20,OPEN,SYNTHETIC_EVIDENCE,CHG-SYN-0004
+R-005,Infrastructure & Systems,Restore evidence absent,HIGH,3,5,Infrastructure,Run encrypted backup restore test,15,OPEN,SYNTHETIC_EVIDENCE,CHG-SYN-0005
+R-006,AI Governance,Shadow AI with restricted data,HIGH,4,4,Responsible AI,Register use case and enforce DLP,16,IN_REMEDIATION,SYNTHETIC_EVIDENCE,CHG-SYN-0006
+R-007,IT GRC,Supplier control evidence missing,HIGH,3,4,Procurement,Obtain assurance report and remediation plan,12,OPEN,SYNTHETIC_EVIDENCE,CHG-SYN-0007
+R-008,Third-Party Risk,External vendor access without MFA,CRITICAL,4,5,Vendor Risk,Disable access until MFA is verified,20,OPEN,SYNTHETIC_EVIDENCE,CHG-SYN-0008
+R-009,Incident Investigation,EDR telemetry gap during incident,MEDIUM,3,4,SOC,Create monitoring alert and coverage SLO,12,OPEN,SYNTHETIC_EVIDENCE,CHG-SYN-0009

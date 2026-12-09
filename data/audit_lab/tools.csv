@@ -1,0 +1,10 @@
+tool,purpose,execution_status,evidence
+Microsoft Sentinel,SIEM / correlation,SIMULATED,KQL query examples and synthetic incidents
+Splunk,SIEM / search,SIMULATED,SPL examples and synthetic event index
+Wireshark,packet analysis,SIMULATED,"packet-summary evidence, no live capture"
+Nmap,asset / port discovery,SIMULATED,authorized scan fixture only
+Nessus,vulnerability assessment,SIMULATED,synthetic CVE-style findings
+Python,reproducible analytics,EXECUTED,seeded generation and control tests
+SQL,database control testing,EXECUTED,versioned PostgreSQL policies and verifiers
+Power BI,executive reporting,SIMULATED,dashboard specification and KPI model
+ServiceNow GRC,issue / control workflow,SIMULATED,remediation register fixture
