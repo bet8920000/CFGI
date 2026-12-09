@@ -22,6 +22,20 @@ El rol `cfgi_auditor` recibe permisos de lectura y políticas `FOR SELECT` en to
 
 La aplicación sigue usando `app.role` para distinguir `ingestion`, `analysis` y `service`. Ese contexto debe establecerse con `SET LOCAL` desde una capa de conexión confiable. La migración no presenta un GUC de sesión como aislamiento multi-tenant. Para tenants reales hace falta añadir `tenant_id`, claims de identidad y políticas por tenant en una migración posterior.
 
+## Roles empresariales y RLS
+
+La migración `003` crea roles de grupo `NOLOGIN`. Las cuentas humanas, de servicio o de CI se provisionan aparte y reciben solo el rol que necesitan.
+
+| Rol | Permisos RLS principales |
+|---|---|
+| `cfgi_ingestion` | Inserta datasets en `PENDING_REVIEW` y eventos sintéticos. No modifica señales, casos ni auditoría. |
+| `cfgi_analysis` | Lee datasets aprobados y eventos. Crea o actualiza señales, casos y evidencia con sus constraints. |
+| `cfgi_reviewer` | Lee el expediente completo y solo actualiza estados de señales y casos dentro de las transiciones permitidas. |
+| `cfgi_auditor` | Solo lectura explícita sobre datasets, eventos, reglas, señales, casos, evidencia y `audit_logs`. |
+| `cfgi_migrator` | Rol operativo separado para migraciones aprobadas. Sus privilegios de tabla se usan fuera del runtime. |
+
+El rol heredado `cfgi_app` se conserva para compatibilidad con el prototipo y sus políticas basadas en `app.role`. Los roles nuevos son el camino recomendado para una integración empresarial porque la autorización principal se expresa en el rol PostgreSQL y en la política RLS.
+
 ## Buenas prácticas operativas
 
 - Aplicar las migraciones con un rol migrador separado del rol de runtime.

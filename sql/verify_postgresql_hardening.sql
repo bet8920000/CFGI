@@ -3,14 +3,50 @@
 DO $$
 DECLARE
     required_policy TEXT;
+    required_role TEXT;
 BEGIN
+    FOREACH required_role IN ARRAY ARRAY[
+        'cfgi_ingestion',
+        'cfgi_analysis',
+        'cfgi_reviewer',
+        'cfgi_auditor',
+        'cfgi_migrator'
+    ] LOOP
+        IF NOT EXISTS (
+            SELECT 1 FROM pg_roles WHERE rolname = required_role
+        ) THEN
+            RAISE EXCEPTION 'Missing enterprise role: %', required_role;
+        END IF;
+    END LOOP;
+
     FOREACH required_policy IN ARRAY ARRAY[
+        'datasets_ingestion_policy',
+        'fraud_events_ingestion_policy',
+        'datasets_analysis_policy',
+        'fraud_events_analysis_policy',
+        'detection_rules_analysis_policy',
+        'risk_signals_analysis_policy',
+        'fraud_cases_analysis_policy',
+        'evidence_analysis_policy',
+        'datasets_reviewer_policy',
+        'fraud_events_reviewer_policy',
+        'risk_signals_reviewer_policy',
+        'risk_signals_reviewer_update_policy',
+        'fraud_cases_reviewer_policy',
+        'fraud_cases_reviewer_update_policy',
+        'evidence_reviewer_policy',
         'datasets_auditor_policy',
         'fraud_events_auditor_policy',
         'detection_rules_auditor_policy',
         'risk_signals_auditor_policy',
         'fraud_cases_auditor_policy',
-        'evidence_auditor_policy'
+        'evidence_auditor_policy',
+        'datasets_migrator_policy',
+        'fraud_events_migrator_policy',
+        'detection_rules_migrator_policy',
+        'risk_signals_migrator_policy',
+        'fraud_cases_migrator_policy',
+        'evidence_migrator_policy'
     ] LOOP
         IF NOT EXISTS (
             SELECT 1 FROM pg_policies

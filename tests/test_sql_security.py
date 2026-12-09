@@ -57,3 +57,17 @@ def test_postgresql_hardening_has_explicit_auditor_rls_and_safe_defaults():
         assert policy in HARDENING_SQL
     assert "search_path = pg_catalog, public" in HARDENING_SQL
     assert "fraud_events_amount_nonnegative_ck" in HARDENING_SQL
+
+
+def test_postgresql_hardening_defines_business_roles_and_rls_boundaries():
+    for role in ("cfgi_ingestion", "cfgi_analysis", "cfgi_reviewer", "cfgi_migrator"):
+        assert f"rolname = '{role}'" in HARDENING_SQL
+    for policy in (
+        "datasets_ingestion_policy",
+        "risk_signals_analysis_policy",
+        "fraud_cases_reviewer_update_policy",
+        "evidence_migrator_policy",
+    ):
+        assert policy in HARDENING_SQL
+    assert "WITH CHECK (is_simulated = true)" in HARDENING_SQL
+    assert "WITH CHECK (status = 'PENDING_REVIEW')" in HARDENING_SQL
