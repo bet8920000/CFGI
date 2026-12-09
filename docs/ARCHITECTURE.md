@@ -10,7 +10,7 @@ CFGI is an experimental, synthetic-data-first platform for explainable fraud ind
 CSV/API input
     -> ingestion.py
     -> validate_and_normalize()
-    -> detection.py
+    -> detection.py (motor canónico)
     -> rule signals + evidence JSON
     -> evaluation.py
     -> reports/metrics.json
@@ -18,6 +18,8 @@ CSV/API input
 ```
 
 The PostgreSQL path preserves the same separation: dataset gate, normalized events, versioned rules, risk signals, cases, evidence and append-only audit records.
+
+`src/cfgi_detection/rules.py` is a compatibility facade for typed `Event`/`Signal` callers. It adapts those objects to the canonical pandas contract and delegates to `cfgi.detection`; it does not implement a second rule engine or use alternate rule identifiers.
 
 ## Entity relationship diagram
 

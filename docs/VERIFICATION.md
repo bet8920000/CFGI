@@ -4,7 +4,7 @@ Estas comprobaciones convierten las garantías del proyecto en evidencia reprodu
 
 ## 1. Motor de detección
 
-El motor está en `src/cfgi_detection/rules.py`. Las reglas visibles son `VELOCITY_005`, `AMOUNT_SPIKE_001` y `NEW_DEVICE_002`. Cada señal devuelve `rule_id`, `score` y evidencia estructurada. No devuelve una conclusión de culpabilidad.
+El motor canónico está en `src/cfgi/detection.py` y lo utilizan tanto `scripts/run_demo.py` como `dashboard/app.py`. `src/cfgi_detection/rules.py` conserva la API tipada `Event`/`Signal` como fachada de compatibilidad y delega en el motor canónico; no contiene reglas independientes. Las reglas visibles son `VELOCITY_005`, `AMOUNT_SPIKE_001`, `REPEATED_003`, `DEVICE_CHANGE_002` y `BEHAVIOR_SHIFT_004`. Cada señal devuelve `rule_id`, `score` y evidencia estructurada. No devuelve una conclusión de culpabilidad.
 
 Ejecutar:
 

@@ -38,7 +38,7 @@ def test_detects_amount_spike():
 def test_detects_multiple_devices():
     events = [event(i, device=f"dev_{i}", minutes=i * 10) for i in range(4)]
     signals = score_events(events)
-    assert "NEW_DEVICE_002" in rule_ids(signals)
+    assert "DEVICE_CHANGE_002" in rule_ids(signals)
 
 
 def test_normal_activity_does_not_create_false_positive_signals():

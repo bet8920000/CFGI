@@ -13,39 +13,39 @@
   },
   "BEHAVIOR_SHIFT_004": {
     "detection_rate": 0.13333333333333333,
-    "f1_score": 0.23121387283236994,
+    "f1_score": 0.22018348623853212,
     "false_negative": 390,
     "false_negative_rate": 0.8666666666666667,
-    "false_positive": 9,
-    "false_positive_rate": 0.0009424083769633508,
-    "precision": 0.8695652173913043,
+    "false_positive": 35,
+    "false_positive_rate": 0.0036649214659685864,
+    "precision": 0.631578947368421,
     "recall": 0.13333333333333333,
-    "true_negative": 9541,
+    "true_negative": 9515,
     "true_positive": 60
   },
   "DEVICE_CHANGE_002": {
-    "detection_rate": 0.5333333333333333,
-    "f1_score": 0.5647058823529412,
-    "false_negative": 210,
-    "false_negative_rate": 0.4666666666666667,
-    "false_positive": 160,
-    "false_positive_rate": 0.016753926701570682,
+    "detection_rate": 0.3333333333333333,
+    "f1_score": 0.42857142857142855,
+    "false_negative": 300,
+    "false_negative_rate": 0.6666666666666666,
+    "false_positive": 100,
+    "false_positive_rate": 0.010471204188481676,
     "precision": 0.6,
-    "recall": 0.5333333333333333,
-    "true_negative": 9390,
-    "true_positive": 240
+    "recall": 0.3333333333333333,
+    "true_negative": 9450,
+    "true_positive": 150
   },
   "REPEATED_003": {
-    "detection_rate": 0.13333333333333333,
-    "f1_score": 0.23529411764705882,
-    "false_negative": 390,
-    "false_negative_rate": 0.8666666666666667,
+    "detection_rate": 0.0,
+    "f1_score": 0.0,
+    "false_negative": 450,
+    "false_negative_rate": 1.0,
     "false_positive": 0,
     "false_positive_rate": 0.0,
-    "precision": 1.0,
-    "recall": 0.13333333333333333,
+    "precision": 0.0,
+    "recall": 0.0,
     "true_negative": 9550,
-    "true_positive": 60
+    "true_positive": 0
   },
   "VELOCITY_005": {
     "detection_rate": 0.13333333333333333,
@@ -60,15 +60,15 @@
     "true_positive": 60
   },
   "engine": {
-    "detection_rate": 0.8666666666666667,
-    "f1_score": 0.7730426164519327,
-    "false_negative": 60,
-    "false_negative_rate": 0.13333333333333333,
-    "false_positive": 169,
-    "false_positive_rate": 0.01769633507853403,
-    "precision": 0.6976744186046512,
-    "recall": 0.8666666666666667,
-    "true_negative": 9381,
-    "true_positive": 390
+    "detection_rate": 0.5333333333333333,
+    "f1_score": 0.5818181818181818,
+    "false_negative": 210,
+    "false_negative_rate": 0.4666666666666667,
+    "false_positive": 135,
+    "false_positive_rate": 0.014136125654450262,
+    "precision": 0.64,
+    "recall": 0.5333333333333333,
+    "true_negative": 9415,
+    "true_positive": 240
   }
 }

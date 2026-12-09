@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from datetime import timedelta
 
 import pandas as pd
 
@@ -26,36 +27,61 @@ RULES = {
 
 
 def detect_signals(frame: pd.DataFrame) -> pd.DataFrame:
+    """Run the single canonical rule engine and return explainable signals.
+
+    Only approved transactions are eligible for rules. Every temporal rule is
+    evaluated against events available at the current event's timestamp.
+    """
     data = frame.copy()
     data["timestamp"] = pd.to_datetime(data["timestamp"], utc=True)
+    data["amount"] = pd.to_numeric(data["amount"], errors="coerce")
     data["signal_ids"] = [[] for _ in range(len(data))]
     data["evidence"] = [{} for _ in range(len(data))]
+    approved = data["transaction_status"].eq("APPROVED") if "transaction_status" in data else pd.Series(True, index=data.index)
 
     def add(mask: pd.Series, rule: RuleDefinition, evidence: pd.Series) -> None:
-        for idx in data.index[mask.fillna(False)]:
+        for idx in data.index[mask.fillna(False) & approved]:
             data.at[idx, "signal_ids"] = data.at[idx, "signal_ids"] + [rule.rule_id]
             item = data.at[idx, "evidence"].copy()
             item[rule.rule_id] = evidence.loc[idx]
             data.at[idx, "evidence"] = item
 
+    ordered = data.sort_values("timestamp")
     velocity = pd.Series(0.0, index=data.index)
-    for _, group in data.sort_values("timestamp").groupby("user_id"):
-        counts = group.set_index("timestamp")["event_id"].rolling("5min").count()
+    for _, group in ordered.groupby("user_id"):
+        counts = group.set_index("timestamp")["event_id"].rolling("5min", closed="both").count()
         velocity.loc[group.index] = counts.to_numpy()
     add(velocity >= RULES["VELOCITY_005"].threshold, RULES["VELOCITY_005"], velocity.map(lambda x: {"events_in_window": int(x), "window": "5m"}))
 
     add(data["amount"] >= RULES["AMOUNT_SPIKE_001"].threshold, RULES["AMOUNT_SPIKE_001"], data["amount"].map(lambda x: {"amount": float(x), "threshold": 10000}))
 
-    repeated_key = data["user_id"].astype(str) + "|" + data.get("merchant_id", pd.Series("unknown", index=data.index)).astype(str) + "|" + data["amount"].round(2).astype(str)
-    repeat_count = repeated_key.groupby(repeated_key).transform("count")
-    add(repeat_count >= RULES["REPEATED_003"].threshold, RULES["REPEATED_003"], repeat_count.map(lambda x: {"repeated_count": int(x), "window": "10m"}))
+    merchant = data.get("merchant_id", pd.Series("unknown", index=data.index)).astype(str)
+    repeated_key = data["user_id"].astype(str) + "|" + merchant + "|" + data["amount"].round(2).astype(str)
+    repeated = pd.Series(0.0, index=data.index)
+    for _, group in ordered.assign(_key=repeated_key).groupby("_key"):
+        timestamps = group["timestamp"]
+        for idx, timestamp in timestamps.items():
+            repeated.loc[idx] = int(((timestamps >= timestamp - timedelta(minutes=10)) & (timestamps <= timestamp)).sum())
+    add(repeated >= RULES["REPEATED_003"].threshold, RULES["REPEATED_003"], repeated.map(lambda x: {"repeated_count": int(x), "window": "10m"}))
 
-    devices = data.groupby("user_id")["device_id"].transform("nunique")
+    devices = pd.Series(0.0, index=data.index)
+    for _, group in ordered.groupby("user_id"):
+        timestamps = group["timestamp"]
+        for idx, timestamp in timestamps.items():
+            window = group[(timestamps >= timestamp - timedelta(hours=24)) & (timestamps <= timestamp)]
+            devices.loc[idx] = window["device_id"].nunique()
     add(devices >= RULES["DEVICE_CHANGE_002"].threshold, RULES["DEVICE_CHANGE_002"], devices.map(lambda x: {"distinct_devices": int(x), "window": "24h"}))
 
-    median = data.groupby("user_id")["amount"].transform("median")
-    behavior = data["amount"] > (median * 10)
-    add(behavior & (median > 0), RULES["BEHAVIOR_SHIFT_004"], data["amount"].map(lambda x: {"amount": float(x), "baseline_rule": "median*10"}))
+    baseline = pd.Series(float("nan"), index=data.index)
+    for _, group in ordered.groupby("user_id"):
+        timestamps = group["timestamp"]
+        amounts = group["amount"]
+        for idx, timestamp in timestamps.items():
+            history = amounts[(timestamps < timestamp) & (timestamps >= timestamp - timedelta(days=30))]
+            if not history.empty:
+                baseline.loc[idx] = history.median()
+    behavior = data["amount"] > (baseline * 10)
+    add(behavior & baseline.gt(0), RULES["BEHAVIOR_SHIFT_004"], data["amount"].map(lambda x: {"amount": float(x), "baseline_rule": "prior_30d_median*10", "window": "30d"}))
 
     data["signal_count"] = data["signal_ids"].map(len)
     data["risk_score"] = data["signal_ids"].map(lambda ids: sum(_score(r) for r in ids))
