@@ -1,7 +1,7 @@
 # Informe ejecutivo — CFGI Enterprise Audit Lab
 
 **Clasificación:** SYNTHETIC / EDUCATIONAL LAB  
-**Fecha de escenario:** 2027-01-31  
+**Fecha del escenario de prueba:** 2027-01-31
 **Semilla reproducible:** 2027
 
 ## Alcance
