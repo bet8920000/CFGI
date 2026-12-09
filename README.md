@@ -65,6 +65,12 @@ flowchart TD
 
 ![Controles PostgreSQL de CFGI](docs/assets/postgresql-controls.png)
 
+### Trabajo empresarial: de cambio a operación
+
+![Modelo operativo empresarial de CFGI](docs/assets/enterprise-operating-model.png)
+
+El detalle de prácticas, estados y responsabilidades está en [`docs/ENTERPRISE_OPERATING_MODEL.md`](docs/ENTERPRISE_OPERATING_MODEL.md).
+
 **CFGI** es un sistema técnico de análisis de indicadores de fraude sobre datos autorizados. Genera señales explicables y casos estructurados para revisión humana; **no determina culpabilidad** ni ejecuta bloqueos automáticos sin supervisión.
 
 

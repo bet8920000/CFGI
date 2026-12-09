@@ -1,0 +1,57 @@
+flowchart LR
+    subgraph GOV[Gobierno y riesgo]
+        G1[Clasificación del dataset<br/>SYNTHETIC / autorizado<br/>IMPLEMENTADO]
+        G2[Propósito, autorización,<br/>retención y checksum<br/>PREPARADO EN SQL]
+        G3[Revisión humana<br/>antes de acciones<br/>IMPLEMENTADO]
+        G4[Revisión legal y privacidad<br/>PENDIENTE POR DESPLIEGUE]
+    end
+
+    subgraph DEV[Entrega controlada]
+        D1[Issue / cambio trazable]
+        D2[Pull request + revisión]
+        D3[pytest + Ruff + Bandit<br/>IMPLEMENTADO]
+        D4[CodeQL + secret scan<br/>IMPLEMENTADO]
+        D5[Dependency review<br/>IMPLEMENTADO]
+        D6[Revisión de migración SQL<br/>IMPLEMENTADO]
+        D7[Promoción por ambientes<br/>PENDIENTE]
+    end
+
+    subgraph DATA[Plataforma de datos]
+        P1[Ingesta y validación]
+        P2[(PostgreSQL)]
+        P3[RLS + FORCE RLS<br/>IMPLEMENTADO EN SQL]
+        P4[Roles separados<br/>app / auditor / migrador]
+        P5[Audit append-only]
+        P6[Tenant isolation real<br/>PENDIENTE]
+    end
+
+    subgraph OPS[Operación y resiliencia]
+        O1[Métricas y logs]
+        O2[Alertas y runbooks<br/>PENDIENTE]
+        O3[Backup cifrado + retención<br/>PENDIENTE DE OPERAR]
+        O4[Prueba de restore<br/>PENDIENTE]
+        O5[Gestión de incidentes<br/>PENDIENTE DE OPERAR]
+        O6[Revisión de accesos<br/>PENDIENTE DE OPERAR]
+    end
+
+    G1 --> G2 --> P1
+    G3 --> P1
+    G4 -.control externo.-> G2
+    D1 --> D2 --> D3 --> D4 --> D5 --> D6 --> D7
+    D6 --> P2
+    P1 --> P2
+    P2 --> P3 --> P4 --> P5
+    P3 -.aislamiento futuro.-> P6
+    P2 --> O1 --> O2 --> O5
+    P2 --> O3 --> O4
+    P4 --> O6
+    O5 --> D1
+
+    classDef implemented fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef prepared fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef pending fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef neutral fill:#eef2ff,stroke:#4f46e5,color:#1e1b4b
+    class G1,G3,D3,D4,D5,D6,P1,P3,P4,P5 implemented
+    class G2,O3,D7 prepared
+    class G4,P6,O2,O4,O5,O6 pending
+    class D1,D2,P2,O1 neutral

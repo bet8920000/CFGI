@@ -42,3 +42,5 @@ La aplicación sigue usando `app.role` para distinguir `ingestion`, `analysis` y
 ![Controles PostgreSQL de CFGI](assets/postgresql-controls.png)
 
 Los diagramas se generan desde [`docs/assets/cfgi-architecture.mmd`](assets/cfgi-architecture.mmd) y [`docs/assets/postgresql-controls.mmd`](assets/postgresql-controls.mmd).
+
+El modelo de trabajo empresarial está en [`docs/ENTERPRISE_OPERATING_MODEL.md`](ENTERPRISE_OPERATING_MODEL.md) y su diagrama fuente en [`docs/assets/enterprise-operating-model.mmd`](assets/enterprise-operating-model.mmd). Distingue controles implementados, controles preparados y capacidades que todavía requieren infraestructura u operación.
