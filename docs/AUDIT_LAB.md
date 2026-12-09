@@ -1,6 +1,6 @@
 # CFGI Enterprise Audit Lab
 
-CFGI incluye un laboratorio empresarial sintético para practicar auditoría de ciberseguridad, fraude, IT Risk y GRC. El escenario representa una multinacional ficticia y usa la semilla `2027` para que el resultado sea reproducible.
+CFGI incluye un laboratorio con datos sintéticos para practicar auditoría de ciberseguridad, fraude, IT Risk y GRC. La empresa y sus hallazgos pertenecen al ejercicio. La semilla `2027` permite repetir los resultados; no corresponde al año de medición ni a una predicción. Las fechas del escenario están fijadas en enero de 2027.
 
 ## Ejecutar el laboratorio
 
