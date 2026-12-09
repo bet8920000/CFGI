@@ -1,0 +1,11 @@
+metric,domain,value,unit,target,type
+MFA coverage,Identity & Access,95.0,%,100.0,KPI
+Privileged access current,Identity & Access,83.3,%,100.0,KRI
+Fraud duplicate candidates,Fraud Investigation,2.0,cases,0.0,KRI
+Critical network assets,Network Security,2.0,assets,0.0,KRI
+Backup freshness <24h,Infrastructure & Systems,26.7,%,95.0,KPI
+Registered AI use cases,AI Governance,57.1,%,100.0,KPI
+Controls passing,IT GRC,25.0,%,90.0,KPI
+Vendors reviewed <365d,Third-Party Risk,92.0,%,95.0,KPI
+High-severity incidents open,Incident Investigation,3.0,events,0.0,KRI
+Open high/critical risks,Enterprise,8.0,risks,0.0,KRI

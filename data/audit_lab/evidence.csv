@@ -1,0 +1,9 @@
+evidence_id,domain,description,artifact,status,method
+EVD-SYN-001,Identity & Access,AD export + MFA status,identity_users.csv,EXECUTED,Python synthetic fixture
+EVD-SYN-002,Fraud Investigation,Duplicate invoice query,fraud_transactions.csv,EXECUTED,SQL/Python reproducible test
+EVD-SYN-003,Network Security,Nmap/Nessus scan summary,network_assets.csv,SIMULATED,No live network scan
+EVD-SYN-004,Infrastructure & Systems,Backup and logging control test,infrastructure_systems.csv,EXECUTED,Synthetic control assertions
+EVD-SYN-005,AI Governance,AI inventory and shadow AI review,ai_use_cases.csv,EXECUTED,Synthetic inventory
+EVD-SYN-006,IT GRC,ISO/NIST/ITGC control matrix,grc_controls.csv,EXECUTED,Static control mapping
+EVD-SYN-007,Third-Party Risk,Vendor access and assurance review,vendors.csv,EXECUTED,Synthetic vendor register
+EVD-SYN-008,Incident Investigation,Correlated SIEM timeline,incidents.csv,SIMULATED,Sentinel/Splunk event fixture

@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "scenario": "Fictional multinational enterprise / educational lab",
+    "seed": 2027,
+    "as_of": "2027-01-31",
+    "data_classification": "SYNTHETIC",
+    "execution_boundary": "No live network, identity provider, SIEM, ERP, VPN or production database was accessed."
+  },
+  "kpis": [
+    {
+      "metric": "MFA coverage",
+      "domain": "Identity & Access",
+      "value": 95.0,
+      "unit": "%",
+      "target": 100.0,
+      "type": "KPI"
+    },
+    {
+      "metric": "Privileged access current",
+      "domain": "Identity & Access",
+      "value": 83.3,
+      "unit": "%",
+      "target": 100.0,
+      "type": "KRI"
+    },
+    {
+      "metric": "Fraud duplicate candidates",
+      "domain": "Fraud Investigation",
+      "value": 2.0,
+      "unit": "cases",
+      "target": 0.0,
+      "type": "KRI"
+    },
+    {
+      "metric": "Critical network assets",
+      "domain": "Network Security",
+      "value": 2.0,
+      "unit": "assets",
+      "target": 0.0,
+      "type": "KRI"
+    },
+    {
+      "metric": "Backup freshness <24h",
+      "domain": "Infrastructure & Systems",
+      "value": 26.7,
+      "unit": "%",
+      "target": 95.0,
+      "type": "KPI"
+    },
+    {
+      "metric": "Registered AI use cases",
+      "domain": "AI Governance",
+      "value": 57.1,
+      "unit": "%",
+      "target": 100.0,
+      "type": "KPI"
+    },
+    {
+      "metric": "Controls passing",
+      "domain": "IT GRC",
+      "value": 25.0,
+      "unit": "%",
+      "target": 90.0,
+      "type": "KPI"
+    },
+    {
+      "metric": "Vendors reviewed <365d",
+      "domain": "Third-Party Risk",
+      "value": 92.0,
+      "unit": "%",
+      "target": 95.0,
+      "type": "KPI"
+    },
+    {
+      "metric": "High-severity incidents open",
+      "domain": "Incident Investigation",
+      "value": 3.0,
+      "unit": "events",
+      "target": 0.0,
+      "type": "KRI"
+    },
+    {
+      "metric": "Open high/critical risks",
+      "domain": "Enterprise",
+      "value": 8.0,
+      "unit": "risks",
+      "target": 0.0,
+      "type": "KRI"
+    }
+  ],
+  "risk_count": 9,
+  "evidence_count": 8
+}

@@ -1,0 +1,8 @@
+use_case_id,name,data_classification,registered,human_oversight,logging_enabled,shadow_ai,autonomy_risk,finding
+AI-SYN-001,Customer support summarization,INTERNAL,True,True,True,False,CONTROLLED,None
+AI-SYN-002,Developer code assistant,CONFIDENTIAL,True,False,True,False,HIGH,No human-in-the-loop
+AI-SYN-003,Finance invoice extraction,CONFIDENTIAL,True,True,True,False,CONTROLLED,None
+AI-SYN-004,Unregistered browser extension,RESTRICTED,False,False,False,True,HIGH,Shadow AI / unregistered
+AI-SYN-005,Autonomous remediation agent,RESTRICTED,False,False,False,True,HIGH,Shadow AI / unregistered
+AI-SYN-006,Fraud analyst copilot,SYNTHETIC,True,True,True,False,CONTROLLED,None
+AI-SYN-007,HR candidate ranking prototype,PERSONAL_DATA,False,True,False,True,CONTROLLED,Shadow AI / unregistered

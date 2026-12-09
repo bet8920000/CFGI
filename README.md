@@ -141,6 +141,21 @@ Para abrir el dashboard:
 streamlit run dashboard/app.py
 ```
 
+Para abrir el laboratorio empresarial interactivo de auditoría técnica:
+
+```bash
+PYTHONPATH=src python scripts/generate_audit_lab.py
+streamlit run dashboard/audit_lab.py
+```
+
+El laboratorio cubre Identity & Access, Fraud Investigation, Network Security, Infrastructure & Systems, AI Governance, IT GRC, Third-Party Risk e Incident Investigation con datos sintéticos, evidencias, matrices de riesgo, KPI/KRI, terminal simulada, reportes e imágenes técnicas. La guía completa está en [`docs/AUDIT_LAB.md`](docs/AUDIT_LAB.md).
+
+![Riesgo sintético por dominio](reports/audit_lab/assets/risk_by_domain.png)
+
+![KPIs sintéticos del laboratorio](reports/audit_lab/assets/kpi_snapshot.png)
+
+![Cronología sintética de incidentes](reports/audit_lab/assets/incident_timeline.png)
+
 Para ejecutar pruebas:
 
 ```bash

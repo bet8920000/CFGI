@@ -1,0 +1,81 @@
+user_id,department,role,privileged,mfa_enabled,vpn_required,active_directory_group,last_login,access_review_status,finding
+usr_syn_0001,Finance,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0002,Treasury,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0003,Engineering,Privileged administrator,True,True,True,Domain Admins,2027-01-29,CURRENT,None
+usr_syn_0004,HR,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0005,Sales,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0006,IT Operations,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0007,Security,Privileged administrator,True,True,True,Domain Admins,2027-01-29,CURRENT,None
+usr_syn_0008,Procurement,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0009,Finance,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0010,Treasury,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0011,Engineering,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0012,HR,Business user,False,False,True,Standard Users,2027-01-29,CURRENT,MFA disabled
+usr_syn_0013,Sales,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0014,IT Operations,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0015,Security,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0016,Procurement,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0017,Finance,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0018,Treasury,Privileged administrator,True,True,True,Domain Admins,2027-01-29,CURRENT,None
+usr_syn_0019,Engineering,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0020,HR,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0021,Sales,Business user,False,True,False,Standard Users,2027-01-29,CURRENT,VPN bypass
+usr_syn_0022,IT Operations,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0023,Security,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0024,Procurement,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0025,Finance,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0026,Treasury,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0027,Engineering,Business user,False,False,True,Standard Users,2027-01-29,CURRENT,MFA disabled
+usr_syn_0028,HR,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0029,Sales,Privileged administrator,True,True,True,Domain Admins,2027-01-29,CURRENT,None
+usr_syn_0030,IT Operations,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0031,Security,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0032,Procurement,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0033,Finance,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0034,Treasury,Business user,False,True,True,Standard Users,2026-12-15,OVERDUE,Dormant account
+usr_syn_0035,Engineering,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0036,HR,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0037,Sales,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0038,IT Operations,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0039,Security,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0040,Procurement,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0041,Finance,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0042,Treasury,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0043,Engineering,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0044,HR,Privileged administrator,True,True,True,Domain Admins,2027-01-29,OVERDUE,None
+usr_syn_0045,Sales,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0046,IT Operations,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0047,Security,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0048,Procurement,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0049,Finance,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0050,Treasury,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0051,Engineering,Business user,False,False,True,Standard Users,2027-01-29,CURRENT,MFA disabled
+usr_syn_0052,HR,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0053,Sales,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0054,IT Operations,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0055,Security,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0056,Procurement,Business user,False,True,True,Standard Users,2026-12-15,OVERDUE,Dormant account
+usr_syn_0057,Finance,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0058,Treasury,Business user,False,True,False,Standard Users,2027-01-29,CURRENT,VPN bypass
+usr_syn_0059,Engineering,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0060,HR,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0061,Sales,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0062,IT Operations,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0063,Security,Privileged administrator,True,True,True,Domain Admins,2027-01-29,CURRENT,None
+usr_syn_0064,Procurement,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0065,Finance,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0066,Treasury,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0067,Engineering,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0068,HR,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0069,Sales,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0070,IT Operations,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0071,Security,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0072,Procurement,Business user,False,False,True,Standard Users,2027-01-29,CURRENT,MFA disabled
+usr_syn_0073,Finance,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0074,Treasury,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0075,Engineering,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0076,HR,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0077,Sales,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0078,IT Operations,Business user,False,True,True,Standard Users,2026-12-15,OVERDUE,Dormant account
+usr_syn_0079,Security,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None
+usr_syn_0080,Procurement,Business user,False,True,True,Standard Users,2027-01-29,CURRENT,None

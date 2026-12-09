@@ -1,0 +1,26 @@
+vendor_id,vendor_name,criticality,external_access,mfa_required,soc2_or_iso_evidence,last_review_days,concentration_risk,finding
+vnd_syn_001,Supplier Synthetic 01,STANDARD,False,True,True,37,LOW,None
+vnd_syn_002,Supplier Synthetic 02,STANDARD,False,True,True,54,LOW,None
+vnd_syn_003,Supplier Synthetic 03,CRITICAL,True,True,True,71,HIGH,None
+vnd_syn_004,Supplier Synthetic 04,STANDARD,False,True,True,88,LOW,None
+vnd_syn_005,Supplier Synthetic 05,STANDARD,False,True,False,105,LOW,Missing assurance evidence
+vnd_syn_006,Supplier Synthetic 06,STANDARD,False,True,True,122,LOW,None
+vnd_syn_007,Supplier Synthetic 07,STANDARD,False,True,True,139,LOW,None
+vnd_syn_008,Supplier Synthetic 08,CRITICAL,True,False,True,156,HIGH,External access without MFA
+vnd_syn_009,Supplier Synthetic 09,STANDARD,False,True,True,173,LOW,None
+vnd_syn_010,Supplier Synthetic 10,STANDARD,False,True,True,190,LOW,None
+vnd_syn_011,Supplier Synthetic 11,STANDARD,False,True,True,207,LOW,None
+vnd_syn_012,Supplier Synthetic 12,STANDARD,True,True,True,224,LOW,None
+vnd_syn_013,Supplier Synthetic 13,STANDARD,False,True,True,241,LOW,None
+vnd_syn_014,Supplier Synthetic 14,STANDARD,False,True,True,258,LOW,None
+vnd_syn_015,Supplier Synthetic 15,STANDARD,False,True,True,275,LOW,None
+vnd_syn_016,Supplier Synthetic 16,STANDARD,False,True,True,292,LOW,None
+vnd_syn_017,Supplier Synthetic 17,CRITICAL,True,False,False,309,LOW,External access without MFA
+vnd_syn_018,Supplier Synthetic 18,STANDARD,False,True,True,326,LOW,None
+vnd_syn_019,Supplier Synthetic 19,STANDARD,False,True,True,343,LOW,None
+vnd_syn_020,Supplier Synthetic 20,STANDARD,False,True,True,360,LOW,None
+vnd_syn_021,Supplier Synthetic 21,CRITICAL,True,True,True,377,LOW,Overdue third-party review
+vnd_syn_022,Supplier Synthetic 22,STANDARD,False,True,True,394,LOW,Overdue third-party review
+vnd_syn_023,Supplier Synthetic 23,STANDARD,False,True,True,21,LOW,None
+vnd_syn_024,Supplier Synthetic 24,STANDARD,False,True,False,38,LOW,Missing assurance evidence
+vnd_syn_025,Supplier Synthetic 25,STANDARD,False,True,True,55,LOW,None
