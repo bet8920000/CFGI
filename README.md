@@ -42,7 +42,7 @@ The design and PostgreSQL controls are explained in [Architecture](docs/ARCHITEC
 
 - A reproducible pipeline with 10,000 synthetic events and deterministic rules.
 - Evidence linked to each signal and results labeled as synthetic.
-- An analysis dashboard and an educational audit lab.
+- An analysis dashboard and an educational audit lab with control testing, access recertification, continuity exercises, and remediation tracking.
 - SQL schemas, role-based access controls, and automated tests.
 
 The lab uses a company and results generated for the exercise; it does not describe incidents at a real company. The `2027` seed reproduces the same results. It does not indicate the measurement year or a prediction. See the [lab guide](docs/AUDIT_LAB.md).
@@ -109,6 +109,7 @@ Use CFGI only with authorized data, and have a person review each signal before 
 - [Technical practices and controls](docs/TECHNICAL_PRACTICES.md)
 - [Data dictionary](docs/DATA_DICTIONARY.md)
 - [Synthetic scenarios](docs/SCENARIOS.md)
+- [GRC gap assessment and operating records](docs/GRC_GAP_ASSESSMENT.md)
 - [Tests](docs/TESTING.md)
 - [Privacy](docs/PRIVACY.md)
 - [Threats and mitigations](docs/THREAT_MODEL.md)

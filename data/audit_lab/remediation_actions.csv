@@ -1,0 +1,10 @@
+action_id,risk_id,domain,action_owner,action_reviewer,action_priority,target_date,action_status,verification_method,last_update,closure_evidence
+ACT-SYN-001,R-001,Identity & Access,IAM,reviewer_gov_risk,P2,2027-02-10,OPEN,MFA coverage export and exception closure,2027-01-31,PENDING-R-001
+ACT-SYN-002,R-002,Identity & Access,IAM,reviewer_gov_risk,P2,2027-02-15,OPEN,Signed privileged access recertification,2027-01-31,PENDING-R-002
+ACT-SYN-003,R-003,Fraud Investigation,Finance,reviewer_gov_risk,P2,2027-02-08,IN_PROGRESS,Payment hold release and 3-way match,2027-01-31,PENDING-R-003
+ACT-SYN-004,R-004,Network Security,Network,reviewer_gov_risk,P1,2027-02-05,OPEN,Segmentation retest and firewall evidence,2027-01-31,PENDING-R-004
+ACT-SYN-005,R-005,Infrastructure & Systems,Infrastructure,reviewer_gov_risk,P2,2027-02-20,OPEN,Observed restore with RTO/RPO results,2027-01-31,PENDING-R-005
+ACT-SYN-006,R-006,AI Governance,Responsible AI,reviewer_gov_risk,P2,2027-02-18,IN_PROGRESS,Registered use case plus DLP evidence,2027-01-31,PENDING-R-006
+ACT-SYN-007,R-007,IT GRC,Procurement,reviewer_gov_risk,P2,2027-02-25,OPEN,Assurance report and owner acceptance,2027-01-31,PENDING-R-007
+ACT-SYN-008,R-008,Third-Party Risk,Vendor Risk,reviewer_gov_risk,P1,2027-02-05,OPEN,Vendor MFA screenshot and access test,2027-01-31,PENDING-R-008
+ACT-SYN-009,R-009,Incident Investigation,SOC,reviewer_gov_risk,P3,2027-02-12,OPEN,Telemetry coverage query and alert test,2027-01-31,PENDING-R-009

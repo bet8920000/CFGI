@@ -3,6 +3,7 @@ from pathlib import Path
 SQL = (Path(__file__).parents[1] / "sql" / "001_security_baseline.sql").read_text()
 DETECTION_SQL = (Path(__file__).parents[1] / "sql" / "002_detection_schema.sql").read_text()
 HARDENING_SQL = (Path(__file__).parents[1] / "sql" / "003_postgresql_hardening.sql").read_text()
+GOVERNANCE_SQL = (Path(__file__).parents[1] / "sql" / "004_governance_risk_controls.sql").read_text()
 
 
 def test_dataset_gate_has_classification_and_status_constraints():
@@ -71,3 +72,20 @@ def test_postgresql_hardening_defines_business_roles_and_rls_boundaries():
         assert policy in HARDENING_SQL
     assert "WITH CHECK (is_simulated = true)" in HARDENING_SQL
     assert "WITH CHECK (status = 'PENDING_REVIEW')" in HARDENING_SQL
+
+
+def test_governance_schema_tracks_control_access_continuity_and_actions():
+    for table in ("control_assessments", "access_reviews", "continuity_tests", "remediation_actions"):
+        assert f"CREATE TABLE IF NOT EXISTS {table}" in GOVERNANCE_SQL
+    for field in ("design_adequacy", "operating_effectiveness", "next_review_due", "rto_target_minutes", "verification_method"):
+        assert field in GOVERNANCE_SQL
+    assert "CHECK (review_status <> 'COMPLETED' OR reviewed_at IS NOT NULL)" in GOVERNANCE_SQL
+    assert "REVOKE ALL ON control_assessments, access_reviews, continuity_tests, remediation_actions FROM PUBLIC" in GOVERNANCE_SQL
+    assert "ENABLE ROW LEVEL SECURITY" in GOVERNANCE_SQL
+    for policy in (
+        "control_assessments_app_policy",
+        "access_reviews_app_policy",
+        "continuity_tests_app_policy",
+        "remediation_actions_app_policy",
+    ):
+        assert f"DROP POLICY IF EXISTS {policy}" in GOVERNANCE_SQL

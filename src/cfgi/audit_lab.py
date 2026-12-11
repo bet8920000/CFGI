@@ -16,6 +16,13 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from cfgi.grc_lab import (
+    build_access_reviews,
+    build_continuity_tests,
+    build_control_assessments,
+    build_remediation_actions,
+)
+
 DOMAINS = [
     "Identity & Access",
     "Fraud Investigation",
@@ -55,7 +62,11 @@ def build_lab(seed: int = 2027) -> dict[str, Any]:
     vendors = _vendors(rng)
     incidents = _incidents()
     risks = _risks()
-    kpis = _kpis(identity, fraud, network, infrastructure, ai, grc, vendors, incidents, risks)
+    control_assessments = build_control_assessments(grc)
+    access_reviews = build_access_reviews(identity)
+    continuity_tests = build_continuity_tests(infrastructure)
+    remediation_actions = build_remediation_actions(risks)
+    kpis = _kpis(identity, fraud, network, infrastructure, ai, grc, vendors, incidents, risks, control_assessments, access_reviews, continuity_tests, remediation_actions)
     evidence = _evidence(identity, fraud, network, infrastructure, ai, grc, vendors, incidents)
     return {
         "identity": identity,
@@ -67,6 +78,10 @@ def build_lab(seed: int = 2027) -> dict[str, Any]:
         "vendors": vendors,
         "incidents": incidents,
         "risks": risks,
+        "control_assessments": control_assessments,
+        "access_reviews": access_reviews,
+        "continuity_tests": continuity_tests,
+        "remediation_actions": remediation_actions,
         "kpis": kpis,
         "evidence": evidence,
         "tools": TOOL_CATALOG.copy(),
@@ -276,7 +291,7 @@ def _risks() -> pd.DataFrame:
     return result
 
 
-def _kpis(identity, fraud, network, infrastructure, ai, grc, vendors, incidents, risks) -> pd.DataFrame:
+def _kpis(identity, fraud, network, infrastructure, ai, grc, vendors, incidents, risks, control_assessments, access_reviews, continuity_tests, remediation_actions) -> pd.DataFrame:
     values = [
         ("MFA coverage", "Identity & Access", round(identity["mfa_enabled"].mean() * 100, 1), "%", 100.0, "KPI"),
         ("Privileged access current", "Identity & Access", round(identity.loc[identity["privileged"], "access_review_status"].eq("CURRENT").mean() * 100, 1), "%", 100.0, "KRI"),
@@ -288,6 +303,11 @@ def _kpis(identity, fraud, network, infrastructure, ai, grc, vendors, incidents,
         ("Vendors reviewed <365d", "Third-Party Risk", round((vendors["last_review_days"] <= 365).mean() * 100, 1), "%", 95.0, "KPI"),
         ("High-severity incidents open", "Incident Investigation", int(((incidents["severity"] == "HIGH") & (incidents["status"] == "OPEN")).sum()), "events", 0.0, "KRI"),
         ("Open high/critical risks", "Enterprise", int(risks["risk_rating"].isin(["HIGH", "CRITICAL"]).sum()), "risks", 0.0, "KRI"),
+        ("Control design adequate", "IT GRC", round((control_assessments["design_adequacy"] == "ADEQUATE").mean() * 100, 1), "%", 90.0, "KPI"),
+        ("Controls operating effectively", "IT GRC", round((control_assessments["operating_effectiveness"] == "EFFECTIVE").mean() * 100, 1), "%", 90.0, "KPI"),
+        ("Privileged reviews completed", "Identity & Access", round((access_reviews["review_status"] == "COMPLETED").mean() * 100, 1), "%", 100.0, "KPI"),
+        ("Continuity tests passing", "Infrastructure & Systems", round((continuity_tests["restore_test_status"] == "PASS").mean() * 100, 1), "%", 100.0, "KPI"),
+        ("Actions in active treatment", "Enterprise", int((remediation_actions["action_status"] == "IN_PROGRESS").sum()), "actions", 0.0, "KRI"),
     ]
     return pd.DataFrame(values, columns=["metric", "domain", "value", "unit", "target", "type"])
 
@@ -317,11 +337,11 @@ def write_artifacts(root: str | Path, seed: int = 2027) -> dict[str, Path]:
     report_dir.mkdir(parents=True, exist_ok=True)
     asset_dir.mkdir(parents=True, exist_ok=True)
     paths: dict[str, Path] = {}
-    for name in ("identity", "fraud", "network", "infrastructure", "ai_governance", "grc", "vendors", "incidents", "risks", "kpis", "evidence", "tools"):
+    for name in ("identity", "fraud", "network", "infrastructure", "ai_governance", "grc", "control_assessments", "access_reviews", "continuity_tests", "vendors", "incidents", "risks", "remediation_actions", "kpis", "evidence", "tools"):
         path = data_dir / f"{name}.csv"
         lab[name].to_csv(path, index=False)
         paths[name] = path
-    summary = {"metadata": lab["metadata"], "kpis": lab["kpis"].to_dict(orient="records"), "risk_count": len(lab["risks"]), "evidence_count": len(lab["evidence"])}
+    summary = {"metadata": lab["metadata"], "kpis": lab["kpis"].to_dict(orient="records"), "risk_count": len(lab["risks"]), "evidence_count": len(lab["evidence"]), "control_assessment_count": len(lab["control_assessments"]), "remediation_action_count": len(lab["remediation_actions"])}
     summary_path = root / "reports" / "audit_lab_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     paths["summary"] = summary_path
@@ -336,11 +356,15 @@ def write_artifacts(root: str | Path, seed: int = 2027) -> dict[str, Path]:
 
 def _executive_report(lab: dict[str, Any]) -> str:
     risks = lab["risks"]
-    return f"""# Executive report — CFGI Enterprise Audit Lab\n\n**Classification:** SYNTHETIC / EDUCATIONAL LAB  \n**Scenario date:** {lab['metadata']['as_of']}  \n**Reproducible seed:** {lab['metadata']['seed']}\n\n## Scope\n\nThe lab covers eight domains: Identity & Access, Fraud Investigation, Network Security, Infrastructure & Systems, AI Governance, IT GRC, Third-Party Risk, and Incident Investigation. No live systems were accessed.\n\n## Results\n\n- Open or in-remediation risks: **{len(risks)}**.\n- HIGH/CRITICAL risks: **{int(risks['risk_rating'].isin(['HIGH', 'CRITICAL']).sum())}**.\n- GRC controls marked PASS: **{int((lab['grc']['status'] == 'PASS').sum())} de {len(lab['grc'])}**.\n- Duplicate invoice candidates: **{int(lab['fraud']['duplicate_invoice'].sum())}**.\n- Open HIGH incidents in the incident timeline: **{int(((lab['incidents']['severity'] == 'HIGH') & (lab['incidents']['status'] == 'OPEN')).sum())}**.\n\n## Recommended actions\n\n1. Segment critical assets and remove external access without MFA.\n2. Complete MFA and recertify privileged access.\n3. Test a restore in an isolated environment.\n4. Register AI use cases and apply human oversight, logging, and DLP.\n5. Convert synthetic evidence into controlled tickets in an authorized environment.\n\nAll figures above come from data generated by this lab.\n"""
+    return f"""# Executive report — CFGI Enterprise Audit Lab\n\n**Classification:** SYNTHETIC / EDUCATIONAL LAB\n**Scenario date:** {lab['metadata']['as_of']}\n**Reproducible seed:** {lab['metadata']['seed']}\n\n## Scope\n\nThe lab covers eight domains: Identity & Access, Fraud Investigation, Network Security, Infrastructure & Systems, AI Governance, IT GRC, Third-Party Risk, and Incident Investigation. No live systems were accessed.\n\n## Results\n\n- Open or in-remediation risks: **{len(risks)}**.\n- HIGH/CRITICAL risks: **{int(risks['risk_rating'].isin(['HIGH', 'CRITICAL']).sum())}**.\n- GRC controls marked PASS: **{int((lab['grc']['status'] == 'PASS').sum())} de {len(lab['grc'])}**.\n- Control designs marked adequate: **{int((lab['control_assessments']['design_adequacy'] == 'ADEQUATE').sum())} de {len(lab['control_assessments'])}**.\n- Continuity exercises passing: **{int((lab['continuity_tests']['restore_test_status'] == 'PASS').sum())} de {len(lab['continuity_tests'])}**.\n- Duplicate invoice candidates: **{int(lab['fraud']['duplicate_invoice'].sum())}**.\n- Open HIGH incidents in the incident timeline: **{int(((lab['incidents']['severity'] == 'HIGH') & (lab['incidents']['status'] == 'OPEN')).sum())}**.\n\n## Recommended actions\n\n1. Segment critical assets and remove external access without MFA.\n2. Complete MFA and recertify privileged access.\n3. Test a restore in an isolated environment.\n4. Register AI use cases and apply human oversight, logging, and DLP.\n5. Convert synthetic evidence into controlled tickets in an authorized environment.\n\nAll figures above come from data generated by this lab.\n"""
 
 
 def _technical_report(lab: dict[str, Any]) -> str:
-    return f"""# Technical report — CFGI Enterprise Audit Lab\n\n## Evidence and execution\n\nThe test scenario uses dates from January 2027 and can be reproduced with `seed={lab['metadata']['seed']}`. The seed is not a measurement year or a forecast. Python generated the fixtures and calculated the indicators. SQL represents the repository’s PostgreSQL controls. Nmap, Nessus, Wireshark, Sentinel, Splunk, Power BI, and ServiceNow GRC are shown as simulated integrations, not tools run against live infrastructure.\n\n## Findings by domain\n\n""" + "\n".join(f"- **{row.domain}:** {row.finding} ({row.risk_rating}, score {row.inherent_score}). Remediation: {row.remediation}. Evidence: {row.evidence_status}." for row in lab["risks"].itertuples()) + "\n\n## Evidence handling\n\nEach artifact is labeled `EXECUTED` or `SIMULATED`. No row is presented as evidence from a real network, identity provider, ERP, SIEM, or database.\n"
+    governance = "\n".join(
+        f"- **{row.control_id}:** design={row.design_adequacy}; operation={row.operating_effectiveness}; reviewer={row.independent_reviewer}; evidence={row.evidence_quality}."
+        for row in lab["control_assessments"].itertuples()
+    )
+    return f"""# Technical report — CFGI Enterprise Audit Lab\n\n## Evidence and execution\n\nThe test scenario uses dates from January 2027 and can be reproduced with `seed={lab['metadata']['seed']}`. The seed is not a measurement year or a forecast. Python generated the fixtures and calculated the indicators. SQL represents the repository’s PostgreSQL controls. Nmap, Nessus, Wireshark, Sentinel, Splunk, Power BI, and ServiceNow GRC are shown as simulated integrations, not tools run against live infrastructure.\n\n## Findings by domain\n\n""" + "\n".join(f"- **{row.domain}:** {row.finding} ({row.risk_rating}, score {row.inherent_score}). Remediation: {row.remediation}. Evidence: {row.evidence_status}." for row in lab["risks"].itertuples()) + f"\n\n## Control assessment trace\n\n{governance}\n\n## Evidence handling\n\nEach artifact is labeled `EXECUTED` or `SIMULATED`. No row is presented as evidence from a real network, identity provider, ERP, SIEM, or database.\n"
 
 
 def _write_charts(lab: dict[str, Any], directory: Path) -> None:
