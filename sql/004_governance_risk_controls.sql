@@ -90,4 +90,13 @@ DROP POLICY IF EXISTS remediation_actions_app_policy ON remediation_actions;
 CREATE POLICY remediation_actions_app_policy ON remediation_actions FOR ALL TO cfgi_app
     USING (current_setting('app.role', true) IN ('analysis', 'service'));
 
+DROP POLICY IF EXISTS control_assessments_auditor_policy ON control_assessments;
+CREATE POLICY control_assessments_auditor_policy ON control_assessments FOR SELECT TO cfgi_auditor USING (true);
+DROP POLICY IF EXISTS access_reviews_auditor_policy ON access_reviews;
+CREATE POLICY access_reviews_auditor_policy ON access_reviews FOR SELECT TO cfgi_auditor USING (true);
+DROP POLICY IF EXISTS continuity_tests_auditor_policy ON continuity_tests;
+CREATE POLICY continuity_tests_auditor_policy ON continuity_tests FOR SELECT TO cfgi_auditor USING (true);
+DROP POLICY IF EXISTS remediation_actions_auditor_policy ON remediation_actions;
+CREATE POLICY remediation_actions_auditor_policy ON remediation_actions FOR SELECT TO cfgi_auditor USING (true);
+
 COMMIT;
