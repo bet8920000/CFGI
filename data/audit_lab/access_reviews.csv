@@ -1,0 +1,10 @@
+review_id,user_id,department,role,access_scope,reviewer,decision,reviewed_at,next_review_due,evidence_ref,exception_reason,review_status
+AR-SYN-001,usr_syn_0003,Engineering,Privileged administrator,PRIVILEGED,manager_engineering,RETAIN,2027-01-24,2027-04-24,EVD-ACCESS-0003,None,COMPLETED
+AR-SYN-002,usr_syn_0007,Security,Privileged administrator,PRIVILEGED,manager_security,RETAIN,2027-01-24,2027-04-24,EVD-ACCESS-0007,None,COMPLETED
+AR-SYN-003,usr_syn_0018,Treasury,Privileged administrator,PRIVILEGED,manager_treasury,RETAIN,2027-01-24,2027-04-24,EVD-ACCESS-0018,None,COMPLETED
+AR-SYN-004,usr_syn_0029,Sales,Privileged administrator,PRIVILEGED,manager_sales,RETAIN,2027-01-24,2027-04-24,EVD-ACCESS-0029,None,COMPLETED
+AR-SYN-005,usr_syn_0034,Treasury,Business user,STANDARD_EXCEPTION,manager_treasury,HOLD_PENDING_REVIEW,NOT_COMPLETED,2027-04-24,EVD-ACCESS-0034,Recertification overdue,ESCALATED
+AR-SYN-006,usr_syn_0044,HR,Privileged administrator,PRIVILEGED,manager_hr,HOLD_PENDING_REVIEW,NOT_COMPLETED,2027-04-24,EVD-ACCESS-0044,Recertification overdue,ESCALATED
+AR-SYN-007,usr_syn_0056,Procurement,Business user,STANDARD_EXCEPTION,manager_procurement,HOLD_PENDING_REVIEW,NOT_COMPLETED,2027-04-24,EVD-ACCESS-0056,Recertification overdue,ESCALATED
+AR-SYN-008,usr_syn_0063,Security,Privileged administrator,PRIVILEGED,manager_security,RETAIN,2027-01-24,2027-04-24,EVD-ACCESS-0063,None,COMPLETED
+AR-SYN-009,usr_syn_0078,IT Operations,Business user,STANDARD_EXCEPTION,manager_it_operations,HOLD_PENDING_REVIEW,NOT_COMPLETED,2027-04-24,EVD-ACCESS-0078,Recertification overdue,ESCALATED

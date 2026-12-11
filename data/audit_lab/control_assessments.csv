@@ -1,0 +1,9 @@
+control_id,control_reference,control_name,framework,status,evidence,owner,design_adequacy,operating_effectiveness,test_method,control_owner,independent_reviewer,tested_at,next_test_due,evidence_quality,exception_required,assessment_status
+GRC-001,A.5.15,Access control,ISO 27001,PASS,IAM export + RLS SQL,Security,ADEQUATE,EFFECTIVE,Configuration and access sample,Security,reviewer_security,2027-01-26,2027-07-26,SUFFICIENT,False,CLOSED
+GRC-002,PR.AA,Identity management,NIST CSF 2.0,PARTIAL,MFA coverage report,IAM,PARTIAL,PARTIALLY_EFFECTIVE,Coverage reconciliation,IAM,reviewer_identity,2027-01-26,2027-07-26,LIMITED,True,FOLLOW_UP
+GRC-003,ITGC-01,Change management,ITGC,PASS,PR template + CI run,Engineering,ADEQUATE,EFFECTIVE,Change sample and CI trace,Engineering,reviewer_change,2027-01-26,2027-07-26,SUFFICIENT,False,CLOSED
+GRC-004,A.8.14,Backup and recovery,ISO 27001,FAIL,No restore evidence,Infrastructure,PARTIAL,INEFFECTIVE,Restore observation,Infrastructure,reviewer_resilience,2027-01-26,2027-07-26,MISSING,True,REMEDIATION_REQUIRED
+GRC-005,DE.CM,Continuous monitoring,NIST CSF 2.0,PARTIAL,Synthetic SIEM events,SOC,ADEQUATE,PARTIALLY_EFFECTIVE,Alert and log-source walkthrough,SOC,reviewer_monitoring,2027-01-26,2027-07-26,LIMITED,True,FOLLOW_UP
+GRC-006,ITGC-04,Segregation of duties,ITGC,PARTIAL,Role matrix,GRC,PARTIAL,PARTIALLY_EFFECTIVE,Role conflict inspection,GRC,reviewer_governance,2027-01-26,2027-07-26,LIMITED,True,FOLLOW_UP
+GRC-007,A.5.19,Supplier security,ISO 27001,FAIL,Vendor access review,Procurement,PARTIAL,INEFFECTIVE,Supplier evidence inspection,Procurement,reviewer_third_party,2027-01-26,2027-07-26,MISSING,True,REMEDIATION_REQUIRED
+GRC-008,GV.AI,AI governance,NIST AI RMF,PARTIAL,AI inventory fixture,Responsible AI,PARTIAL,PARTIALLY_EFFECTIVE,Use-case inventory review,Responsible AI,reviewer_ai,2027-01-26,2027-07-26,LIMITED,True,FOLLOW_UP

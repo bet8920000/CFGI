@@ -77,6 +77,8 @@ with tabs[0]:
         st.dataframe(kpis, hide_index=True, use_container_width=True)
     st.subheader("Prioritized remediation register")
     st.dataframe(risks.sort_values(["inherent_score", "risk_rating"], ascending=False), hide_index=True, use_container_width=True)
+    st.subheader("Accountable remediation actions")
+    st.dataframe(lab["remediation_actions"].sort_values(["action_priority", "target_date"]), hide_index=True, use_container_width=True)
     st.info("ServiceNow GRC is represented by synthetic ticket IDs in the remediation register. No external ticket was created.")
 
 with tabs[1]:
@@ -88,6 +90,8 @@ with tabs[1]:
     d.metric("Overdue reviews", int((frame.access_review_status == "OVERDUE").sum()))
     st.plotly_chart(px.histogram(frame, x="department", color="finding", title="Identity findings by department"), use_container_width=True)
     st.dataframe(frame[frame.finding != "None"], hide_index=True, use_container_width=True)
+    st.subheader("Access recertification register")
+    st.dataframe(lab["access_reviews"], hide_index=True, use_container_width=True)
     st.caption("Simulated export of Active Directory, MFA, VPN, and privileged access reviews. Does not represent a real tenant.")
 
 with tabs[2]:
@@ -120,6 +124,8 @@ with tabs[4]:
     d.metric("Logging gaps", int((~frame.central_logging).sum()))
     st.plotly_chart(px.scatter(frame, x="patch_age_days", y="backup_age_hours", color="environment", symbol="system_type", hover_name="system_id", title="Patch and backup posture"), use_container_width=True)
     st.dataframe(frame[(frame.patch_age_days > 30) | (frame.backup_age_hours > 24) | (~frame.central_logging) | (~frame.api_authentication)], hide_index=True, use_container_width=True)
+    st.subheader("Continuity and recovery exercises")
+    st.dataframe(lab["continuity_tests"], hide_index=True, use_container_width=True)
 
 with tabs[5]:
     left, right = st.columns(2)
@@ -129,6 +135,8 @@ with tabs[5]:
     with right:
         st.subheader("Control matrix")
         st.dataframe(lab["grc"], hide_index=True, use_container_width=True)
+    st.subheader("Design and operating-effectiveness tests")
+    st.dataframe(lab["control_assessments"], hide_index=True, use_container_width=True)
     st.metric("Shadow AI cases", int(lab["ai_governance"].shadow_ai.sum()))
     st.info("The review covers Shadow AI, autonomous agents, data classification, human oversight, and logging. Use cases are generated for the exercise.")
 

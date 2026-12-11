@@ -1,0 +1,6 @@
+continuity_test_id,system_id,system_type,environment,scenario,rto_target_minutes,observed_rto_minutes,rpo_target_minutes,observed_rpo_minutes,restore_test_status,test_owner,witness,tested_at,evidence_ref,follow_up
+BCP-DR-SYN-001,sys_syn_006,Windows,DR,Database corruption,60,95,15,20,FAIL,team_syn_07,reviewer_resilience,2027-01-18,EVD-BCP-DR-SYN-001,Re-test after recovery procedure update
+BCP-DR-SYN-002,sys_syn_009,Kubernetes,DR,Central logging outage,120,80,30,20,PASS,team_syn_03,reviewer_resilience,2027-01-18,EVD-BCP-DR-SYN-002,None
+BCP-DR-SYN-003,sys_syn_017,PostgreSQL,PRODUCTION,Ransomware isolation,90,75,15,10,PASS,team_syn_04,reviewer_resilience,2027-01-18,EVD-BCP-DR-SYN-003,None
+BCP-DR-SYN-004,sys_syn_022,PostgreSQL,PRODUCTION,Key loss,60,140,15,35,FAIL,team_syn_02,reviewer_resilience,2027-01-18,EVD-BCP-DR-SYN-004,Re-test after recovery procedure update
+BCP-DR-SYN-005,sys_syn_026,Windows,PRODUCTION,Regional service disruption,240,210,60,45,PASS,team_syn_06,reviewer_resilience,2027-01-18,EVD-BCP-DR-SYN-005,None

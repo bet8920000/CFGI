@@ -26,7 +26,9 @@ PYTHONPATH=src python -m pytest -W error
 
 The dashboard includes Identity & Access, Fraud Investigation, Network Security, Infrastructure & Systems, AI Governance, IT GRC, Third-Party Risk, and Incident Investigation.
 
-Each domain has a CSV dataset, controls or analytical rules, findings, risks, evidence, and a proposed remediation. Results are written to `data/audit_lab/`, `reports/audit_lab_summary.json`, `reports/audit_lab_executive.md`, `reports/audit_lab_technical.md`, and `reports/audit_lab/assets/`.
+Each domain has a CSV dataset, controls or analytical rules, findings, risks, evidence, and a proposed remediation. The lab also generates control assessments, access recertification records, continuity exercises with RTO/RPO observations, and dated remediation actions. Results are written to `data/audit_lab/`, `reports/audit_lab_summary.json`, `reports/audit_lab_executive.md`, `reports/audit_lab_technical.md`, and `reports/audit_lab/assets/`.
+
+The governance records separate **design adequacy** from **operating effectiveness**. They include an owner, an independent reviewer, a test method, a stable evidence reference, review dates, and a follow-up state. Overdue access is held for human review in the fixture; no access is revoked automatically.
 
 ## Generated technical images
 

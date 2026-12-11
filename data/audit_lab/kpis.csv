@@ -9,3 +9,8 @@ Controls passing,IT GRC,25.0,%,90.0,KPI
 Vendors reviewed <365d,Third-Party Risk,92.0,%,95.0,KPI
 High-severity incidents open,Incident Investigation,3.0,events,0.0,KRI
 Open high/critical risks,Enterprise,8.0,risks,0.0,KRI
+Control design adequate,IT GRC,37.5,%,90.0,KPI
+Controls operating effectively,IT GRC,25.0,%,90.0,KPI
+Privileged reviews completed,Identity & Access,55.6,%,100.0,KPI
+Continuity tests passing,Infrastructure & Systems,60.0,%,100.0,KPI
+Actions in active treatment,Enterprise,2.0,actions,0.0,KRI
