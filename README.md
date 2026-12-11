@@ -105,7 +105,6 @@ Use CFGI only with authorized data, and have a person review each signal, contro
 - [Privacy](docs/PRIVACY.md)
 - [Threats and mitigations](docs/THREAT_MODEL.md)
 - [Repository audit report](docs/CFGI_AUDIT_REPORT.md)
-- [Portfolio readiness review](docs/PORTFOLIO_EVALUATION.md)
 - [Change history](CHANGELOG.md)
 
 ## License

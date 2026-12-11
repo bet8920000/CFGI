@@ -5,7 +5,7 @@
 **Review date:** 2026-12-06
 **Scope:** inspection of the complete version-controlled tree, code and documentation review, static review of SQL and GitHub Actions, dependency checks, execution of Python tests, and targeted probes. No version-controlled repository files were intentionally modified.
 
-> This is a point-in-time audit of the commit listed above. It predates subsequent repository changes; findings and test counts below are historical and should not be read as a current rating or current verification status. See the current [portfolio readiness review](PORTFOLIO_EVALUATION.md), [testing guide](TESTING.md), and [changelog](../CHANGELOG.md) for updated project information.
+> This is a point-in-time audit of the commit listed above. It predates subsequent repository changes; findings and test counts below are historical and should not be read as a current rating or current verification status. See the current [testing guide](TESTING.md) and [changelog](../CHANGELOG.md) for updated project information.
 
 ## Technical conclusion
 
@@ -247,5 +247,5 @@ These phases describe work identified at the audited commit. Their completion mu
 - `sql/001_security_baseline.sql`, `sql/002_detection_schema.sql`, `sql/rollback_*.sql`, `sql/verify_security_baseline.sql`
 - `tests/test_detection.py`, `tests/test_pipeline.py`, `tests/test_sql_security.py`
 - `dashboard/app.py`
-- `docs/ARCHITECTURE.md`, `docs/DATA_DICTIONARY.md`, `docs/PRIVACY.md`, `docs/RESPONSIBLE_USE.md`, `docs/SCENARIOS.md`, `docs/TESTING.md`, `docs/THREAT_MODEL.md`, `docs/VERIFICATION.md`, `docs/REPOSITORY_AUDIT.md`, `docs/PORTFOLIO_EVALUATION.md`
+- `docs/ARCHITECTURE.md`, `docs/DATA_DICTIONARY.md`, `docs/PRIVACY.md`, `docs/RESPONSIBLE_USE.md`, `docs/SCENARIOS.md`, `docs/TESTING.md`, `docs/THREAT_MODEL.md`, `docs/VERIFICATION.md`, `docs/REPOSITORY_AUDIT.md`
 - `data/synthetic/cfgi_events.csv`, `reports/metrics.json`

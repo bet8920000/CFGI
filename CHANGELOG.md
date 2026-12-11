@@ -2,7 +2,7 @@
 
 ## 0.2.1 — 2026-12-11
 
-Excluded declined transactions from temporal detection context and added regression coverage for approved-event velocity windows. Added explicit auditor SELECT policies for GRC registers, replaced numeric project ratings with a qualitative readiness review, marked the earlier audit as a historical snapshot, and documented a synthetic risk, controls, SOX, PCI DSS, FFIEC, RSA Archer-style, and ERM practice on the project README and technical guide.
+Excluded declined transactions from temporal detection context and added regression coverage for approved-event velocity windows. Added explicit auditor SELECT policies for GRC registers, removed the project-rating section and its numeric rating, marked the earlier audit as a historical snapshot, and documented a synthetic risk, controls, SOX, PCI DSS, FFIEC, RSA Archer-style, and ERM practice on the project README and technical guide.
 
 ## 0.2.0 — 2026-12-06
 
