@@ -20,22 +20,13 @@ CFGI is an IT GRC laboratory for reviewing how controls are designed, how they o
 
 All sample records are synthetic. CFGI does not connect to banks, public agencies, or production systems. A live deployment requires authorization and independent security, privacy, and compliance reviews.
 
-## How it works
+## IT GRC workflow
 
-```mermaid
-flowchart TD
-    A[Authorized data and control records] --> B{Validation and classification}
-    B -->|Does not meet criteria| C[Rejection recorded]
-    B -->|Meets criteria| D[Rules and indicators]
-    D --> E[(PostgreSQL and audit log)]
-    D --> F[Control and risk evidence]
-    F --> G[Human review]
-    G --> H[Access, continuity, and remediation follow-up]
-```
+![IT GRC control lifecycle](docs/assets/it-grc-control-lifecycle.png)
 
-![CFGI architecture](docs/assets/cfgi-architecture.png)
+![IT GRC risk and access governance](docs/assets/it-grc-risk-access.png)
 
-![Technical practices and controls](docs/assets/technical-practices-solutions.png)
+![IT GRC resilience and remediation](docs/assets/it-grc-resilience.png)
 
 The design and PostgreSQL controls are explained in [Architecture](docs/ARCHITECTURE.md) and [PostgreSQL Practices](docs/POSTGRESQL_PRACTICES.md). The [operating model](docs/ENTERPRISE_OPERATING_MODEL.md) separates what the repository already implements from what requires external infrastructure or operations.
 
