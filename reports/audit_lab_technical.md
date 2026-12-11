@@ -1,10 +1,10 @@
-# Technical Report — CFGI Enterprise Audit Lab
+# Technical report — CFGI Enterprise Audit Lab
 
-## Evidence and Execution
+## Evidence and execution
 
-The test scenario uses dates in January 2027 and is reproducible with `seed=2027`. The seed does not indicate the measurement year or a forecast. Python generated the fixtures and calculated the indicators. SQL represents the PostgreSQL controls in the repository. Nmap, Nessus, Wireshark, Sentinel, Splunk, Power BI, and ServiceNow GRC are shown as simulated integrations, not as commands executed against real infrastructure.
+The test scenario uses dates from January 2027 and can be reproduced with `seed=2027`. The seed is not a measurement year or a forecast. Python generated the fixtures and calculated the indicators. SQL represents the repository’s PostgreSQL controls. Nmap, Nessus, Wireshark, Sentinel, Splunk, Power BI, and ServiceNow GRC are shown as simulated integrations, not tools run against live infrastructure.
 
-## Findings by Domain
+## Findings by domain
 
 - **Identity & Access:** MFA disabled for active users (HIGH, score 20). Remediation: Enable MFA and block legacy authentication. Evidence: SYNTHETIC_EVIDENCE.
 - **Identity & Access:** Privileged access review overdue (HIGH, score 15). Remediation: Perform quarterly privileged access recertification. Evidence: SYNTHETIC_EVIDENCE.
@@ -16,6 +16,17 @@ The test scenario uses dates in January 2027 and is reproducible with `seed=2027
 - **Third-Party Risk:** External vendor access without MFA (CRITICAL, score 20). Remediation: Disable access until MFA is verified. Evidence: SYNTHETIC_EVIDENCE.
 - **Incident Investigation:** EDR telemetry gap during incident (MEDIUM, score 12). Remediation: Create monitoring alert and coverage SLO. Evidence: SYNTHETIC_EVIDENCE.
 
-## Evidence Rules
+## Control assessment trace
 
-Each artifact is stored with the status `EXECUTED` or `SIMULATED`. No row is presented as evidence from a real network, identity, ERP, SIEM, or database.
+- **GRC-001:** design=ADEQUATE; operation=EFFECTIVE; reviewer=reviewer_security; evidence=SUFFICIENT.
+- **GRC-002:** design=PARTIAL; operation=PARTIALLY_EFFECTIVE; reviewer=reviewer_identity; evidence=LIMITED.
+- **GRC-003:** design=ADEQUATE; operation=EFFECTIVE; reviewer=reviewer_change; evidence=SUFFICIENT.
+- **GRC-004:** design=PARTIAL; operation=INEFFECTIVE; reviewer=reviewer_resilience; evidence=MISSING.
+- **GRC-005:** design=ADEQUATE; operation=PARTIALLY_EFFECTIVE; reviewer=reviewer_monitoring; evidence=LIMITED.
+- **GRC-006:** design=PARTIAL; operation=PARTIALLY_EFFECTIVE; reviewer=reviewer_governance; evidence=LIMITED.
+- **GRC-007:** design=PARTIAL; operation=INEFFECTIVE; reviewer=reviewer_third_party; evidence=MISSING.
+- **GRC-008:** design=PARTIAL; operation=PARTIALLY_EFFECTIVE; reviewer=reviewer_ai; evidence=LIMITED.
+
+## Evidence handling
+
+Each artifact is labeled `EXECUTED` or `SIMULATED`. No row is presented as evidence from a real network, identity provider, ERP, SIEM, or database.
