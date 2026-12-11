@@ -1,9 +1,9 @@
 <div align="center">
 
 # CFGI
-### Explainable analysis of fraud and audit indicators
+### IT GRC audit laboratory with explainable risk review
 
-Explainable signals from authorized data, with traceability and human review.
+Control assessments, risk treatment, access recertification, continuity testing, and explainable signals from authorized data.
 
 ![License](https://img.shields.io/github/license/bet8920000/CFGI)
 ![Pull Requests](https://img.shields.io/github/issues-pr/bet8920000/CFGI)
@@ -16,7 +16,7 @@ Explainable signals from authorized data, with traceability and human review.
 
 ---
 
-CFGI is an experimental project for finding patterns in authorized data that deserve a closer look. It creates explainable signals and evidence-backed cases for human review. It does not determine guilt or block transactions.
+CFGI is an IT GRC laboratory for reviewing how controls are designed, how they operate, and how findings move into accountable remediation. It combines synthetic audit records with explainable signals and evidence for human review. It does not certify compliance, determine guilt, or block transactions.
 
 All sample records are synthetic. CFGI does not connect to banks, public agencies, or production systems. A live deployment requires authorization and independent security, privacy, and compliance reviews.
 
@@ -24,12 +24,13 @@ All sample records are synthetic. CFGI does not connect to banks, public agencie
 
 ```mermaid
 flowchart TD
-    A[Authorized data] --> B{Validation and classification}
+    A[Authorized data and control records] --> B{Validation and classification}
     B -->|Does not meet criteria| C[Rejection recorded]
     B -->|Meets criteria| D[Rules and indicators]
     D --> E[(PostgreSQL and audit log)]
-    D --> F[Case with evidence]
+    D --> F[Control and risk evidence]
     F --> G[Human review]
+    G --> H[Access, continuity, and remediation follow-up]
 ```
 
 ![CFGI architecture](docs/assets/cfgi-architecture.png)
@@ -40,20 +41,19 @@ The design and PostgreSQL controls are explained in [Architecture](docs/ARCHITEC
 
 ## What's included
 
-- A reproducible pipeline with 10,000 synthetic events and deterministic rules.
-- Evidence linked to each signal and results labeled as synthetic.
-- An analysis dashboard and an educational audit lab with control testing, access recertification, continuity exercises, and remediation tracking.
+- An IT GRC audit lab with control design and operating-effectiveness tests.
+- Synthetic access recertification, continuity/RTO-RPO, risk, evidence, and remediation registers.
+- A reproducible pipeline with 10,000 synthetic events and explainable deterministic rules.
+- A dashboard that connects findings to owners, reviewers, due dates, and verification evidence.
 - SQL schemas, role-based access controls, and automated tests.
 
 The lab uses a company and results generated for the exercise; it does not describe incidents at a real company. The `2027` seed reproduces the same results. It does not indicate the measurement year or a prediction. See the [lab guide](docs/AUDIT_LAB.md).
 
-## Fraud and enterprise risk toward 2027
+## IT GRC review cycle
 
-PwC's 2027 Global Digital Trust Insights survey gathered responses from 3,934 business and technology leaders between May and July 2026. In financial services, respondents rank AI-assisted threat and fraud detection among their defense priorities and report gaps in protecting AI systems. [PwC: 2027 cybersecurity outlook for financial services](https://www.pwc.com/us/en/services/consulting/cybersecurity-data-tech-risk/library/global-digital-trust-insights-financial-services.html)
+The lab starts with a control or risk record and follows it through evidence, review, treatment, and verification. A control can have an adequate design and still fail in operation, so CFGI records those assessments separately. Overdue access reviews are held for human review, recovery exercises record observed RTO and RPO, and remediation actions include an owner, target date, reviewer, and closure test.
 
-Entrust's 2027 report analyzes identity verification data collected between September 2025 and September 2026. The company reports increases in deepfakes, injection attacks, and social engineering techniques within the services covered by its product. [Entrust: 2027 identity fraud report](https://www.entrust.com/company/newsroom/2027-identity-fraud-report)
-
-For documented investigations and corporate fraud examples, see [FinCEN's case collection](https://www.fincen.gov/case-examples) and [ACFE's case studies](https://www.acfe.com/fraud-resources/case-studies). These cases are separate from CFGI's synthetic datasets.
+The complete comparison and maturity path are documented in [GRC Gap Assessment](docs/GRC_GAP_ASSESSMENT.md). All examples remain synthetic and reproducible.
 
 ## Try it
 
