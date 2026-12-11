@@ -89,3 +89,9 @@ def test_governance_schema_tracks_control_access_continuity_and_actions():
         "remediation_actions_app_policy",
     ):
         assert f"DROP POLICY IF EXISTS {policy}" in GOVERNANCE_SQL
+
+
+def test_governance_tables_allow_auditor_select_through_rls():
+    for table in ("control_assessments", "access_reviews", "continuity_tests", "remediation_actions"):
+        policy = f"{table}_auditor_policy"
+        assert f"CREATE POLICY {policy} ON {table} FOR SELECT TO cfgi_auditor USING (true)" in GOVERNANCE_SQL

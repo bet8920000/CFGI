@@ -59,6 +59,21 @@ def test_rejected_events_are_not_analyzed():
     assert score_events(events) == []
 
 
+def test_rejected_events_do_not_inflate_approved_velocity_window():
+    rejected = [
+        Event(**{**event(i, minutes=i).__dict__, "status": "DECLINED"})
+        for i in range(10, 14)
+    ]
+    approved = [event(i, minutes=i) for i in range(5)]
+
+    velocity = next(
+        signal for signal in score_events(rejected + approved)
+        if signal.rule_id == "VELOCITY_005"
+    )
+
+    assert velocity.evidence["events_in_window"] == 5
+
+
 def test_synthetic_marker_is_present_in_fixtures():
     events = [event(1)]
     assert all(e.is_simulated for e in events)
