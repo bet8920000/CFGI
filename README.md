@@ -71,7 +71,7 @@ streamlit run dashboard/app.py
 Run the tests with:
 
 ```bash
-PYTHONPATH=src pytest -W error
+PYTHONPATH=src python -m pytest -W error
 ```
 
 The [verification guide](docs/VERIFICATION.md) explains which tests run locally and which require an authorized PostgreSQL instance.

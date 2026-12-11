@@ -6,10 +6,10 @@
 ruff check src tests scripts dashboard
 bandit -r src scripts dashboard -q
 PYTHONPATH=src python3 scripts/run_demo.py
-PYTHONPATH=src python3 -m pytest -W error
+PYTHONPATH=src python -m pytest -W error
 ```
 
-The current local run passed 19 tests, generated 10,000 synthetic events and produced `reports/metrics.json` from the executed pipeline.
+The current local run passed 26 tests, generated 10,000 synthetic events and produced `reports/metrics.json` from the executed pipeline.
 
 ## Test layers
 

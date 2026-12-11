@@ -25,7 +25,7 @@ jobs:
         run: python -m pip install -e '.[runtime,test]'
 
       - name: Run detection and SQL security tests
-        run: PYTHONPATH=src pytest -W error
+        run: PYTHONPATH=src python -m pytest -W error
 
       - name: Run reproducible demo pipeline
         run: PYTHONPATH=src python scripts/run_demo.py
