@@ -1,15 +1,17 @@
-# Complete CFGI technical audit
+# CFGI technical audit — historical snapshot
 
 **Audited repository:** `https://github.com/bet8920000/CFGI`
 **Audited commit:** `54451c2a430a4cc46f6570ba1c4184f4fdeb6b6d` (`security: enforce anonymous synthetic identifiers`)
 **Review date:** 2026-12-06
 **Scope:** inspection of the complete version-controlled tree, code and documentation review, static review of SQL and GitHub Actions, dependency checks, execution of Python tests, and targeted probes. No version-controlled repository files were intentionally modified.
 
+> This is a point-in-time audit of the commit listed above. It predates subsequent repository changes; findings and test counts below are historical and should not be read as a current rating or current verification status. See the current [testing guide](TESTING.md) and [changelog](../CHANGELOG.md) for updated project information.
+
 ## Technical conclusion
 
 CFGI is a useful, readable prototype/portfolio project with reproducible synthetic data, a small Python test suite that passes, declarative SQL controls, and responsible-use documentation. It is not yet a coherent end-to-end implementation: two rule engines diverge, the validator does not enforce synthetic mode or the governance metadata that the documentation calls mandatory, several pipeline rules do not respect their time windows, and CI does not run PostgreSQL verification.
 
-This audit rates the project **58/100**. The score reflects that the foundation is on track to reach 80, but is not suitable for real data or production. The main risk is not an observed remote code execution vulnerability, but the combination of stated privacy controls that are not enforced, potentially incorrect analytical decisions, and a SQL/RLS layer that is neither integrated nor validated on a real instance.
+At the time of review, the repository was not suitable for real data or production. The main risks were gaps between stated privacy controls and enforcement, potentially incorrect analytical decisions, and a SQL/RLS layer that had not been integrated or validated on a live instance. This conclusion is limited to the audited commit and does not assess later changes.
 
 ## Scope and execution evidence
 
@@ -182,7 +184,7 @@ The effective suite contains 18 tests, and all passed. Ruff and Bandit also pass
 4. **Two incompatible rule engines.** `src/cfgi/detection.py` versus `src/cfgi_detection/rules.py`. Impact: results, IDs, and documentation depend on the entry point.
 5. **No PostgreSQL integration and incomplete auditor policies in the detection schema.** `sql/002_detection_schema.sql:60-78`. Impact: untested access control and possible invisibility to auditors.
 
-## P1 — fix for a solid 80/100
+## P1 — recommended before broader use
 
 6. Add real tenant isolation and review the use of `current_setting('app.role')`.
 7. Make dataset metadata mandatory and verifiable; enforce `is_simulated=true` in public mode.
@@ -198,21 +200,7 @@ The effective suite contains 18 tests, and all passed. Ruff and Bandit also pass
 14. Add drift checks across `reports/metrics.json`, the generator, and rules.
 15. Add BEC, beneficiary-change, reconciliation, and context scenarios only when a data specification and false-positive evaluation exist.
 
-# H. Technical score out of 100
-
-| Area | Weight | Score | Reason |
-|---|---:|---:|---|
-| Architecture and consistency | 15 | 8 | Good modularity and documentation; two incompatible engines and no integrated SQL flow. |
-| Python and code quality | 15 | 10 | Readable, partially typed, and clean lint; defective validation and windows. |
-| Detection/fraud | 15 | 8 | Five reproducible rules in the test dataset; synthetic metrics and incorrect temporal semantics. |
-| PostgreSQL/SQL | 15 | 7 | Good declarative skeleton; incomplete auditor RLS, no real execution, and no tenant isolation. |
-| Application security/CI | 15 | 9 | SAST, secret scanning, and CodeQL are present; actions are not pinned, there is no complete dependency gate, and no DB CI. |
-| Privacy/GRC | 10 | 6 | Policies and public synthetic data are appropriate; input enforcement and retention are insufficient. |
-| QA and testing | 10 | 6 | 18/18 Python tests pass; integration, temporal regression, and real security tests are missing. |
-| Documentation/reproducibility | 5 | 4 | Extensive and candid about PostgreSQL, but test counts, engine, and version are inconsistent. |
-| **Total** | **100** | **58** | **Useful technical prototype, not production-ready.** |
-
-# I. Remediation plan to reach at least 80/100
+# H. Remediation plan
 
 ## Phase 1 — pipeline integrity and privacy
 
@@ -246,7 +234,7 @@ The effective suite contains 18 tests, and all passed. Ruff and Bandit also pass
 19. Clearly label metrics as synthetic and add intervals/segmentation when new scenarios are added; do not use the fixture's 86.7% recall as evidence of real performance.
 20. Keep the dashboard as a local synthetic analysis tool or add authentication, authorization, access auditing, and export controls before presenting it as a service.
 
-These phases would raise the score above 80 if PostgreSQL tests pass and the five P0 defects are fixed; that score should not be assigned based on documentation or anticipated synthetic metrics.
+These phases describe work identified at the audited commit. Their completion must be verified against the current branch and intended deployment; documentation or synthetic metrics alone do not establish production readiness.
 
 ## Internal evidence sources
 
@@ -259,5 +247,5 @@ These phases would raise the score above 80 if PostgreSQL tests pass and the fiv
 - `sql/001_security_baseline.sql`, `sql/002_detection_schema.sql`, `sql/rollback_*.sql`, `sql/verify_security_baseline.sql`
 - `tests/test_detection.py`, `tests/test_pipeline.py`, `tests/test_sql_security.py`
 - `dashboard/app.py`
-- `docs/ARCHITECTURE.md`, `docs/DATA_DICTIONARY.md`, `docs/PRIVACY.md`, `docs/RESPONSIBLE_USE.md`, `docs/SCENARIOS.md`, `docs/TESTING.md`, `docs/THREAT_MODEL.md`, `docs/VERIFICATION.md`, `docs/REPOSITORY_AUDIT.md`, `docs/PORTFOLIO_EVALUATION.md`
+- `docs/ARCHITECTURE.md`, `docs/DATA_DICTIONARY.md`, `docs/PRIVACY.md`, `docs/RESPONSIBLE_USE.md`, `docs/SCENARIOS.md`, `docs/TESTING.md`, `docs/THREAT_MODEL.md`, `docs/VERIFICATION.md`, `docs/REPOSITORY_AUDIT.md`
 - `data/synthetic/cfgi_events.csv`, `reports/metrics.json`

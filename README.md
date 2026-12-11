@@ -20,6 +20,10 @@ CFGI is an IT GRC laboratory for reviewing how controls are designed, how they o
 
 All sample records are synthetic. CFGI does not connect to banks, public agencies, or production systems. A live deployment requires authorization and independent security, privacy, and compliance reviews.
 
+## Technical practice: risk, controls, and compliance
+
+Practice an end-to-end enterprise risk workflow: identify and assess risks, map controls and evidence to applicable obligations, test design and operating effectiveness, assign remediation owners, and verify closure. The practice covers SOX internal-control scenarios, PCI DSS control mapping, FFIEC examination-readiness evidence, RSA Archer-style GRC register workflows, and enterprise risk management (ERM). These are learning scenarios and crosswalks—not certifications, legal interpretations, live RSA Archer integrations, or evidence of compliance. See [Technical practices and controls](docs/TECHNICAL_PRACTICES.md) for the workflow and scope boundaries.
+
 ## IT GRC workflow
 
 ![IT GRC control lifecycle](docs/assets/it-grc-control-lifecycle.png)
@@ -101,7 +105,6 @@ Use CFGI only with authorized data, and have a person review each signal, contro
 - [Privacy](docs/PRIVACY.md)
 - [Threats and mitigations](docs/THREAT_MODEL.md)
 - [Repository audit report](docs/CFGI_AUDIT_REPORT.md)
-- [Portfolio technical assessment](docs/PORTFOLIO_EVALUATION.md)
 - [Change history](CHANGELOG.md)
 
 ## License

@@ -46,7 +46,9 @@ def detect_signals(frame: pd.DataFrame) -> pd.DataFrame:
             item[rule.rule_id] = evidence.loc[idx]
             data.at[idx, "evidence"] = item
 
-    ordered = data.sort_values("timestamp")
+    # Rejected events must not influence temporal context or historical baselines.
+    eligible = data.loc[approved]
+    ordered = eligible.sort_values("timestamp")
     velocity = pd.Series(0.0, index=data.index)
     for _, group in ordered.groupby("user_id"):
         counts = group.set_index("timestamp")["event_id"].rolling("5min", closed="both").count()
