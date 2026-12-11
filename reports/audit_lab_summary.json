@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "scenario": "Fictional multinational enterprise / educational lab",
+    "scenario": "Synthetic enterprise / educational lab",
     "seed": 2027,
     "as_of": "2027-01-31",
     "data_classification": "SYNTHETIC",
@@ -86,8 +86,50 @@
       "unit": "risks",
       "target": 0.0,
       "type": "KRI"
+    },
+    {
+      "metric": "Control design adequate",
+      "domain": "IT GRC",
+      "value": 37.5,
+      "unit": "%",
+      "target": 90.0,
+      "type": "KPI"
+    },
+    {
+      "metric": "Controls operating effectively",
+      "domain": "IT GRC",
+      "value": 25.0,
+      "unit": "%",
+      "target": 90.0,
+      "type": "KPI"
+    },
+    {
+      "metric": "Privileged reviews completed",
+      "domain": "Identity & Access",
+      "value": 55.6,
+      "unit": "%",
+      "target": 100.0,
+      "type": "KPI"
+    },
+    {
+      "metric": "Continuity tests passing",
+      "domain": "Infrastructure & Systems",
+      "value": 60.0,
+      "unit": "%",
+      "target": 100.0,
+      "type": "KPI"
+    },
+    {
+      "metric": "Actions in active treatment",
+      "domain": "Enterprise",
+      "value": 2.0,
+      "unit": "actions",
+      "target": 0.0,
+      "type": "KRI"
     }
   ],
   "risk_count": 9,
-  "evidence_count": 8
+  "evidence_count": 8,
+  "control_assessment_count": 8,
+  "remediation_action_count": 9
 }
