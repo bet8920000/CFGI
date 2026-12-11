@@ -1,0 +1,22 @@
+flowchart TD
+    A[Critical service and system inventory] --> B[Backup and recovery objective]
+    B --> C[Continuity exercise]
+    C --> D{RTO and RPO met?}
+    D -->|Yes| E[Record result and next test date]
+    D -->|No| F[Open resilience finding]
+    F --> G[Recovery procedure update]
+    G --> H[Isolated restore retest]
+    H --> D
+
+    E --> I[Operational dashboard]
+    I --> J[Audit evidence and management review]
+    J --> K[Verified closure or accepted residual risk]
+
+    classDef asset fill:#172554,stroke:#60a5fa,color:#eff6ff
+    classDef test fill:#312e81,stroke:#a78bfa,color:#f5f3ff
+    classDef fail fill:#7c2d12,stroke:#fb923c,color:#fff7ed
+    classDef pass fill:#064e3b,stroke:#34d399,color:#ecfdf5
+    class A,B asset
+    class C,D test
+    class F,G,H fail
+    class E,I,J,K pass

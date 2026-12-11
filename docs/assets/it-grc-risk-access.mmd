@@ -1,0 +1,37 @@
+flowchart LR
+    subgraph RISK[Risk register]
+        R1[Risk event]
+        R2[Likelihood x impact]
+        R3[Treatment decision]
+        R1 --> R2 --> R3
+    end
+
+    subgraph ACCESS[Identity and access]
+        A1[Entitlement inventory]
+        A2[Privileged access review]
+        A3[Retain, revoke, or hold]
+        A1 --> A2 --> A3
+    end
+
+    subgraph EVIDENCE[Evidence and accountability]
+        E1[Owner]
+        E2[Independent reviewer]
+        E3[Evidence reference]
+        E4[Due date and status]
+        E1 --> E3
+        E2 --> E3
+        E3 --> E4
+    end
+
+    R3 --> E1
+    A3 --> E2
+    E4 --> V[Human decision and audit trail]
+
+    classDef risk fill:#7c2d12,stroke:#fb923c,color:#fff7ed
+    classDef access fill:#172554,stroke:#60a5fa,color:#eff6ff
+    classDef evidence fill:#064e3b,stroke:#34d399,color:#ecfdf5
+    classDef review fill:#312e81,stroke:#a78bfa,color:#f5f3ff
+    class R1,R2,R3 risk
+    class A1,A2,A3 access
+    class E1,E2,E3,E4 evidence
+    class V review
