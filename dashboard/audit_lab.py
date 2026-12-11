@@ -8,7 +8,7 @@ from cfgi.audit_lab import build_lab
 
 ROOT = Path(__file__).resolve().parents[1]
 
-st.set_page_config(page_title="CFGI Enterprise Audit Lab", page_icon="🛡️", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="CFGI IT GRC Audit Lab", page_icon="🛡️", layout="wide", initial_sidebar_state="expanded")
 
 st.markdown(
     """
@@ -29,9 +29,9 @@ def load_lab(seed: int):
 seed = st.sidebar.number_input("Reproducible seed", min_value=1, value=2027, step=1)
 lab = load_lab(int(seed))
 
-st.title("CFGI Enterprise Audit Lab")
+st.title("CFGI IT GRC Audit Lab")
 st.markdown('<span class="lab-badge">SYNTHETIC • EDUCATIONAL • NO LIVE ACCESS</span>', unsafe_allow_html=True)
-st.caption("Cybersecurity • Fraud Analysis • IT Risk & GRC | Test scenario | Scenario date: 2027-01-31")
+st.caption("Controls • Risk Treatment • Access Reviews • Continuity • Evidence | Scenario date: 2027-01-31")
 
 st.warning("All records, findings, evidence, and results are synthetic. External tools are shown as simulated integrations; no scans were run against networks, identities, SIEM, ERP, or production.")
 
@@ -47,8 +47,8 @@ summary_cols = st.columns(5)
 summary_cols[0].metric("Risks", len(risks))
 summary_cols[1].metric("High / Critical", int(risks["risk_rating"].isin(["HIGH", "CRITICAL"]).sum()))
 summary_cols[2].metric("Controls PASS", f"{int((lab['grc']['status'] == 'PASS').sum())}/{len(lab['grc'])}")
-summary_cols[3].metric("Fraud cases", int((lab["fraud"]["suspicion_reason"] != "None").sum()))
-summary_cols[4].metric("Correlated incidents", lab["incidents"]["incident_id"].nunique())
+summary_cols[3].metric("Design adequate", f"{int((lab['control_assessments']['design_adequacy'] == 'ADEQUATE').sum())}/{len(lab['control_assessments'])}")
+summary_cols[4].metric("Continuity tests PASS", f"{int((lab['continuity_tests']['restore_test_status'] == 'PASS').sum())}/{len(lab['continuity_tests'])}")
 
 
 def chart_risk_heatmap():
@@ -65,7 +65,7 @@ def chart_risk_heatmap():
     return fig
 
 
-tabs = st.tabs(["Executive", "Identity", "Fraud", "Network", "Infrastructure", "AI & GRC", "Third Parties", "Incidents", "Evidence", "Terminal"])
+tabs = st.tabs(["Executive GRC", "Identity & Access", "Fraud", "Network", "Infrastructure & DR", "IT GRC & AI", "Third Parties", "Incidents", "Evidence", "Terminal"])
 
 with tabs[0]:
     left, right = st.columns([1.2, 1])
