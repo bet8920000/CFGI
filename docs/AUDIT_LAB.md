@@ -32,11 +32,11 @@ The governance records separate **design adequacy** from **operating effectivene
 
 ## Generated technical images
 
-![Inherent risk by domain](../reports/audit_lab/assets/risk_by_domain.png)
+![Control design and operating effectiveness](../reports/audit_lab/assets/control_effectiveness.png)
 
-![Synthetic KPI snapshot](../reports/audit_lab/assets/kpi_snapshot.png)
+![Access recertification status](../reports/audit_lab/assets/access_review_status.png)
 
-![Correlated incident timeline](../reports/audit_lab/assets/incident_timeline.png)
+![Continuity and remediation follow-up](../reports/audit_lab/assets/continuity_remediation.png)
 
 ## Tools represented
 

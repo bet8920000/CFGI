@@ -371,24 +371,45 @@ def _write_charts(lab: dict[str, Any], directory: Path) -> None:
     import matplotlib.pyplot as plt
 
     plt.style.use("dark_background")
-    risks = lab["risks"].groupby("domain", as_index=False)["inherent_score"].max().sort_values("inherent_score")
+    assessments = lab["control_assessments"]
+    control_counts = pd.DataFrame({
+        "Design adequacy": assessments["design_adequacy"].value_counts(),
+        "Operating effectiveness": assessments["operating_effectiveness"].value_counts(),
+    }).fillna(0)
     fig, ax = plt.subplots(figsize=(12, 6))
-    ax.barh(risks["domain"], risks["inherent_score"], color=["#38bdf8" if x < 15 else "#f59e0b" if x < 20 else "#ef4444" for x in risks["inherent_score"]])
-    ax.set_title("CFGI — Maximum synthetic inherent risk by domain")
-    ax.set_xlabel("Likelihood × impact")
+    control_counts.plot.bar(ax=ax, color=["#38bdf8", "#a78bfa"])
+    ax.set_title("CFGI — Control design and operating effectiveness")
+    ax.set_ylabel("Controls")
+    ax.tick_params(axis="x", rotation=20)
+    ax.legend(loc="upper right")
     fig.tight_layout()
-    fig.savefig(directory / "risk_by_domain.png", dpi=180, facecolor="#0b1220")
+    fig.savefig(directory / "control_effectiveness.png", dpi=180, facecolor="#0b1220")
     plt.close(fig)
 
-    kpis = lab["kpis"].query("type == 'KPI'").copy()
-    fig, ax = plt.subplots(figsize=(12, 6))
-    ax.bar(kpis["metric"], kpis["value"], color="#38bdf8")
-    ax.set_ylim(0, 110)
-    ax.set_ylabel("Percent")
-    ax.set_title("CFGI — Synthetic KPI snapshot")
-    ax.tick_params(axis="x", rotation=35)
+    access = lab["access_reviews"]["review_status"].value_counts()
+    fig, ax = plt.subplots(figsize=(10, 6))
+    ax.bar(access.index, access.values, color=["#38bdf8" if value == "COMPLETED" else "#ef4444" for value in access.index])
+    ax.set_title("CFGI — Access recertification status")
+    ax.set_ylabel("Reviews")
+    ax.tick_params(axis="x", rotation=15)
     fig.tight_layout()
-    fig.savefig(directory / "kpi_snapshot.png", dpi=180, facecolor="#0b1220")
+    fig.savefig(directory / "access_review_status.png", dpi=180, facecolor="#0b1220")
+    plt.close(fig)
+
+    continuity = lab["continuity_tests"]["restore_test_status"].value_counts()
+    actions = lab["remediation_actions"]["action_status"].value_counts()
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+    axes[0].bar(continuity.index, continuity.values, color=["#38bdf8" if value == "PASS" else "#ef4444" for value in continuity.index])
+    axes[0].set_title("Recovery exercises")
+    axes[0].set_ylabel("Tests")
+    axes[1].bar(actions.index, actions.values, color="#a78bfa")
+    axes[1].set_title("Remediation action status")
+    axes[1].set_ylabel("Actions")
+    for axis in axes:
+        axis.tick_params(axis="x", rotation=20)
+    fig.suptitle("CFGI — Continuity and remediation follow-up")
+    fig.tight_layout()
+    fig.savefig(directory / "continuity_remediation.png", dpi=180, facecolor="#0b1220")
     plt.close(fig)
 
     incidents = lab["incidents"].copy()
