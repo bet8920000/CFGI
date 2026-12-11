@@ -28,7 +28,7 @@ All sample records are synthetic. CFGI does not connect to banks, public agencie
 
 ![IT GRC resilience and remediation](docs/assets/it-grc-resilience.png)
 
-The design and PostgreSQL controls are explained in [Architecture](docs/ARCHITECTURE.md) and [PostgreSQL Practices](docs/POSTGRESQL_PRACTICES.md). The [operating model](docs/ENTERPRISE_OPERATING_MODEL.md) separates what the repository already implements from what requires external infrastructure or operations.
+The IT GRC records and maturity path are explained in [GRC Gap Assessment](docs/GRC_GAP_ASSESSMENT.md) and the [audit lab guide](docs/AUDIT_LAB.md). The [architecture](docs/ARCHITECTURE.md), [PostgreSQL practices](docs/POSTGRESQL_PRACTICES.md), and [operating model](docs/ENTERPRISE_OPERATING_MODEL.md) describe the technical boundaries and the capabilities that still require external operations.
 
 ## What's included
 
@@ -38,15 +38,15 @@ The design and PostgreSQL controls are explained in [Architecture](docs/ARCHITEC
 - A dashboard that connects findings to owners, reviewers, due dates, and verification evidence.
 - SQL schemas, role-based access controls, and automated tests.
 
-The lab uses a company and results generated for the exercise; it does not describe incidents at a real company. The `2027` seed reproduces the same results. It does not indicate the measurement year or a prediction. See the [lab guide](docs/AUDIT_LAB.md).
+The lab uses a synthetic company and results generated for the exercise. It does not describe incidents at a real company. The `2027` seed reproduces the same results. It does not indicate the measurement year or a prediction.
 
 ## IT GRC review cycle
 
 The lab starts with a control or risk record and follows it through evidence, review, treatment, and verification. A control can have an adequate design and still fail in operation, so CFGI records those assessments separately. Overdue access reviews are held for human review, recovery exercises record observed RTO and RPO, and remediation actions include an owner, target date, reviewer, and closure test.
 
-The complete comparison and maturity path are documented in [GRC Gap Assessment](docs/GRC_GAP_ASSESSMENT.md). All examples remain synthetic and reproducible.
+All examples remain synthetic and reproducible. The generated registers are written under `data/audit_lab/` and the executive and technical summaries under `reports/`.
 
-## Try it
+## Run CFGI
 
 Install the development and test dependencies:
 
@@ -54,23 +54,18 @@ Install the development and test dependencies:
 python3 -m pip install -e '.[runtime,test]'
 ```
 
-Generate the synthetic dataset and run the pipeline:
-
-```bash
-PYTHONPATH=src python3 scripts/run_demo.py
-```
-
-Results are saved in `data/synthetic/cfgi_events.csv` and `reports/metrics.json`. To open the dashboard:
-
-```bash
-streamlit run dashboard/app.py
-```
-
-To run the lab:
+Run the IT GRC lab and open its dashboard:
 
 ```bash
 PYTHONPATH=src python scripts/generate_audit_lab.py
 streamlit run dashboard/audit_lab.py
+```
+
+Run the explainable detection demo separately:
+
+```bash
+PYTHONPATH=src python3 scripts/run_demo.py
+streamlit run dashboard/app.py
 ```
 
 Run the tests with:
@@ -83,7 +78,7 @@ The [verification guide](docs/VERIFICATION.md) explains which tests run locally 
 
 ## Structure
 
-- `src/`: processing, validation, and analysis rules.
+- `src/`: processing, validation, detection rules, and GRC lab records.
 - `sql/`: schema, policies, functions, and validators.
 - `dashboard/`: Streamlit interfaces.
 - `data/`: synthetic data.
@@ -92,15 +87,16 @@ The [verification guide](docs/VERIFICATION.md) explains which tests run locally 
 
 ## Security and responsible use
 
-Use CFGI only with authorized data, and have a person review each signal before it informs a decision. Keep credentials and personal information out of the repository. Before connecting CFGI to a live system, get the system owner's approval and arrange an independent security and privacy review. See [Responsible Use](docs/RESPONSIBLE_USE.md) and [Security](SECURITY.md) for the project's requirements.
+Use CFGI only with authorized data, and have a person review each signal, control result, and remediation action before it informs a decision. Keep credentials and personal information out of the repository. Before connecting CFGI to a live system, get the system owner's approval and arrange an independent security and privacy review. See [Responsible Use](docs/RESPONSIBLE_USE.md) and [Security](SECURITY.md) for the project's requirements.
 
 ## Documentation
 
+- [GRC gap assessment and operating records](docs/GRC_GAP_ASSESSMENT.md)
+- [Audit lab and synthetic review records](docs/AUDIT_LAB.md)
 - [Architecture and data model](docs/ARCHITECTURE.md)
-- [Technical practices and controls](docs/TECHNICAL_PRACTICES.md)
+- [Security and technical controls](docs/TECHNICAL_PRACTICES.md)
 - [Data dictionary](docs/DATA_DICTIONARY.md)
 - [Synthetic scenarios](docs/SCENARIOS.md)
-- [GRC gap assessment and operating records](docs/GRC_GAP_ASSESSMENT.md)
 - [Tests](docs/TESTING.md)
 - [Privacy](docs/PRIVACY.md)
 - [Threats and mitigations](docs/THREAT_MODEL.md)
